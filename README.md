@@ -27,7 +27,7 @@ The server reads PORT (default 3000). TRUST_PROXY_HEADERS is disabled by default
 
 ## Lanyard
 
-The page subscribes to Discord user ID 1516912322512158875 through the public Lanyard WebSocket. The Discord account must be in the Lanyard server for presence data to be available. The browser connects directly to Lanyard; no Discord bot token or API key is stored in this repository.
+The page subscribes to Discord user ID 1516912322512158875 through the public Lanyard WebSocket, using the documented subscribe_to_ids payload and handling the keyed INIT_STATE response. The Discord account must join the [Lanyard Discord server](https://discord.com/servers/819285379982557265) for presence data to be available. The browser connects directly to Lanyard; no Discord bot token or API key is stored in this repository.
 
 ## Custom Rust WAF
 

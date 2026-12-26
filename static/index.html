@@ -256,9 +256,9 @@
             heartbeat = setInterval(() => {
               if (socket && socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify({op:3}));
             }, packet.d.heartbeat_interval);
-            socket.send(JSON.stringify({op:2,d:{subscribe_to_id:DISCORD_ID}}));
+            socket.send(JSON.stringify({op:2,d:{subscribe_to_ids:[DISCORD_ID]}}));
           }
-          if (packet.op === 0 && packet.d) renderPresence(packet.d);
+          if (packet.op === 0 && packet.d) { const presence = packet.t === "INIT_STATE" ? (packet.d[DISCORD_ID] || packet.d) : packet.d; renderPresence(presence); }
         });
         socket.addEventListener("close", () => {
           if (heartbeat) clearInterval(heartbeat);
