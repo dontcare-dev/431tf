@@ -3,26 +3,165 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#000000">
-<title>Checking your browser</title>
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Nyx — full-stack developer building software, tools and experiments.">
+<title>nyx — developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+:root{color-scheme:dark;--bg:#090909;--panel:#111;--text:#e8e8e8;--muted:#858585;--soft:#b8b8b8;--line:#242424;--accent:#d8d8d8}
 *{box-sizing:border-box}
-html,body{width:100%;min-height:100%;margin:0}
-body{min-height:100vh;display:grid;place-items:center;background:#000;color:#eee;font-family:Arial,Helvetica,sans-serif}
-main{text-align:center;padding:24px}
-.spinner{width:25px;height:25px;margin:0 auto 25px;border:2px solid #292929;border-top-color:#eee;border-radius:50%;animation:spin .85s linear infinite}
-h1{margin:0;font-size:16px;font-weight:500;letter-spacing:.01em}
-p{margin:9px 0 0;color:#777;font-size:12px;line-height:1.6}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.spinner{animation:none}}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #aaa;outline-offset:4px;border-radius:4px}
+.page{width:min(100% - 48px,760px);margin:0 auto;padding:76px 0 90px}
+.topline{display:flex;align-items:center;justify-content:space-between;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.wordmark{font:500 13px "JetBrains Mono",monospace;color:#ddd;letter-spacing:-.04em}
+.availability{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}
+.dot{width:7px;height:7px;border-radius:50%;background:#74c69d;box-shadow:0 0 0 3px #74c69d18}
+.profile{display:flex;align-items:center;justify-content:space-between;gap:22px;margin:38px 0 35px}
+.identity{display:flex;align-items:center;gap:15px;min-width:0}
+.avatar{width:58px;height:58px;border-radius:50%;object-fit:cover;background:#171717;border:1px solid #292929}
+.name{font-size:23px;font-weight:650;letter-spacing:-.045em;line-height:1.15}
+.status{margin-top:5px;color:var(--muted);font-size:14px}
+.socials{display:flex;align-items:center;gap:18px;color:#999}
+.socials a{display:grid;place-items:center;width:24px;height:28px;transition:color .18s ease}
+.socials a:hover{color:#fff}
+.socials svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.intro{max-width:730px;margin:0 0 72px;color:#c8c8c8;font-size:clamp(21px,3.1vw,28px);line-height:1.72;letter-spacing:-.035em}
+.intro strong{color:#f0f0f0;font-weight:550}
+.section{margin-top:68px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:28px}
+.section-title{margin:0;color:var(--muted);font-size:15px;font-weight:500;letter-spacing:-.015em}
+.section-link{color:#aaa;font-size:14px;transition:color .18s ease}
+.section-link:hover{color:#fff}
+.project-list{display:grid;gap:0}
+.project{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:start;padding:22px 0;border-top:1px solid var(--line)}
+.project:first-child{border-top:0;padding-top:0}
+.project-main{min-width:0}
+.project-name{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:18px;font-weight:600;letter-spacing:-.025em}
+.project-mark{display:grid;place-items:center;width:27px;height:27px;border:1px solid #303030;border-radius:8px;background:#141414;color:#ddd;font:500 12px "JetBrains Mono",monospace}
+.project-desc{max-width:570px;color:#aaa;font-size:15px;line-height:1.75}
+.project-meta{padding-top:5px;color:#777;font:11px "JetBrains Mono",monospace;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.tag{padding:4px 8px;border:1px solid #292929;border-radius:5px;color:#999;font:10px "JetBrains Mono",monospace}
+.work-item{display:grid;grid-template-columns:1fr auto;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.work-item:first-child{border-top:0;padding-top:0}
+.work-role{font-size:17px;font-weight:550}
+.work-place{margin-top:5px;color:#888;font-size:14px}
+.work-date{color:#858585;font-size:13px}
+.note{max-width:600px;color:#aaa;font-size:16px;line-height:1.8}
+.footer{display:flex;justify-content:space-between;gap:20px;margin-top:86px;padding-top:20px;border-top:1px solid var(--line);color:#686868;font:11px "JetBrains Mono",monospace}
+.footer a{color:#aaa}
+.footer a:hover{color:#fff}
+@media(max-width:560px){
+ .page{width:calc(100% - 42px);padding:40px 0 55px}
+ .topline{padding-bottom:17px}
+ .profile{align-items:flex-start;flex-direction:column;margin:31px 0 29px;gap:20px}
+ .avatar{width:54px;height:54px}
+ .name{font-size:22px}
+ .socials{gap:20px;padding-left:2px}
+ .intro{font-size:22px;line-height:1.68;margin-bottom:58px}
+ .section{margin-top:58px}
+ .section-head{margin-bottom:23px}
+ .project{grid-template-columns:1fr;gap:7px;padding:19px 0}
+ .project-name{font-size:17px}
+ .project-desc{font-size:14px;line-height:1.8}
+ .project-meta{padding-top:0}
+ .work-item{grid-template-columns:1fr;gap:7px}
+ .work-date{font-size:12px}
+ .footer{margin-top:70px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-<div class="spinner" aria-hidden="true"></div>
-<h1>Checking your browser</h1>
-<p>Please wait while we verify your connection.</p>
+<main class="page">
+  <div class="topline">
+    <a class="wordmark" href="/" aria-label="nyx home">nyx<span style="color:#666">/</span></a>
+    <div class="availability"><span class="dot" aria-hidden="true"></span> building things</div>
+  </div>
+
+  <header class="profile">
+    <div class="identity">
+      <img class="avatar" src="https://github.com/dontcare-dev.png" alt="Nyx profile picture">
+      <div>
+        <div class="name">nyx</div>
+        <div class="status">Full-stack developer</div>
+      </div>
+    </div>
+    <nav class="socials" aria-label="Social links">
+      <a href="https://github.com/dontcare-dev" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.2-.4-3.8 1.4a13 13 0 0 0-6.9 0C5.4 1.1 4.2 1.5 4.2 1.5a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.1 6.4 6.1 6.7a3.4 3.4 0 0 0-.9 2.7V22"/></svg>
+      </a>
+      <a href="https://www.instagram.com/nyxcxcxcx/" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+      </a>
+      <a href="https://discord.gg/jgMVDYhq45" aria-label="Discord" title="Discord">
+        <svg viewBox="0 0 24 24"><path d="M8 7.5a14 14 0 0 1 8 0l2.5 11a17 17 0 0 1-4 2l-1-1.5m-5 0-1 1.5a17 17 0 0 1-4-2l2.5-11"/><path d="M9 13h.01M15 13h.01"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <p class="intro">I’m a <strong>full-stack developer</strong> who likes building things that solve annoyances. I work across software, interfaces and the systems behind them. Most projects start with an idea, a problem, or something I wish worked better.</p>
+
+  <section class="section" id="projects">
+    <div class="section-head">
+      <h2 class="section-title">Things I’ve made</h2>
+      <a class="section-link" href="https://github.com/dontcare-dev?tab=repositories">All projects ↗</a>
+    </div>
+    <div class="project-list">
+      <article class="project">
+        <div class="project-main">
+          <div class="project-name"><span class="project-mark">E</span> Enhanced</div>
+          <div class="project-desc">A developer workstation focused on the tools I actually use — coding, media conversion, encoders and practical utilities in one place.</div>
+          <div class="tags"><span class="tag">Desktop</span><span class="tag">Rust</span><span class="tag">Developer tools</span></div>
+        </div>
+        <div class="project-meta">01 / software</div>
+      </article>
+      <article class="project">
+        <div class="project-main">
+          <div class="project-name"><span class="project-mark">A</span> Asteria</div>
+          <div class="project-desc">A Discord bot project built around server utilities, moderation, music and custom commands.</div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Discord</span></div>
+        </div>
+        <div class="project-meta">02 / automation</div>
+      </article>
+      <article class="project">
+        <div class="project-main">
+          <div class="project-name"><span class="project-mark">S</span> Study</div>
+          <div class="project-desc">A revision app concept that turns study material into challenging questions and interactive practice.</div>
+          <div class="tags"><span class="tag">Android</span><span class="tag">Learning</span></div>
+        </div>
+        <div class="project-meta">03 / application</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="section-head"><h2 class="section-title">What I work on</h2></div>
+    <div class="work-item">
+      <div><div class="work-role">Full-stack development</div><div class="work-place">Independent projects</div></div>
+      <div class="work-date">Ongoing</div>
+    </div>
+    <div class="work-item">
+      <div><div class="work-role">Desktop & systems software</div><div class="work-place">Tools, launchers and experiments</div></div>
+      <div class="work-date">Ongoing</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2 class="section-title">A little more</h2></div>
+    <p class="note">I like clean interfaces, useful software and figuring out how things work under the hood. When I’m not building something, I’m usually listening to music or exploring another idea.</p>
+  </section>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> nyx</span>
+    <a href="https://github.com/dontcare-dev">GitHub ↗</a>
+  </footer>
 </main>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
 </body>
 </html>
