@@ -104,7 +104,7 @@ async fn robots() -> &'static str { "User-agent: *\\nDisallow: /\\n" }
 async fn not_found() -> impl IntoResponse { (StatusCode::NOT_FOUND, "Not found") }
 
 fn challenge_page(token: &str) -> Response {
-    let safe_token = serde_json::to_string(token).unwrap_or_else(|_| "\""\"".to_string());
+        let safe_token = serde_json::to_string(token).unwrap_or_else(|_| String::new());
     let page = r#"<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#080708">
