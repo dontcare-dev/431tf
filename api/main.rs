@@ -107,18 +107,21 @@ fn challenge_page(token: &str) -> Response {
         let safe_token = serde_json::to_string(token).unwrap_or_else(|_| String::new());
     let page = r##"<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b170e">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#000000">
 <title>Checking browser · Aether</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,rgba(40,112,57,.24),transparent 58%),#080e0a;color:#edf6ef;font:16px system-ui,sans-serif}
-main{width:min(370px,calc(100% - 40px));text-align:center;padding:34px 24px;border:1px solid rgba(178,226,187,.12);border-radius:24px;background:rgba(15,27,18,.62);backdrop-filter:blur(18px);box-shadow:0 24px 90px rgba(0,0,0,.25)}
-.mark{font-size:13px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#a7e2b1;margin-bottom:28px}
-.spinner{width:27px;height:27px;border:2px solid rgba(231,248,234,.14);border-top-color:#a7e2b1;border-radius:50%;margin:27px auto;animation:spin .8s linear infinite;box-shadow:0 0 22px rgba(122,212,143,.12)}
-h1{font-size:18px;font-weight:600;letter-spacing:-.025em;margin:0}
-p{color:#899d8e;font-size:13px;line-height:1.7;margin:10px 0 0}
+*{box-sizing:border-box}
+html,body{width:100%;min-height:100%;margin:0}
+body{min-height:100vh;display:grid;place-items:center;background:#000;color:#eee;font:16px Arial,Helvetica,sans-serif}
+main{width:min(370px,calc(100% - 40px));text-align:center;padding:34px 24px}
+.mark{display:none}
+.spinner{width:25px;height:25px;border:2px solid #292929;border-top-color:#eee;border-radius:50%;margin:0 auto 25px;animation:spin .85s linear infinite}
+h1{font-size:16px;font-weight:500;letter-spacing:.01em;margin:0}
+p{color:#777;font-size:12px;line-height:1.6;margin:9px 0 0}
 @keyframes spin{to{transform:rotate(360deg)}}
-.done .spinner{border:1px solid rgba(167,226,177,.5);background:rgba(73,144,88,.18);animation:none}
-.done .mark{color:#c5f3cc}.done h1{color:#b8edc0}
+.done .spinner{border:1px solid #777;background:#222;animation:none}
+.done .mark{display:none}
+.done h1{color:#eee}
 @media(prefers-reduced-motion:reduce){.spinner{animation:none}}
 </style></head>
 <body><main id="card"><div class="mark">A E T H E R</div><h1 id="headline">Checking your browser</h1><div class="spinner" aria-hidden="true"></div><p id="state" aria-live="polite">Verifying this connection. This should only take a moment.</p></main>
