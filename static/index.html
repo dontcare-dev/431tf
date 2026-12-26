@@ -3,194 +3,210 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080808">
-<meta name="description" content="Nyx — developer and maker.">
-<title>Nyx</title>
+<meta name="theme-color" content="#10070b">
+<meta name="description" content="431tf — projects, music and Aether.">
+<title>431tf — Aether</title>
 <link rel="icon" href="data:image/webp;base64,UklGRigEAABXRUJQVlA4IBwEAAAQGgCdASrAAMAAPmEwlEgkIqIhIhOY4IAMCWlu4XYBG+s57Uv7x0dDCX3UiKWst34zB/tOMXSWYzvQ2z2/UvsG/rYG+urDR1Jyd0NM+GYtd0NM+GYtdzoiTZwP8o0z4Y5ZdH/7+4xd+QtMye/uF6YHOc6Vhl1mkT/02rkfvP4nzQmJcwy40EqZD2Yh6VhotVV02Um5wdrcOibu9gI8ti3x8gNv/yR1JyKjwKL/NweAzrCdYcOMj+UuPQQ0z43q85a4zOk6Y8+eAHqYuxbqw0dScndDTPhmLXbAAP7/1KMALntj+X/QuZjh7pN3Lz4ssJJukUIllWU7ZHLL0SjDwEfvrslJ84ylN5f8fyQDe7Ow12mENlwhHwUvU+lYJ1VLXqWeu7V86849p2AhX/Zq4H1ziTrsH2s2kCE3bITGwMzfIjX+41ktRZodtcI8wjEhSC13VHpq8UtCy6LLb0Fz2eDDRDnUIzAo6HHNxI0oV3xAzL3dbmtnuaRghxVdmJ2DBqk5uInzPkaryLmCYsA72Tm1tblHu3XOgkb21p5aAVXNmpLumc+bp8XbXTL8UMrkeuLesATQTxbK7s+7PnL3z767CDYSjlkJqZNezdwKwT0TvUpAEdtQvfrI+CcXhJY+Dkqu8p0p/uRvnlRV/mX/INc94CPwGyk6uZz646gArgLtRkZFBC8ggprYMsZPwvNsbdh3dHwpfhtbRuWN/9QFod4cB7pQ3g25rZ7rtDg4SGScGPDvi76RvSwM9kXZ6EkbkbyRSN2cvGdWuW4jmq0+q/vNmvPWa538+meU657g4zNi/sX3BREn4fawTgQBpRU8fWcuVSsecJcYCg8oMLTJpALp3igU7x4FSGi+Eh/xEcKSXER7SjxfddiuV1jbNThCmsl2LUdIhoJUYhJZOic5BDbH/YQETMs/ERWzQWmYH3+aJIfbK+CmRI6FR/gtZjal7nW0GQZER4ODa9MTZCCj1Cv2RWUwRaCCPq4JD30mkbmvRsHQ/U9MLou983S+6fJKPafjpuLCcBr1CSetwSUqLi3g6+mXMLyy7R5tkP+FFRwp2kEyz+Qjm0QdrA7K+W2821+cFywChufTljNhlq1Pn2FQDhpudO0ie2TihCmM3trRVR+ChxV0JRDDztVMVOM8FK7Y5tEo/kXAwRCen94IySTBKmMlq6smkUX1ZfmXFdju3J5/eO574eeaR9xY2BQgMqpE+NMUwysPwqnYmjnhfVBSTuM5yAVLxIj5GpkuCnjDsectTfxlJcvnSue1AV0T40HaLj15kvi6vcGJMGHx5WA8nclS5QdcDT9qMNpUK5C6IxKb5LFkpoTgPnhZ0TVWNrxNA6sLrOy78D+vsg7dNPNOy7EAPh+5Fcf+cVfVfoRO2oSct8+UcXQAAAAAAA==">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#080808;--fg:#ededed;--muted:#777;--line:#242424;--font:'Chewy',cursive}
+:root{color-scheme:dark;--bg:#080708;--fg:#f1edef;--muted:#988d91;--line:#302429;--font:'Chewy',cursive}
 *{box-sizing:border-box;font-family:var(--font);font-weight:400}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font-size:18px}
+html{scroll-behavior:smooth;scroll-padding-top:28px}
+body{margin:0;background:var(--bg);color:var(--fg);font-size:18px;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-a:hover{color:#aaa}
-.wrap{width:min(920px,calc(100% - 44px));margin:auto}
-header{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:11px;font-size:25px}
-.brand img{width:34px;height:34px;object-fit:cover}
-nav{display:flex;gap:24px;color:var(--muted);font-size:17px}
-main{padding:112px 0 90px}
-.hero{display:grid;grid-template-columns:1fr 150px;gap:40px;align-items:center}
-.kicker{color:var(--muted);font-size:16px}
-h1{font-size:clamp(68px,12vw,112px);line-height:.95;margin:15px 0 20px;letter-spacing:-1px}
-.intro{font-size:24px;line-height:1.35;color:#aaa;max-width:580px;margin:0}
-.links{display:flex;gap:22px;margin-top:30px;color:#ccc;font-size:18px;flex-wrap:wrap}
-.avatar{width:132px;height:132px;border-radius:50%;object-fit:cover;border:1px solid #333;background:#111}
-.status{display:flex;align-items:center;gap:8px;margin-top:18px;color:var(--muted);font-size:15px}
-.dot{width:7px;height:7px;border-radius:50%;background:#666}
-.dot.online{background:#8bd5a5}
-section{border-top:1px solid var(--line);padding:34px 0;margin-top:78px}
-.section-title{font-size:24px;margin:0 0 24px;color:#ddd}
-.project{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:17px 0;border-top:1px solid #1d1d1d}
-.project:first-of-type{border-top:0}
-.project-name{font-size:22px}
-.project-desc{color:var(--muted);font-size:17px}
-.now{display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-top:1px solid #1d1d1d}
-.now:first-of-type{border-top:0}
-.now-label{color:var(--muted)}
-.now-value{text-align:right;max-width:65%;overflow-wrap:anywhere}
-#spotify-art{width:42px;height:42px;object-fit:cover;display:none;margin-left:12px;vertical-align:middle}
-footer{padding:28px 0 36px;border-top:1px solid var(--line);color:#666;font-size:15px;display:flex;justify-content:space-between}
-@media(max-width:600px){.wrap{width:calc(100% - 36px)}header{height:68px}nav{gap:14px;font-size:15px}main{padding:76px 0 55px}.hero{grid-template-columns:1fr;gap:28px}.avatar{grid-row:1;width:88px;height:88px}h1{font-size:76px;margin:12px 0 16px}.intro{font-size:21px}.links{gap:17px;font-size:17px}section{margin-top:58px;padding-top:26px}.project{grid-template-columns:105px 1fr;gap:12px}.project-desc{font-size:15px}.now{font-size:16px}footer{gap:8px;flex-direction:column}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.wrap{width:min(1000px,calc(100% - 52px));margin:auto}
+header{height:86px;display:flex;align-items:center;border-bottom:1px solid #ffffff12}
+.brand{display:flex;align-items:center;gap:12px;font-size:27px;letter-spacing:.2px}
+.brand img{width:37px;height:37px;object-fit:contain}
+main{padding:110px 0 100px}
+.hero{min-height:370px;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font-size:15px;color:var(--muted);letter-spacing:.5px}
+h1{font-size:clamp(92px,16vw,164px);line-height:.9;letter-spacing:-3px;margin:18px 0 20px}
+.intro{margin:0;color:#a99fa3;font-size:clamp(20px,3vw,26px);line-height:1.35;max-width:620px}
+.socials{display:flex;align-items:center;gap:13px;margin-top:32px}
+.social{width:46px;height:46px;border:1px solid #ffffff20;border-radius:50%;display:grid;place-items:center;color:#ddd;transition:background .2s,border-color .2s,transform .2s}
+.social:hover{background:#ffffff12;border-color:#ffffff55;transform:translateY(-3px)}
+.social svg{width:21px;height:21px;display:block;fill:currentColor}
+.social.instagram svg{fill:none;stroke:currentColor;stroke-width:1.8}
+.social.discord svg{width:23px;height:23px}
+section{margin-top:105px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px}
+.section-title{font-size:36px;margin:0}
+.section-meta{font-size:14px;color:var(--muted)}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.project{position:relative;min-height:305px;overflow:hidden;background:#0b0a0b;border:1px solid #ffffff18;border-radius:5px;display:flex;flex-direction:column;justify-content:flex-end}
+.project-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:32px;background:#080808;transition:transform .35s ease}
+.project:hover .project-image{transform:scale(1.045)}
+.project-info{position:relative;z-index:1;padding:18px 20px;background:linear-gradient(180deg,transparent,#080708 18%,#080708ee 100%);display:flex;align-items:center;justify-content:space-between}
+.project-name{font-size:25px}
+.project-type{color:#9d9297;font-size:15px}
+.music{position:relative;isolation:isolate;overflow:hidden;min-height:430px;padding:34px 38px 30px;border:1px solid #ffffff18;border-radius:5px;background:linear-gradient(120deg,#2b0d19,#11090e 65%,#080708)}
+.music:before{content:"";position:absolute;inset:-35px;z-index:-2;background-image:var(--cover,none);background-size:cover;background-position:center;filter:blur(48px) saturate(1.25);opacity:.36;transform:scale(1.15)}
+.music:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,#16090fe8,#180910b8 55%,#090708e8)}
+.track-head{display:flex;align-items:center;gap:17px}
+.cover{width:76px;height:76px;border-radius:4px;object-fit:cover;background:#21151a;box-shadow:0 8px 30px #0008;flex:0 0 auto}
+.track-meta{min-width:0}
+.track-state{font-size:13px;letter-spacing:.8px;color:#d8bfc8;margin:0 0 5px}
+.track-title{font-size:clamp(23px,4vw,34px);line-height:1.05;margin:0;overflow-wrap:anywhere}
+.track-artist{font-size:19px;color:#c7b7bd;margin-top:6px}
+.music-main{margin-top:66px;max-width:760px}
+.music-main .label{font-size:14px;color:#c7aeb8;letter-spacing:.8px}
+.big-track{font-size:clamp(48px,8vw,86px);line-height:.99;letter-spacing:-1px;margin:13px 0 8px;overflow-wrap:anywhere;text-shadow:0 4px 36px #0008}
+.album-name{font-size:18px;color:#c2afb6}
+.equalizer{display:flex;align-items:end;gap:4px;height:20px;margin-top:25px}
+.equalizer i{display:block;width:3px;background:#e7cbd5;border-radius:2px;opacity:.8;animation:wave 1s ease-in-out infinite alternate}
+.equalizer i:nth-child(1){height:7px}.equalizer i:nth-child(2){height:15px;animation-delay:.2s}.equalizer i:nth-child(3){height:10px;animation-delay:.4s}.equalizer i:nth-child(4){height:19px;animation-delay:.1s}.equalizer i:nth-child(5){height:12px;animation-delay:.3s}
+@keyframes wave{to{height:4px;opacity:.45}}
+.recent{margin-top:26px;border-top:1px solid #ffffff20;padding-top:16px}
+.recent-title{font-size:17px;color:#d7c9ce;margin-bottom:12px}
+.recent-list{display:grid;gap:10px}
+.recent-row{display:flex;align-items:center;gap:12px;min-width:0}
+.recent-row img{width:40px;height:40px;object-fit:cover;border-radius:3px;background:#241920}
+.recent-text{min-width:0}
+.recent-track{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recent-artist{font-size:14px;color:#a99aa0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.work{display:grid;grid-template-columns:110px 1fr;gap:28px;align-items:center;padding:30px;border:1px solid #ffffff18;background:#0b090a}
+.work-logo{width:94px;height:94px;object-fit:contain}
+.work-label{font-size:14px;color:#b6a6ac;margin-bottom:8px}
+.work-title{font-size:34px;margin:0 0 10px}
+.work-copy{max-width:650px;margin:0;color:#b4a8ad;font-size:19px;line-height:1.45}
+.work-founded{font-size:15px;color:#8f8288;margin-top:16px}
+footer{border-top:1px solid var(--line);padding:28px 0 36px;color:#756a6f;font-size:15px;display:flex;justify-content:space-between}
+@media(max-width:650px){.wrap{width:calc(100% - 34px)}header{height:70px}.brand{font-size:24px}.brand img{width:32px;height:32px}main{padding:77px 0 65px}.hero{min-height:330px}h1{font-size:clamp(78px,19vw,118px);letter-spacing:-2px}.intro{font-size:21px}.social{width:44px;height:44px}section{margin-top:76px}.section-title{font-size:31px}.projects{grid-template-columns:1fr;gap:13px}.project{min-height:280px}.music{min-height:400px;padding:23px 20px 22px}.cover{width:62px;height:62px}.track-artist{font-size:17px}.music-main{margin-top:58px}.big-track{font-size:clamp(43px,12vw,68px)}.work{grid-template-columns:70px 1fr;gap:17px;padding:20px}.work-logo{width:66px;height:66px}.work-title{font-size:29px}.work-copy{font-size:17px}footer{font-size:14px;gap:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-<a class="brand" href="#top"><img src="data:image/webp;base64,UklGRigEAABXRUJQVlA4IBwEAAAQGgCdASrAAMAAPmEwlEgkIqIhIhOY4IAMCWlu4XYBG+s57Uv7x0dDCX3UiKWst34zB/tOMXSWYzvQ2z2/UvsG/rYG+urDR1Jyd0NM+GYtd0NM+GYtdzoiTZwP8o0z4Y5ZdH/7+4xd+QtMye/uF6YHOc6Vhl1mkT/02rkfvP4nzQmJcwy40EqZD2Yh6VhotVV02Um5wdrcOibu9gI8ti3x8gNv/yR1JyKjwKL/NweAzrCdYcOMj+UuPQQ0z43q85a4zOk6Y8+eAHqYuxbqw0dScndDTPhmLXbAAP7/1KMALntj+X/QuZjh7pN3Lz4ssJJukUIllWU7ZHLL0SjDwEfvrslJ84ylN5f8fyQDe7Ow12mENlwhHwUvU+lYJ1VLXqWeu7V86849p2AhX/Zq4H1ziTrsH2s2kCE3bITGwMzfIjX+41ktRZodtcI8wjEhSC13VHpq8UtCy6LLb0Fz2eDDRDnUIzAo6HHNxI0oV3xAzL3dbmtnuaRghxVdmJ2DBqk5uInzPkaryLmCYsA72Tm1tblHu3XOgkb21p5aAVXNmpLumc+bp8XbXTL8UMrkeuLesATQTxbK7s+7PnL3z767CDYSjlkJqZNezdwKwT0TvUpAEdtQvfrI+CcXhJY+Dkqu8p0p/uRvnlRV/mX/INc94CPwGyk6uZz646gArgLtRkZFBC8ggprYMsZPwvNsbdh3dHwpfhtbRuWN/9QFod4cB7pQ3g25rZ7rtDg4SGScGPDvi76RvSwM9kXZ6EkbkbyRSN2cvGdWuW4jmq0+q/vNmvPWa538+meU657g4zNi/sX3BREn4fawTgQBpRU8fWcuVSsecJcYCg8oMLTJpALp3igU7x4FSGi+Eh/xEcKSXER7SjxfddiuV1jbNThCmsl2LUdIhoJUYhJZOic5BDbH/YQETMs/ERWzQWmYH3+aJIfbK+CmRI6FR/gtZjal7nW0GQZER4ODa9MTZCCj1Cv2RWUwRaCCPq4JD30mkbmvRsHQ/U9MLou983S+6fJKPafjpuLCcBr1CSetwSUqLi3g6+mXMLyy7R5tkP+FFRwp2kEyz+Qjm0QdrA7K+W2821+cFywChufTljNhlq1Pn2FQDhpudO0ie2TihCmM3trRVR+ChxV0JRDDztVMVOM8FK7Y5tEo/kXAwRCen94IySTBKmMlq6smkUX1ZfmXFdju3J5/eO574eeaR9xY2BQgMqpE+NMUwysPwqnYmjnhfVBSTuM5yAVLxIj5GpkuCnjDsectTfxlJcvnSue1AV0T40HaLj15kvi6vcGJMGHx5WA8nclS5QdcDT9qMNpUK5C6IxKb5LFkpoTgPnhZ0TVWNrxNA6sLrOy78D+vsg7dNPNOy7EAPh+5Fcf+cVfVfoRO2oSct8+UcXQAAAAAAA==" alt="">Aether</a>
-<nav><a href="#work">Work</a><a href="#now">Now</a></nav>
-</header>
+<header><a class="brand" href="#top"><img src="data:image/webp;base64,UklGRigEAABXRUJQVlA4IBwEAAAQGgCdASrAAMAAPmEwlEgkIqIhIhOY4IAMCWlu4XYBG+s57Uv7x0dDCX3UiKWst34zB/tOMXSWYzvQ2z2/UvsG/rYG+urDR1Jyd0NM+GYtd0NM+GYtdzoiTZwP8o0z4Y5ZdH/7+4xd+QtMye/uF6YHOc6Vhl1mkT/02rkfvP4nzQmJcwy40EqZD2Yh6VhotVV02Um5wdrcOibu9gI8ti3x8gNv/yR1JyKjwKL/NweAzrCdYcOMj+UuPQQ0z43q85a4zOk6Y8+eAHqYuxbqw0dScndDTPhmLXbAAP7/1KMALntj+X/QuZjh7pN3Lz4ssJJukUIllWU7ZHLL0SjDwEfvrslJ84ylN5f8fyQDe7Ow12mENlwhHwUvU+lYJ1VLXqWeu7V86849p2AhX/Zq4H1ziTrsH2s2kCE3bITGwMzfIjX+41ktRZodtcI8wjEhSC13VHpq8UtCy6LLb0Fz2eDDRDnUIzAo6HHNxI0oV3xAzL3dbmtnuaRghxVdmJ2DBqk5uInzPkaryLmCYsA72Tm1tblHu3XOgkb21p5aAVXNmpLumc+bp8XbXTL8UMrkeuLesATQTxbK7s+7PnL3z767CDYSjlkJqZNezdwKwT0TvUpAEdtQvfrI+CcXhJY+Dkqu8p0p/uRvnlRV/mX/INc94CPwGyk6uZz646gArgLtRkZFBC8ggprYMsZPwvNsbdh3dHwpfhtbRuWN/9QFod4cB7pQ3g25rZ7rtDg4SGScGPDvi76RvSwM9kXZ6EkbkbyRSN2cvGdWuW4jmq0+q/vNmvPWa538+meU657g4zNi/sX3BREn4fawTgQBpRU8fWcuVSsecJcYCg8oMLTJpALp3igU7x4FSGi+Eh/xEcKSXER7SjxfddiuV1jbNThCmsl2LUdIhoJUYhJZOic5BDbH/YQETMs/ERWzQWmYH3+aJIfbK+CmRI6FR/gtZjal7nW0GQZER4ODa9MTZCCj1Cv2RWUwRaCCPq4JD30mkbmvRsHQ/U9MLou983S+6fJKPafjpuLCcBr1CSetwSUqLi3g6+mXMLyy7R5tkP+FFRwp2kEyz+Qjm0QdrA7K+W2821+cFywChufTljNhlq1Pn2FQDhpudO0ie2TihCmM3trRVR+ChxV0JRDDztVMVOM8FK7Y5tEo/kXAwRCen94IySTBKmMlq6smkUX1ZfmXFdju3J5/eO574eeaR9xY2BQgMqpE+NMUwysPwqnYmjnhfVBSTuM5yAVLxIj5GpkuCnjDsectTfxlJcvnSue1AV0T40HaLj15kvi6vcGJMGHx5WA8nclS5QdcDT9qMNpUK5C6IxKb5LFkpoTgPnhZ0TVWNrxNA6sLrOy78D+vsg7dNPNOy7EAPh+5Fcf+cVfVfoRO2oSct8+UcXQAAAAAAA==" alt="">Aether</a></header>
 <main id="top">
-<div class="hero">
-<div>
-<div class="kicker">developer / maker</div>
-<h1>Nyx.</h1>
-<p class="intro">I build software, experiment with ideas, and make things that I wish existed.</p>
-<div class="links">
-<a href="https://github.com/dontcare-dev" target="_blank" rel="noopener">GitHub</a>
-<a href="https://instagram.com/nyxcxcxcx" target="_blank" rel="noopener">Instagram</a>
-<a href="https://discord.com/users/1516912322512158875" target="_blank" rel="noopener">Discord</a>
+<section class="hero" style="margin-top:0">
+<div class="eyebrow">INDEPENDENT CREATOR</div>
+<h1>431tf.</h1>
+<p class="intro">Building software, tools, and ideas worth using.</p>
+<div class="socials" aria-label="Social profiles">
+<a class="social" href="https://github.com/dontcare-dev" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.07c-3.1.67-3.76-1.31-3.76-1.31-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.16 1.71 1.16 1 .71 2.62.5 3.26.38.1-.72.39-1.22.7-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.21 1.16-2.99-.12-.28-.5-1.42.11-2.95 0 0 .95-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.1-1.43 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.16 1.77 1.16 2.99 0 4.29-2.62 5.24-5.11 5.52.4.35.75 1.03.75 2.08V22c0 .29.2.64.77.53A11.1 11.1 0 0 0 12 .9Z"/></svg></a>
+<a class="social instagram" href="https://instagram.com/nyxcxcxcx" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg></a>
+<a class="social discord" href="https://discord.com/users/1516912322512158875" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 5.2A18.7 18.7 0 0 0 15.1 3.8l-.6 1.2a17.3 17.3 0 0 0-5 0l-.6-1.2a18.7 18.7 0 0 0-4.6 1.4C1.4 9.5.6 13.7 1 17.8a18.8 18.8 0 0 0 5.7 2.9l1.2-1.9a12 12 0 0 1-1.9-.9l.5-.4a13.4 13.4 0 0 0 11 0l.5.4a12 12 0 0 1-1.9.9l1.2 1.9a18.8 18.8 0 0 0 5.7-2.9c.5-4.8-.8-9-3.3-12.6ZM8.7 15.3c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg></a>
 </div>
-<div class="status"><span class="dot" id="header-dot"></span><span id="header-status">connecting</span></div>
-</div>
-<img class="avatar" id="discord-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Discord avatar">
-</div>
-<section id="work">
-<h2 class="section-title">Selected work</h2>
-<div class="project"><div class="project-name">Enhanced</div><div class="project-desc">A developer workstation for code and creative tools.</div></div>
-<div class="project"><div class="project-name">Asteria</div><div class="project-desc">A Discord bot and community toolkit.</div></div>
-<div class="project"><div class="project-name">Study</div><div class="project-desc">A revision app built around notes and active recall.</div></div>
 </section>
-<section id="now">
-<h2 class="section-title">Currently</h2>
-<div class="now"><span class="now-label">Listening</span><span class="now-value"><span id="spotify-title">Nothing playing</span><img id="spotify-art" alt="Album art"></span></div>
-<div class="now"><span class="now-label">Artist</span><span class="now-value" id="spotify-artist">—</span></div>
-<div class="now"><span class="now-label">Activity</span><span class="now-value" id="activity-title">—</span></div>
-<div class="now"><span class="now-label">Details</span><span class="now-value" id="activity-sub">Discord presence</span></div>
+
+<section id="projects">
+<div class="section-head"><h2 class="section-title">projects</h2><span class="section-meta">02</span></div>
+<div class="projects">
+<a class="project" href="https://github.com/dontcare-dev" target="_blank" rel="noopener noreferrer"><img class="project-image" src="/assets/enhanced.webp" alt="Enhanced project icon"><div class="project-info"><span class="project-name">Enhanced</span><span class="project-type">Desktop</span></div></a>
+<a class="project" href="#" aria-label="Study project"><img class="project-image" src="/assets/study.webp" alt="Study project icon"><div class="project-info"><span class="project-name">Study</span><span class="project-type">Android</span></div></a>
+</div>
+</section>
+
+<section id="currently">
+<div class="section-head"><h2 class="section-title">currently</h2><span class="section-meta">LAST.FM</span></div>
+<div class="music" id="music-card">
+<div class="track-head">
+<img class="cover" id="track-cover" src="data:image/webp;base64,UklGRigEAABXRUJQVlA4IBwEAAAQGgCdASrAAMAAPmEwlEgkIqIhIhOY4IAMCWlu4XYBG+s57Uv7x0dDCX3UiKWst34zB/tOMXSWYzvQ2z2/UvsG/rYG+urDR1Jyd0NM+GYtd0NM+GYtdzoiTZwP8o0z4Y5ZdH/7+4xd+QtMye/uF6YHOc6Vhl1mkT/02rkfvP4nzQmJcwy40EqZD2Yh6VhotVV02Um5wdrcOibu9gI8ti3x8gNv/yR1JyKjwKL/NweAzrCdYcOMj+UuPQQ0z43q85a4zOk6Y8+eAHqYuxbqw0dScndDTPhmLXbAAP7/1KMALntj+X/QuZjh7pN3Lz4ssJJukUIllWU7ZHLL0SjDwEfvrslJ84ylN5f8fyQDe7Ow12mENlwhHwUvU+lYJ1VLXqWeu7V86849p2AhX/Zq4H1ziTrsH2s2kCE3bITGwMzfIjX+41ktRZodtcI8wjEhSC13VHpq8UtCy6LLb0Fz2eDDRDnUIzAo6HHNxI0oV3xAzL3dbmtnuaRghxVdmJ2DBqk5uInzPkaryLmCYsA72Tm1tblHu3XOgkb21p5aAVXNmpLumc+bp8XbXTL8UMrkeuLesATQTxbK7s+7PnL3z767CDYSjlkJqZNezdwKwT0TvUpAEdtQvfrI+CcXhJY+Dkqu8p0p/uRvnlRV/mX/INc94CPwGyk6uZz646gArgLtRkZFBC8ggprYMsZPwvNsbdh3dHwpfhtbRuWN/9QFod4cB7pQ3g25rZ7rtDg4SGScGPDvi76RvSwM9kXZ6EkbkbyRSN2cvGdWuW4jmq0+q/vNmvPWa538+meU657g4zNi/sX3BREn4fawTgQBpRU8fWcuVSsecJcYCg8oMLTJpALp3igU7x4FSGi+Eh/xEcKSXER7SjxfddiuV1jbNThCmsl2LUdIhoJUYhJZOic5BDbH/YQETMs/ERWzQWmYH3+aJIfbK+CmRI6FR/gtZjal7nW0GQZER4ODa9MTZCCj1Cv2RWUwRaCCPq4JD30mkbmvRsHQ/U9MLou983S+6fJKPafjpuLCcBr1CSetwSUqLi3g6+mXMLyy7R5tkP+FFRwp2kEyz+Qjm0QdrA7K+W2821+cFywChufTljNhlq1Pn2FQDhpudO0ie2TihCmM3trRVR+ChxV0JRDDztVMVOM8FK7Y5tEo/kXAwRCen94IySTBKmMlq6smkUX1ZfmXFdju3J5/eO574eeaR9xY2BQgMqpE+NMUwysPwqnYmjnhfVBSTuM5yAVLxIj5GpkuCnjDsectTfxlJcvnSue1AV0T40HaLj15kvi6vcGJMGHx5WA8nclS5QdcDT9qMNpUK5C6IxKb5LFkpoTgPnhZ0TVWNrxNA6sLrOy78D+vsg7dNPNOy7EAPh+5Fcf+cVfVfoRO2oSct8+UcXQAAAAAAA==" alt="Album artwork">
+<div class="track-meta">
+<p class="track-state" id="track-state">LAST PLAYED</p>
+<h3 class="track-title" id="track-title">Loading music</h3>
+<div class="track-artist" id="track-artist">Nyxieepie · Last.fm</div>
+</div>
+</div>
+<div class="music-main">
+<div class="label" id="music-label">LISTENING HISTORY</div>
+<h2 class="big-track" id="big-track">Music, lately.</h2>
+<div class="album-name" id="album-name">Your recent Last.fm scrobbles</div>
+<div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+</div>
+<div class="recent"><div class="recent-title">recent plays</div><div class="recent-list" id="recent-list"><div class="recent-row"><div class="recent-text"><div class="recent-track">Loading recent tracks…</div></div></div></div></div>
+</section>
+
+<section id="work">
+<div class="section-head"><h2 class="section-title">work</h2><span class="section-meta">AETHER</span></div>
+<div class="work">
+<img class="work-logo" src="data:image/webp;base64,UklGRigEAABXRUJQVlA4IBwEAAAQGgCdASrAAMAAPmEwlEgkIqIhIhOY4IAMCWlu4XYBG+s57Uv7x0dDCX3UiKWst34zB/tOMXSWYzvQ2z2/UvsG/rYG+urDR1Jyd0NM+GYtd0NM+GYtdzoiTZwP8o0z4Y5ZdH/7+4xd+QtMye/uF6YHOc6Vhl1mkT/02rkfvP4nzQmJcwy40EqZD2Yh6VhotVV02Um5wdrcOibu9gI8ti3x8gNv/yR1JyKjwKL/NweAzrCdYcOMj+UuPQQ0z43q85a4zOk6Y8+eAHqYuxbqw0dScndDTPhmLXbAAP7/1KMALntj+X/QuZjh7pN3Lz4ssJJukUIllWU7ZHLL0SjDwEfvrslJ84ylN5f8fyQDe7Ow12mENlwhHwUvU+lYJ1VLXqWeu7V86849p2AhX/Zq4H1ziTrsH2s2kCE3bITGwMzfIjX+41ktRZodtcI8wjEhSC13VHpq8UtCy6LLb0Fz2eDDRDnUIzAo6HHNxI0oV3xAzL3dbmtnuaRghxVdmJ2DBqk5uInzPkaryLmCYsA72Tm1tblHu3XOgkb21p5aAVXNmpLumc+bp8XbXTL8UMrkeuLesATQTxbK7s+7PnL3z767CDYSjlkJqZNezdwKwT0TvUpAEdtQvfrI+CcXhJY+Dkqu8p0p/uRvnlRV/mX/INc94CPwGyk6uZz646gArgLtRkZFBC8ggprYMsZPwvNsbdh3dHwpfhtbRuWN/9QFod4cB7pQ3g25rZ7rtDg4SGScGPDvi76RvSwM9kXZ6EkbkbyRSN2cvGdWuW4jmq0+q/vNmvPWa538+meU657g4zNi/sX3BREn4fawTgQBpRU8fWcuVSsecJcYCg8oMLTJpALp3igU7x4FSGi+Eh/xEcKSXER7SjxfddiuV1jbNThCmsl2LUdIhoJUYhJZOic5BDbH/YQETMs/ERWzQWmYH3+aJIfbK+CmRI6FR/gtZjal7nW0GQZER4ODa9MTZCCj1Cv2RWUwRaCCPq4JD30mkbmvRsHQ/U9MLou983S+6fJKPafjpuLCcBr1CSetwSUqLi3g6+mXMLyy7R5tkP+FFRwp2kEyz+Qjm0QdrA7K+W2821+cFywChufTljNhlq1Pn2FQDhpudO0ie2TihCmM3trRVR+ChxV0JRDDztVMVOM8FK7Y5tEo/kXAwRCen94IySTBKmMlq6smkUX1ZfmXFdju3J5/eO574eeaR9xY2BQgMqpE+NMUwysPwqnYmjnhfVBSTuM5yAVLxIj5GpkuCnjDsectTfxlJcvnSue1AV0T40HaLj15kvi6vcGJMGHx5WA8nclS5QdcDT9qMNpUK5C6IxKb5LFkpoTgPnhZ0TVWNrxNA6sLrOy78D+vsg7dNPNOy7EAPh+5Fcf+cVfVfoRO2oSct8+UcXQAAAAAAA==" alt="Aether logo">
+<div>
+<div class="work-label">INDEPENDENT SOFTWARE COMPANY</div>
+<h3 class="work-title">Aether</h3>
+<p class="work-copy">A small software company creating useful tools that solve real problems and make everyday life easier.</p>
+<div class="work-founded">Founded 25 December 2026</div>
+</div>
+</div>
 </section>
 </main>
-<footer><span>© 2026 Aether</span><span>Nyx</span></footer>
+<footer><span>© 2026 Aether</span><span>431tf</span></footer>
 </div>
 <script>
-    const DISCORD_ID = "1516912322512158875";
-    const avatar = document.getElementById("discord-avatar");
-    const headerDot = document.getElementById("header-dot");
-    const portraitDot = document.getElementById("portrait-dot");
-    const headerStatus = document.getElementById("header-status");
-    const portraitStatus = document.getElementById("portrait-status");
-    const spotifyTitle = document.getElementById("spotify-title");
-    const spotifyArtist = document.getElementById("spotify-artist");
-    const spotifyArt = document.getElementById("spotify-art");
-    const activityTitle = document.getElementById("activity-title");
-    const activitySub = document.getElementById("activity-sub");
-    let heartbeat = null;
-    let reconnectTimer = null;
-    let socket = null;
-    let intentionalClose = false;
-
-    function setPresenceStatus(status) {
-      const known = {online:"online",idle:"idle",dnd:"do not disturb",offline:"offline"};
-      const text = known[status] || "offline";
-      const online = status === "online";
-      headerStatus.textContent = text;
-      portraitStatus.textContent = "Discord · " + text;
-      headerDot.className = "dot" + (online ? " online" : "");
-      portraitDot.className = "dot" + (online ? " online" : "");
-    }
-
-    function renderPresence(data) {
-      if (!data) return;
-      setPresenceStatus(data.discord_status);
-      const user = data.discord_user;
-      if (user && user.avatar) {
-        const extension = user.avatar.startsWith("a_") ? "gif" : "webp";
-        avatar.src = "https://cdn.discordapp.com/avatars/" + DISCORD_ID + "/" + user.avatar + "." + extension + "?size=256";
-      }
-      const spotify = data.spotify;
-      if (spotify) {
-        spotifyTitle.textContent = spotify.song || "Unknown track";
-        spotifyArtist.textContent = spotify.artist || "Unknown artist";
-        if (spotify.album_art_url) {
-          spotifyArt.src = spotify.album_art_url;
-          spotifyArt.style.display = "block";
-        }
-      } else {
-        spotifyTitle.textContent = "Nothing playing right now";
-        spotifyArtist.textContent = "When music starts, it will show here.";
-        spotifyArt.removeAttribute("src");
-        spotifyArt.style.display = "none";
-      }
-      const activities = Array.isArray(data.activities) ? data.activities.filter(item => item && item.type !== 4) : [];
-      if (activities.length) {
-        activityTitle.textContent = activities[0].name || "Active";
-        activitySub.textContent = activities[0].details || activities[0].state || "On Discord";
-      } else {
-        activityTitle.textContent = "No active game";
-        activitySub.textContent = "Just hanging around";
-      }
-    }
-
-    function connectLanyard() {
-      if (intentionalClose) return;
-      try {
-        socket = new WebSocket("wss://api.lanyard.rest/socket");
-        socket.addEventListener("message", event => {
-          let packet;
-          try { packet = JSON.parse(event.data); } catch (_) { return; }
-          if (packet.op === 1 && packet.d) {
-            if (heartbeat) clearInterval(heartbeat);
-            heartbeat = setInterval(() => {
-              if (socket && socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify({op:3}));
-            }, packet.d.heartbeat_interval);
-            socket.send(JSON.stringify({op:2,d:{subscribe_to_ids:[DISCORD_ID]}}));
-          }
-          if (packet.op === 0 && packet.d) { const presence = packet.t === "INIT_STATE" ? (packet.d[DISCORD_ID] || packet.d) : packet.d; renderPresence(presence); }
-        });
-        socket.addEventListener("close", () => {
-          if (heartbeat) clearInterval(heartbeat);
-          setPresenceStatus("offline");
-          if (!intentionalClose) reconnectTimer = setTimeout(connectLanyard, 5000);
-        });
-        socket.addEventListener("error", () => {
-          if (socket && socket.readyState === WebSocket.OPEN) socket.close();
-        });
-      } catch (_) {
-        setPresenceStatus("offline");
-        reconnectTimer = setTimeout(connectLanyard, 8000);
-      }
-    }
-
-    const sections = ["home","about","projects","now"].map(id => document.getElementById(id)).filter(Boolean);
-    const navLinks = Array.from(document.querySelectorAll("[data-section]"));
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          navLinks.forEach(link => link.classList.toggle("active", link.dataset.section === entry.target.id));
-        }
-      });
-    }, {rootMargin:"-35% 0px -55% 0px"});
-    sections.forEach(section => observer.observe(section));
-    connectLanyard();
-    window.addEventListener("pagehide", () => {
-      intentionalClose = true;
-      if (heartbeat) clearInterval(heartbeat);
-      if (reconnectTimer) clearTimeout(reconnectTimer);
-      if (socket) socket.close();
-    });
-  </script>
+const LASTFM_PROFILE="https://www.last.fm/user/Nyxieepie";
+const $=id=>document.getElementById(id);
+const pickText=value=>typeof value==="string"?value:(value&&typeof value["#text"]==="string"?value["#text"]:"");
+function safeArtwork(track){
+  const images=Array.isArray(track?.image)?track.image:[];
+  for(let i=images.length-1;i>=0;i--){
+    const src=images[i]?.["#text"];
+    if(!src)continue;
+    try{const url=new URL(src);if(url.protocol==="https:"&&["lastfm.freetls.fastly.net","lastfm-img2.akamaized.net"].includes(url.hostname))return url.href}catch{}
+  }
+  return "";
+}
+function renderMusic(payload){
+  const tracks=payload?.recenttracks?.track;
+  const list=Array.isArray(tracks)?tracks:(tracks?[tracks]:[]);
+  if(!list.length){
+    $("track-state").textContent="LAST.FM";
+    $("track-title").textContent="No recent tracks";
+    $("track-artist").textContent="Nothing has been scrobbled yet.";
+    $("big-track").textContent="Nothing here yet.";
+    $("album-name").textContent="Check your Spotube Last.fm scrobbling settings.";
+    $("recent-list").replaceChildren();
+    return;
+  }
+  const first=list[0];
+  const playing=first["@attr"]?.nowplaying==="true";
+  const title=pickText(first.name)||"Unknown track";
+  const artist=pickText(first.artist)||"Unknown artist";
+  const album=pickText(first.album)||"";
+  const art=safeArtwork(first);
+  $("track-state").textContent=playing?"NOW PLAYING":"LAST SCROBBLED";
+  $("track-title").textContent=title;
+  $("track-artist").textContent=artist;
+  $("big-track").textContent=title;
+  $("album-name").textContent=album?album+" · "+artist:artist;
+  if(art){
+    $("track-cover").src=art;
+    $("music-card").style.setProperty("--cover",'url("'+art.replace(/["\\]/g,"")+'")');
+  }
+  $("music-label").textContent=playing?"NOW PLAYING":"RECENTLY PLAYED";
+  const recent=list.slice(playing?1:1,playing?4:4);
+  const host=$("recent-list");
+  host.replaceChildren();
+  for(const track of recent){
+    const row=document.createElement("div");row.className="recent-row";
+    const img=document.createElement("img");img.alt="";const image=safeArtwork(track);if(image)img.src=image;
+    const text=document.createElement("div");text.className="recent-text";
+    const name=document.createElement("div");name.className="recent-track";name.textContent=pickText(track.name)||"Unknown track";
+    const by=document.createElement("div");by.className="recent-artist";by.textContent=pickText(track.artist)||"Unknown artist";
+    text.append(name,by);row.append(img,text);host.append(row);
+  }
+}
+async function refreshLastFm(){
+  try{
+    const response=await fetch("/api/lastfm",{headers:{"Accept":"application/json"},cache:"no-store"});
+    const data=await response.json();
+    if(!response.ok||data.error)throw new Error(data.error||"Last.fm unavailable");
+    renderMusic(data);
+  }catch(error){
+    $("track-state").textContent="LAST.FM";
+    $("track-title").textContent="Music feed unavailable";
+    $("track-artist").textContent="Last.fm connection needs setup.";
+    $("big-track").textContent="Last.fm";
+    $("album-name").textContent="Recent tracks will appear here.";
+    $("recent-list").replaceChildren();
+  }
+}
+refreshLastFm();
+setInterval(refreshLastFm,60000);
+</script>
 </body>
 </html>

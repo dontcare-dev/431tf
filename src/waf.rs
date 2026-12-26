@@ -108,7 +108,7 @@ pub fn add_security_headers<B>(response: &mut Response<B>) {
         ("strict-transport-security", "max-age=31536000; includeSubDomains"),
         (
             "content-security-policy",
-            "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://cdn.discordapp.com https://media.discordapp.net https://i.scdn.co; connect-src 'self' wss://api.lanyard.rest https://api.lanyard.rest; upgrade-insecure-requests",
+            "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://lastfm.freetls.fastly.net https://lastfm-img2.akamaized.net; connect-src 'self' wss://api.lanyard.rest https://api.lanyard.rest; upgrade-insecure-requests",
         ),
         ("cache-control", "no-store"),
     ];

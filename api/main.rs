@@ -5,9 +5,10 @@ use axum::{
     middleware::{self, Next},
     response::{Html, IntoResponse, Response},
     routing::get,
-    Router,
+    Json, Router,
 };
 use std::net::{IpAddr, Ipv4Addr};
+use std::time::Duration;
 use tower::ServiceBuilder;
 use vercel_runtime::{axum::VercelLayer, Error};
 
@@ -32,12 +33,101 @@ async fn index() -> Response {
     response
 }
 
+async fn lastfm() -> Response {
+    let api_key = match std::env::var("LASTFM_API_KEY") {
+        Ok(value) if !value.trim().is_empty() => value,
+        _ => {
+            return (
+                StatusCode::SERVICE_UNAVAILABLE,
+                Json(serde_json::json!({"error": "Last.fm API key is not configured"})),
+            )
+                .into_response();
+        }
+    };
+
+    let client = match reqwest::Client::builder()
+        .user_agent("Aether/1.0 (personal music display)")
+        .timeout(Duration::from_secs(8))
+        .build()
+    {
+        Ok(client) => client,
+        Err(_) => {
+            return (
+                StatusCode::BAD_GATEWAY,
+                Json(serde_json::json!({"error": "Could not create Last.fm client"})),
+            )
+                .into_response();
+        }
+    };
+
+    let result = client
+        .get("https://ws.audioscrobbler.com/2.0/")
+        .query(&[
+            ("method", "user.getRecentTracks"),
+            ("user", "Nyxieepie"),
+            ("limit", "5"),
+            ("api_key", api_key.as_str()),
+            ("format", "json"),
+        ])
+        .send()
+        .await;
+
+    match result {
+        Ok(upstream) if upstream.status().is_success() => {
+            match upstream.json::<serde_json::Value>().await {
+                Ok(data) if data.get("recenttracks").is_some() => Json(data).into_response(),
+                Ok(_) => (
+                    StatusCode::BAD_GATEWAY,
+                    Json(serde_json::json!({"error": "Last.fm returned an unexpected response"})),
+                )
+                    .into_response(),
+                Err(_) => (
+                    StatusCode::BAD_GATEWAY,
+                    Json(serde_json::json!({"error": "Could not read Last.fm response"})),
+                )
+                    .into_response(),
+            }
+        }
+        Ok(_) => (
+            StatusCode::BAD_GATEWAY,
+            Json(serde_json::json!({"error": "Last.fm request failed"})),
+        )
+            .into_response(),
+        Err(_) => (
+            StatusCode::BAD_GATEWAY,
+            Json(serde_json::json!({"error": "Last.fm is unreachable"})),
+        )
+            .into_response(),
+    }
+}
+
+async fn study_image() -> Response {
+    image_response(include_bytes!("../static/study.webp"))
+}
+
+async fn enhanced_image() -> Response {
+    image_response(include_bytes!("../static/enhanced.webp"))
+}
+
+fn image_response(bytes: &'static [u8]) -> Response {
+    let mut response = Response::new(Body::from(bytes));
+    response.headers_mut().insert(
+        header::CONTENT_TYPE,
+        HeaderValue::from_static("image/webp"),
+    );
+    response.headers_mut().insert(
+        header::CACHE_CONTROL,
+        HeaderValue::from_static("public, max-age=86400"),
+    );
+    response
+}
+
 async fn health() -> &'static str {
     "ok"
 }
 
 async fn robots() -> &'static str {
-    "User-agent: *\nDisallow: /\n"
+    "User-agent: *\\nDisallow: /\\n"
 }
 
 async fn not_found() -> impl IntoResponse {
@@ -103,6 +193,9 @@ async fn main() -> Result<(), Error> {
 
     let router = Router::new()
         .route("/", get(index))
+        .route("/api/lastfm", get(lastfm))
+        .route("/assets/study.webp", get(study_image))
+        .route("/assets/enhanced.webp", get(enhanced_image))
         .route("/healthz", get(health))
         .route("/robots.txt", get(robots))
         .fallback(not_found)
