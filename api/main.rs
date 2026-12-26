@@ -88,65 +88,6 @@ async fn lastfm() -> Response {
     }
 }
 
-async fn discord_presence() -> Response {
-    let user_id = ["DISCORD_USER_ID", "LANYARD_USER_ID", "LANYARD_ID"]
-        .iter()
-        .find_map(|name| std::env::var(name).ok().filter(|value| !value.trim().is_empty()))
-        .unwrap_or_default();
-
-    if user_id.len() < 16 || user_id.len() > 22 || !user_id.bytes().all(|byte| byte.is_ascii_digit()) {
-        return (StatusCode::SERVICE_UNAVAILABLE,
-            Json(serde_json::json!({"error":"Discord user ID is not configured"}))).into_response();
-    }
-
-    let client = match reqwest::Client::builder()
-        .user_agent("Aether/1.0 (personal portfolio)")
-        .timeout(Duration::from_secs(6))
-        .build() {
-        Ok(client) => client,
-        Err(_) => return (StatusCode::BAD_GATEWAY,
-            Json(serde_json::json!({"error":"Could not create Discord presence client"}))).into_response(),
-    };
-
-    let upstream = match client.get(format!("https://api.lanyard.rest/v1/users/{}", user_id)).send().await {
-        Ok(response) if response.status().is_success() => response,
-        _ => return (StatusCode::BAD_GATEWAY,
-            Json(serde_json::json!({"error":"Discord presence is unavailable"}))).into_response(),
-    };
-
-    let payload = match upstream.json::<serde_json::Value>().await {
-        Ok(value) => value,
-        Err(_) => return (StatusCode::BAD_GATEWAY,
-            Json(serde_json::json!({"error":"Could not read Discord presence"}))).into_response(),
-    };
-    let data = match payload.get("data") {
-        Some(value) => value,
-        None => return (StatusCode::BAD_GATEWAY,
-            Json(serde_json::json!({"error":"Discord presence response was incomplete"}))).into_response(),
-    };
-    let user = data.get("discord_user");
-    let id = user.and_then(|value| value.get("id"))
-        .and_then(|value| value.as_str()).unwrap_or(&user_id);
-    let avatar_url = user.and_then(|value| value.get("avatar"))
-        .and_then(|value| value.as_str())
-        .map(|hash| {
-            let extension = if hash.starts_with("a_") { "gif" } else { "webp" };
-            format!("https://cdn.discordapp.com/avatars/{}/{}.{}?size=256", id, hash, extension)
-        }).unwrap_or_default();
-    let username = user.and_then(|value| value.get("username"))
-        .and_then(|value| value.as_str()).unwrap_or("nyx");
-    let display_name = user.and_then(|value| value.get("global_name"))
-        .and_then(|value| value.as_str()).unwrap_or(username);
-    let status = data.get("discord_status").and_then(|value| value.as_str()).unwrap_or("offline");
-
-    Json(serde_json::json!({
-        "username": username,
-        "display_name": display_name,
-        "avatar_url": avatar_url,
-        "status": status
-    })).into_response()
-}
-
 async fn study_image() -> Response { image_response(include_bytes!("../static/study.webp")) }
 async fn enhanced_image() -> Response { image_response(include_bytes!("../static/enhanced.webp")) }
 
@@ -290,7 +231,6 @@ async fn main() -> Result<(), Error> {
         .route("/", get(index))
         .route("/_gate/verify", post(challenge_verify))
         .route("/api/lastfm", get(lastfm))
-        .route("/api/discord", get(discord_presence))
         .route("/assets/study.webp", get(study_image))
         .route("/assets/enhanced.webp", get(enhanced_image))
         .route("/healthz", get(health))
