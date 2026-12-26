@@ -1,10 +1,9 @@
 use axum::{
-    body::Body,
-    http::{header, Request, Response},
+    http::{header, HeaderName, HeaderValue, Request, Response},
 };
 use std::{
     collections::HashMap,
-    net::{IpAddr, SocketAddr},
+    net::IpAddr,
     sync::{Arc, Mutex},
     time::{Duration, Instant},
 };
@@ -69,7 +68,7 @@ pub fn client_ip<B>(request: &Request<B>, remote_ip: IpAddr, trust_proxy_headers
 
     request
         .headers()
-        .get(header::X_FORWARDED_FOR)
+        .get("x-forwarded-for")
         .and_then(|value| value.to_str().ok())
         .and_then(|value| value.split(',').next())
         .and_then(|value| value.trim().parse::<IpAddr>().ok())
@@ -98,45 +97,31 @@ pub fn is_suspicious_path(path: &str) -> bool {
 
 pub fn add_security_headers<B>(response: &mut Response<B>) {
     let headers = response.headers_mut();
-    headers.insert(
-        header::X_CONTENT_TYPE_OPTIONS,
-        "nosniff".parse().expect("valid header"),
-    );
-    headers.insert(
-        header::X_FRAME_OPTIONS,
-        "DENY".parse().expect("valid header"),
-    );
-    headers.insert(
-        header::REFERRER_POLICY,
-        "strict-origin-when-cross-origin".parse().expect("valid header"),
-    );
-    headers.insert(
-        header::PERMISSIONS_POLICY,
-        "camera=(), microphone=(), geolocation=()"
-            .parse()
-            .expect("valid header"),
-    );
-    headers.insert(
-        header::STRICT_TRANSPORT_SECURITY,
-        "max-age=31536000; includeSubDomains"
-            .parse()
-            .expect("valid header"),
-    );
-    headers.insert(
-        header::CONTENT_SECURITY_POLICY,
-        "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://cdn.discordapp.com https://media.discordapp.net https://i.scdn.co; connect-src 'self' wss://api.lanyard.rest https://api.lanyard.rest; upgrade-insecure-requests"
-            .parse()
-            .expect("valid header"),
-    );
-    headers.insert(
-        header::CACHE_CONTROL,
-        "no-store".parse().expect("valid header"),
-    );
+    let values = [
+        ("x-content-type-options", "nosniff"),
+        ("x-frame-options", "DENY"),
+        ("referrer-policy", "strict-origin-when-cross-origin"),
+        ("permissions-policy", "camera=(), microphone=(), geolocation=()"),
+        ("strict-transport-security", "max-age=31536000; includeSubDomains"),
+        (
+            "content-security-policy",
+            "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://cdn.discordapp.com https://media.discordapp.net https://i.scdn.co; connect-src 'self' wss://api.lanyard.rest https://api.lanyard.rest; upgrade-insecure-requests",
+        ),
+        ("cache-control", "no-store"),
+    ];
+
+    for (name, value) in values {
+        headers.insert(
+            HeaderName::from_static(name),
+            HeaderValue::from_static(value),
+        );
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use axum::body::Body;
     use std::net::{IpAddr, Ipv4Addr};
 
     #[test]
