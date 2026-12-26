@@ -173,7 +173,7 @@ pub fn add_security_headers<B>(response: &mut Response<B>) {
         ("permissions-policy", "camera=(), microphone=(), geolocation=()"),
         ("cross-origin-resource-policy", "same-origin"),
         ("strict-transport-security", "max-age=31536000; includeSubDomains"),
-        ("content-security-policy", "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://lastfm.freetls.fastly.net https://lastfm-img2.akamaized.net; connect-src 'self'; upgrade-insecure-requests"),
+        ("content-security-policy", "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://lastfm.freetls.fastly.net https://lastfm-img2.akamaized.net https://cdn.discordapp.com; connect-src 'self'; upgrade-insecure-requests"),
         ("cache-control", "private, no-store, max-age=0"),
         ("x-robots-tag", "noindex, nofollow, noarchive"),
     ];
