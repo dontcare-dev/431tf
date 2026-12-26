@@ -105,7 +105,7 @@ async fn not_found() -> impl IntoResponse { (StatusCode::NOT_FOUND, "Not found")
 
 fn challenge_page(token: &str) -> Response {
         let safe_token = serde_json::to_string(token).unwrap_or_else(|_| String::new());
-    let page = r#"<!doctype html>
+    let page = r##"<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#080708">
 <title>Checking browser · Aether</title>
@@ -135,7 +135,7 @@ async function run(){
  }catch(error){state.textContent=error.message||"Browser check failed. Refresh the page.";}
 }
 run();
-</script></body></html>"#.replace("__TOKEN__", &safe_token);
+</script></body></html>"##.replace("__TOKEN__", &safe_token);
     let mut response = (StatusCode::FORBIDDEN, Html(page)).into_response();
     response.headers_mut().insert(header::CACHE_CONTROL,
         HeaderValue::from_static("private, no-store, max-age=0"));
