@@ -110,7 +110,7 @@ async fn enhanced_image() -> Response {
 }
 
 fn image_response(bytes: &'static [u8]) -> Response {
-    let mut response = Response::new(Body::from(bytes));
+    let mut response = Response::new(Body::from(bytes.to_vec()));
     response.headers_mut().insert(
         header::CONTENT_TYPE,
         HeaderValue::from_static("image/webp"),
