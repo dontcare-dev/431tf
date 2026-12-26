@@ -107,7 +107,7 @@ async fn waf_middleware(
         .is_some_and(|length| length > 16_384)
     {
         Some((StatusCode::PAYLOAD_TOO_LARGE, "Request too large", None))
-    } else if !state.waf.allow_request(ip) {
+    } else if !state.waf.allow_request(ip, path) {
         Some((StatusCode::TOO_MANY_REQUESTS, "Too many requests", None))
     } else {
         None
