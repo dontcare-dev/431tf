@@ -1,7 +1,7 @@
 use axum::{
     body::Body,
     extract::{ConnectInfo, State},
-    http::{header, HeaderValue, Method, Request, StatusCode},
+    http::{header, HeaderValue, Request, StatusCode},
     middleware::{self, Next},
     response::{Html, IntoResponse, Response},
     routing::get,
@@ -97,7 +97,7 @@ async fn waf_middleware(
 
     let rejection = if is_suspicious_path(path) {
         Some((StatusCode::NOT_FOUND, "Not found", None))
-    } else if !matches!(*req.method(), Method::GET | Method::HEAD) {
+    } else if !matches!(req.method().as_str(), "GET" | "HEAD") {
         Some((StatusCode::METHOD_NOT_ALLOWED, "Method not allowed", Some("GET, HEAD")))
     } else if req
         .headers()
