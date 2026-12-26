@@ -139,8 +139,6 @@ run();
     let mut response = (StatusCode::FORBIDDEN, Html(page)).into_response();
     response.headers_mut().insert(header::CACHE_CONTROL,
         HeaderValue::from_static("private, no-store, max-age=0"));
-    response.headers_mut().insert(header::X_ROBOTS_TAG,
-        HeaderValue::from_static("noindex, nofollow, noarchive"));
     response
 }
 
