@@ -11,8 +11,8 @@ use std::{
 
 type HmacSha256 = Hmac<Sha256>;
 const WINDOW: Duration = Duration::from_secs(60);
-const COOKIE_LIFETIME: u64 = 30 * 60;
-const CHALLENGE_LIFETIME: u64 = 30 * 60;
+const COOKIE_LIFETIME: u64 = 10 * 60;
+const CHALLENGE_LIFETIME: u64 = 5 * 60;
 const MAX_BUCKETS: usize = 16_384;
 
 #[derive(Clone)]
@@ -28,10 +28,10 @@ impl WafState {
     }
 
     pub fn allow_request(&self, ip: IpAddr, path: &str) -> bool {
-        let (group, limit) = if path == "/_gate/verify" { ("verify", 12) }
-            else if path.starts_with("/api/") { ("api", 8) }
-            else if path.starts_with("/assets/") { ("assets", 36) }
-            else { ("page", 45) };
+        let (group, limit) = if path == "/_gate/verify" { ("verify", 5) }
+            else if path.starts_with("/api/") { ("api", 5) }
+            else if path.starts_with("/assets/") { ("assets", 40) }
+            else { ("page", 10) };
 
         let mut buckets = self.buckets.lock().unwrap_or_else(|error| error.into_inner());
         if !buckets.contains_key(&(ip, group)) && buckets.len() >= MAX_BUCKETS {
@@ -71,11 +71,12 @@ pub fn is_protected_path(path: &str) -> bool {
 
 pub fn is_suspicious_path(path: &str) -> bool {
     let path = path.to_ascii_lowercase();
-    const BLOCKED: [&str; 18] = [
+    const BLOCKED: [&str; 27] = [
         "../", "%2e%2e", "/.git", "/.env", "/wp-admin", "/wp-login.php",
         "/phpmyadmin", "/phpunit", "/cgi-bin", "/etc/passwd", "/server-status",
         "/actuator", "/vendor/phpunit", "/.well-known/security.txt", "/config.php",
-        "/backup", "/dump.sql", "/database.sql",
+        "/backup", "/dump.sql", "/database.sql", "/.svn", "/.hg", "/.DS_Store",
+        "/web.config", "/id_rsa", "/.aws", "/graphql", "/swagger", "/openapi.json",
     ];
     BLOCKED.iter().any(|pattern| path.contains(pattern))
 }
@@ -140,11 +141,11 @@ pub fn proof_is_valid(token: &str, counter: u64) -> bool {
     hash.update(b":");
     hash.update(counter.to_string().as_bytes());
     let digest = hash.finalize();
-    digest[0] == 0 && (digest[1] & 128) == 0
+    digest[0] == 0 && digest[1] == 0 && (digest[2] & 15) == 0
 }
 
 pub fn verify_challenge(secret: &str, token: &str, counter: u64, ip: IpAddr, ua: &str) -> bool {
-    counter <= 5_000_000 && verify_token(secret, token, ip, ua) && proof_is_valid(token, counter)
+    counter <= 15_000_000 && verify_token(secret, token, ip, ua) && proof_is_valid(token, counter)
 }
 
 pub fn has_valid_gate_cookie(headers: &HeaderMap, secret: &str, ip: IpAddr, ua: &str) -> bool {
@@ -202,7 +203,7 @@ mod tests {
     fn separates_route_limits() {
         let state = WafState::new(false);
         let ip = IpAddr::V4(Ipv4Addr::LOCALHOST);
-        for _ in 0..8 { assert!(state.allow_request(ip, "/api/lastfm")); }
+        for _ in 0..5 { assert!(state.allow_request(ip, "/api/lastfm")); }
         assert!(!state.allow_request(ip, "/api/lastfm"));
         assert!(state.allow_request(ip, "/"));
     }
