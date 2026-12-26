@@ -14,7 +14,8 @@ use std::{
 mod waf;
 use waf::{add_security_headers, client_ip, is_suspicious_path, WafState};
 
-const PAGE: &str = include_str!("../static/index.html");
+mod site;
+const PAGE: &str = site::PAGE;
 
 #[derive(Clone)]
 struct AppState {
