@@ -1,5 +1,5 @@
 use axum::{
-    http::{header, HeaderName, HeaderValue, Request, Response},
+    http::{HeaderName, HeaderValue, Request, Response},
 };
 use std::{
     collections::HashMap,
@@ -33,8 +33,11 @@ impl WafState {
     pub fn allow_request(&self, ip: IpAddr) -> bool {
         let mut buckets = self.buckets.lock().unwrap_or_else(|error| error.into_inner());
 
-        if buckets.len() > 4096 {
+        if !buckets.contains_key(&ip) && buckets.len() >= 8192 {
             buckets.retain(|_, bucket| bucket.started.elapsed() < Duration::from_secs(300));
+            if buckets.len() >= 8192 {
+                return false;
+            }
         }
 
         let bucket = buckets.entry(ip).or_insert_with(|| Bucket {
