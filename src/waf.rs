@@ -222,7 +222,7 @@ mod tests {
         let ip = IpAddr::V4(Ipv4Addr::LOCALHOST);
         let ua = "test browser";
         let token = create_challenge_token(secret, ip, ua).unwrap();
-        let counter = (0..=5_000_000).find(|n| proof_is_valid(&token, *n)).unwrap();
+        let counter = (0..=15_000_000).find(|n| proof_is_valid(&token, *n)).unwrap();
         assert!(verify_challenge(secret, &token, counter, ip, ua));
         assert!(!verify_challenge(secret, &token, counter, IpAddr::V4(Ipv4Addr::new(10, 0, 0, 1)), ua));
         assert!(!verify_challenge(secret, &token, counter, ip, "different browser"));
