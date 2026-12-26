@@ -124,17 +124,19 @@ async fn discord_presence() -> Response {
         None => return (StatusCode::BAD_GATEWAY,
             Json(serde_json::json!({"error":"Discord presence response was incomplete"}))).into_response(),
     };
-    let user = data.get("discord_user").unwrap_or(&serde_json::Value::Null);
-    let id = user.get("id").and_then(|value| value.as_str()).unwrap_or(&user_id);
-    let avatar = user.get("avatar").and_then(|value| value.as_str());
-    let avatar_url = avatar.map(|hash| {
-        let extension = if hash.starts_with("a_") { "gif" } else { "webp" };
-        format!("https://cdn.discordapp.com/avatars/{}/{}/{}.{}?size=256", id, hash, "", extension)
-            .replace("//.{}", "/")
-            .replace(&format!("/{}/{}.{}?size=256", hash, extension), &format!("/{}.{}?size=256", hash, extension))
-    }).unwrap_or_default();
-    let username = user.get("username").and_then(|value| value.as_str()).unwrap_or("nyx");
-    let display_name = user.get("global_name").and_then(|value| value.as_str()).unwrap_or(username);
+    let user = data.get("discord_user");
+    let id = user.and_then(|value| value.get("id"))
+        .and_then(|value| value.as_str()).unwrap_or(&user_id);
+    let avatar_url = user.and_then(|value| value.get("avatar"))
+        .and_then(|value| value.as_str())
+        .map(|hash| {
+            let extension = if hash.starts_with("a_") { "gif" } else { "webp" };
+            format!("https://cdn.discordapp.com/avatars/{}/{}.{}?size=256", id, hash, extension)
+        }).unwrap_or_default();
+    let username = user.and_then(|value| value.get("username"))
+        .and_then(|value| value.as_str()).unwrap_or("nyx");
+    let display_name = user.and_then(|value| value.get("global_name"))
+        .and_then(|value| value.as_str()).unwrap_or(username);
     let status = data.get("discord_status").and_then(|value| value.as_str()).unwrap_or("offline");
 
     Json(serde_json::json!({
