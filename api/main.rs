@@ -90,6 +90,7 @@ async fn lastfm() -> Response {
 
 async fn study_image() -> Response { image_response(include_bytes!("../static/study.webp")) }
 async fn header_art_image() -> Response { image_response(include_bytes!("../static/header-art.webp")) }
+async fn aether_icon_image() -> Response { image_response(include_bytes!("../static/aether-icon.webp")) }
 async fn enhanced_image() -> Response { image_response(include_bytes!("../static/enhanced.webp")) }
 
 fn image_response(bytes: &'static [u8]) -> Response {
@@ -237,6 +238,7 @@ async fn main() -> Result<(), Error> {
         .route("/api/lastfm", get(lastfm))
         .route("/assets/study.webp", get(study_image))
         .route("/assets/header-art.webp", get(header_art_image))
+        .route("/assets/aether-icon.webp", get(aether_icon_image))
         .route("/assets/enhanced.webp", get(enhanced_image))
         .route("/healthz", get(health))
         .route("/robots.txt", get(robots))
