@@ -88,6 +88,63 @@ async fn lastfm() -> Response {
     }
 }
 
+async fn discord_presence() -> Response {
+    let user_id = ["DISCORD_USER_ID", "LANYARD_USER_ID", "LANYARD_ID"]
+        .iter()
+        .find_map(|name| std::env::var(name).ok().filter(|value| !value.trim().is_empty()))
+        .unwrap_or_default();
+
+    if user_id.len() < 16 || user_id.len() > 22 || !user_id.bytes().all(|byte| byte.is_ascii_digit()) {
+        return (StatusCode::SERVICE_UNAVAILABLE,
+            Json(serde_json::json!({"error":"Discord user ID is not configured"}))).into_response();
+    }
+
+    let client = match reqwest::Client::builder()
+        .user_agent("Aether/1.0 (personal portfolio)")
+        .timeout(Duration::from_secs(6))
+        .build() {
+        Ok(client) => client,
+        Err(_) => return (StatusCode::BAD_GATEWAY,
+            Json(serde_json::json!({"error":"Could not create Discord presence client"}))).into_response(),
+    };
+
+    let upstream = match client.get(format!("https://api.lanyard.rest/v1/users/{}", user_id)).send().await {
+        Ok(response) if response.status().is_success() => response,
+        _ => return (StatusCode::BAD_GATEWAY,
+            Json(serde_json::json!({"error":"Discord presence is unavailable"}))).into_response(),
+    };
+
+    let payload = match upstream.json::<serde_json::Value>().await {
+        Ok(value) => value,
+        Err(_) => return (StatusCode::BAD_GATEWAY,
+            Json(serde_json::json!({"error":"Could not read Discord presence"}))).into_response(),
+    };
+    let data = match payload.get("data") {
+        Some(value) => value,
+        None => return (StatusCode::BAD_GATEWAY,
+            Json(serde_json::json!({"error":"Discord presence response was incomplete"}))).into_response(),
+    };
+    let user = data.get("discord_user").unwrap_or(&serde_json::Value::Null);
+    let id = user.get("id").and_then(|value| value.as_str()).unwrap_or(&user_id);
+    let avatar = user.get("avatar").and_then(|value| value.as_str());
+    let avatar_url = avatar.map(|hash| {
+        let extension = if hash.starts_with("a_") { "gif" } else { "webp" };
+        format!("https://cdn.discordapp.com/avatars/{}/{}/{}.{}?size=256", id, hash, "", extension)
+            .replace("//.{}", "/")
+            .replace(&format!("/{}/{}.{}?size=256", hash, extension), &format!("/{}.{}?size=256", hash, extension))
+    }).unwrap_or_default();
+    let username = user.get("username").and_then(|value| value.as_str()).unwrap_or("nyx");
+    let display_name = user.get("global_name").and_then(|value| value.as_str()).unwrap_or(username);
+    let status = data.get("discord_status").and_then(|value| value.as_str()).unwrap_or("offline");
+
+    Json(serde_json::json!({
+        "username": username,
+        "display_name": display_name,
+        "avatar_url": avatar_url,
+        "status": status
+    })).into_response()
+}
+
 async fn study_image() -> Response { image_response(include_bytes!("../static/study.webp")) }
 async fn enhanced_image() -> Response { image_response(include_bytes!("../static/enhanced.webp")) }
 
@@ -107,15 +164,25 @@ fn challenge_page(token: &str) -> Response {
         let safe_token = serde_json::to_string(token).unwrap_or_else(|_| String::new());
     let page = r##"<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#080708">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b170e">
 <title>Checking browser · Aether</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#080708;color:#eee;font:18px system-ui,sans-serif}
-main{width:min(360px,calc(100% - 40px));text-align:center}.mark{font-size:28px;margin-bottom:28px}.spinner{width:23px;height:23px;border:2px solid #ffffff30;border-top-color:#eee;border-radius:50%;margin:25px auto;animation:spin .8s linear infinite}p{color:#999;font-size:14px}@keyframes spin{to{transform:rotate(360deg)}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,rgba(40,112,57,.24),transparent 58%),#080e0a;color:#edf6ef;font:16px system-ui,sans-serif}
+main{width:min(370px,calc(100% - 40px));text-align:center;padding:34px 24px;border:1px solid rgba(178,226,187,.12);border-radius:24px;background:rgba(15,27,18,.62);backdrop-filter:blur(18px);box-shadow:0 24px 90px rgba(0,0,0,.25)}
+.mark{font-size:13px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#a7e2b1;margin-bottom:28px}
+.spinner{width:27px;height:27px;border:2px solid rgba(231,248,234,.14);border-top-color:#a7e2b1;border-radius:50%;margin:27px auto;animation:spin .8s linear infinite;box-shadow:0 0 22px rgba(122,212,143,.12)}
+h1{font-size:18px;font-weight:600;letter-spacing:-.025em;margin:0}
+p{color:#899d8e;font-size:13px;line-height:1.7;margin:10px 0 0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.done .spinner{border:1px solid rgba(167,226,177,.5);background:rgba(73,144,88,.18);animation:none}
+.done .mark{color:#c5f3cc}.done h1{color:#b8edc0}
+@media(prefers-reduced-motion:reduce){.spinner{animation:none}}
 </style></head>
-<body><main><div class="mark">Aether</div><div>Checking your browser</div><div class="spinner"></div><p id="state">This should only take a moment.</p></main>
+<body><main id="card"><div class="mark">A E T H E R</div><h1 id="headline">Checking your browser</h1><div class="spinner" aria-hidden="true"></div><p id="state" aria-live="polite">Verifying this connection. This should only take a moment.</p></main>
 <script>
 const token=__TOKEN__;
+const card=document.getElementById("card");
+const headline=document.getElementById("headline");
 const state=document.getElementById("state");
 async function run(){
  try{
@@ -128,11 +195,15 @@ async function run(){
    counter++;
    if(counter%512===0)await new Promise(resolve=>setTimeout(resolve,0));
   }
-  if(!found)throw new Error("Could not verify this browser");
+  if(!found)throw new Error("Could not verify this browser. Refresh to try again.");
   const response=await fetch("/_gate/verify",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({token,counter})});
   if(!response.ok)throw new Error("Browser check failed. Refresh the page.");
-  location.reload();
- }catch(error){state.textContent=error.message||"Browser check failed. Refresh the page.";}
+  card.classList.add("done");
+  headline.textContent="Verified";
+  state.textContent="Connection verified successfully. Opening your site…";
+  document.querySelector(".mark").textContent="✓ VERIFIED";
+  setTimeout(()=>location.replace("/"),900);
+ }catch(error){headline.textContent="Check could not finish";state.textContent=error.message||"Browser check failed. Refresh the page.";}
 }
 run();
 </script></body></html>"##.replace("__TOKEN__", &safe_token);
@@ -217,6 +288,7 @@ async fn main() -> Result<(), Error> {
         .route("/", get(index))
         .route("/_gate/verify", post(challenge_verify))
         .route("/api/lastfm", get(lastfm))
+        .route("/api/discord", get(discord_presence))
         .route("/assets/study.webp", get(study_image))
         .route("/assets/enhanced.webp", get(enhanced_image))
         .route("/healthz", get(health))
