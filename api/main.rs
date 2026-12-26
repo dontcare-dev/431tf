@@ -1,5 +1,6 @@
 use axum::{
-    body::Body,
+    body::{Body, to_bytes},
+    extract::DefaultBodyLimit,
     extract::State,
     http::{header, HeaderMap, HeaderValue, Request, StatusCode},
     middleware::{self, Next},
@@ -21,7 +22,9 @@ use waf::{
     local_remote_ip, verify_challenge, WafState,
 };
 
-const PAGE: &str = include_str!("../static/index.html");
+#[path = "../src/site.rs"]
+mod site;
+const PAGE: &str = site::PAGE;
 
 #[derive(Clone)]
 struct AppState { waf: WafState }
@@ -32,6 +35,14 @@ struct VerifyPayload { token: String, counter: u64 }
 async fn index() -> Response { Html(PAGE).into_response() }
 
 async fn challenge_verify(headers: HeaderMap, Json(payload): Json<VerifyPayload>) -> Response {
+    let host = headers.get(header::HOST).and_then(|v| v.to_str().ok()).unwrap_or("");
+    let origin = headers.get(header::ORIGIN).and_then(|v| v.to_str().ok()).unwrap_or("");
+    let origin_host = origin.strip_prefix("https://").or_else(|| origin.strip_prefix("http://"))
+        .and_then(|v| v.split('/').next()).unwrap_or("");
+    let fetch_site = headers.get("sec-fetch-site").and_then(|v| v.to_str().ok()).unwrap_or("");
+    if host.is_empty() || !host.eq_ignore_ascii_case(origin_host) || fetch_site != "same-origin" {
+        return (StatusCode::FORBIDDEN, "Invalid verification origin").into_response();
+    }
     let ip = client_ip_from_headers(&headers, local_remote_ip(), true);
     let user_agent = headers.get(header::USER_AGENT).and_then(|v| v.to_str().ok()).unwrap_or("");
     let secret = std::env::var("AETHER_WAF_SECRET").unwrap_or_default();
@@ -136,10 +147,10 @@ async function run(){
  try{
   let counter=0,found=false;
   const encoder=new TextEncoder();
-  while(counter<5000000){
+  while(counter<15000000){
    const bytes=await crypto.subtle.digest("SHA-256",encoder.encode(token+":"+counter));
    const hash=new Uint8Array(bytes);
-   if(hash[0]===0&&(hash[1]&128)===0){found=true;break;}
+   if(hash[0]===0&&hash[1]===0&&(hash[2]&15)===0){found=true;break;}
    counter++;
    if(counter%512===0)await new Promise(resolve=>setTimeout(resolve,0));
   }
@@ -236,7 +247,7 @@ async fn main() -> Result<(), Error> {
     let state = AppState { waf: WafState::new(true) };
     let router = Router::new()
         .route("/", get(index))
-        .route("/_gate/verify", post(challenge_verify))
+        .route("/_gate/verify", post(challenge_verify).layer(DefaultBodyLimit::max(1024)))
         .route("/api/lastfm", get(lastfm))
         .route("/assets/study.webp", get(study_image))
         .route("/assets/header-art.webp", get(header_art_image))
