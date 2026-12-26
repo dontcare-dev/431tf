@@ -1,281 +1,43 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10090e">
-<meta name="description" content="431tf — developer, projects, music and Aether.">
-<title>431tf</title>
-<link rel="icon" href="data:image/webp;base64,UklGRigEAABXRUJQVlA4IBwEAAAQGgCdASrAAMAAPmEwlEgkIqIhIhOY4IAMCWlu4XYBG+s57Uv7x0dDCX3UiKWst34zB/tOMXSWYzvQ2z2/UvsG/rYG+urDR1Jyd0NM+GYtd0NM+GYtdzoiTZwP8o0z4Y5ZdH/7+4xd+QtMye/uF6YHOc6Vhl1mkT/02rkfvP4nzQmJcwy40EqZD2Yh6VhotVV02Um5wdrcOibu9gI8ti3x8gNv/yR1JyKjwKL/NweAzrCdYcOMj+UuPQQ0z43q85a4zOk6Y8+eAHqYuxbqw0dScndDTPhmLXbAAP7/1KMALntj+X/QuZjh7pN3Lz4ssJJukUIllWU7ZHLL0SjDwEfvrslJ84ylN5f8fyQDe7Ow12mENlwhHwUvU+lYJ1VLXqWeu7V86849p2AhX/Zq4H1ziTrsH2s2kCE3bITGwMzfIjX+41ktRZodtcI8wjEhSC13VHpq8UtCy6LLb0Fz2eDDRDnUIzAo6HHNxI0oV3xAzL3dbmtnuaRghxVdmJ2DBqk5uInzPkaryLmCYsA72Tm1tblHu3XOgkb21p5aAVXNmpLumc+bp8XbXTL8UMrkeuLesATQTxbK7s+7PnL3z767CDYSjlkJqZNezdwKwT0TvUpAEdtQvfrI+CcXhJY+Dkqu8p0p/uRvnlRV/mX/INc94CPwGyk6uZz646gArgLtRkZFBC8ggprYMsZPwvNsbdh3dHwpfhtbRuWN/9QFod4cB7pQ3g25rZ7rtDg4SGScGPDvi76RvSwM9kXZ6EkbkbyRSN2cvGdWuW4jmq0+q/vNmvPWa538+meU657g4zNi/sX3BREn4fawTgQBpRU8fWcuVSsecJcYCg8oMLTJpALp3igU7x4FSGi+Eh/xEcKSXER7SjxfddiuV1jbNThCmsl2LUdIhoJUYhJZOic5BDbH/YQETMs/ERWzQWmYH3+aJIfbK+CmRI6FR/gtZjal7nW0GQZER4ODa9MTZCCj1Cv2RWUwRaCCPq4JD30mkbmvRsHQ/U9MLou983S+6fJKPafjpuLCcBr1CSetwSUqLi3g6+mXMLyy7R5tkP+FFRwp2kEyz+Qjm0QdrA7K+W2821+cFywChufTljNhlq1Pn2FQDhpudO0ie2TihCmM3trRVR+ChxV0JRDDztVMVOM8FK7Y5tEo/kXAwRCen94IySTBKmMlq6smkUX1ZfmXFdju3J5/eO574eeaR9xY2BQgMqpE+NMUwysPwqnYmjnhfVBSTuM5yAVLxIj5GpkuCnjDsectTfxlJcvnSue1AV0T40HaLj15kvi6vcGJMGHx5WA8nclS5QdcDT9qMNpUK5C6IxKb5LFkpoTgPnhZ0TVWNrxNA6sLrOy78D+vsg7dNPNOy7EAPh+5Fcf+cVfVfoRO2oSct8+UcXQAAAAAAA==">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090b"><meta name="description" content="431tf — projects, music and Aether.">
+<title>431tf</title><link rel="icon" href="data:image/webp;base64,UklGRigEAABXRUJQVlA4IBwEAAAQGgCdASrAAMAAPmEwlEgkIqIhIhOY4IAMCWlu4XYBG+s57Uv7x0dDCX3UiKWst34zB/tOMXSWYzvQ2z2/UvsG/rYG+urDR1Jyd0NM+GYtd0NM+GYtdzoiTZwP8o0z4Y5ZdH/7+4xd+QtMye/uF6YHOc6Vhl1mkT/02rkfvP4nzQmJcwy40EqZD2Yh6VhotVV02Um5wdrcOibu9gI8ti3x8gNv/yR1JyKjwKL/NweAzrCdYcOMj+UuPQQ0z43q85a4zOk6Y8+eAHqYuxbqw0dScndDTPhmLXbAAP7/1KMALntj+X/QuZjh7pN3Lz4ssJJukUIllWU7ZHLL0SjDwEfvrslJ84ylN5f8fyQDe7Ow12mENlwhHwUvU+lYJ1VLXqWeu7V86849p2AhX/Zq4H1ziTrsH2s2kCE3bITGwMzfIjX+41ktRZodtcI8wjEhSC13VHpq8UtCy6LLb0Fz2eDDRDnUIzAo6HHNxI0oV3xAzL3dbmtnuaRghxVdmJ2DBqk5uInzPkaryLmCYsA72Tm1tblHu3XOgkb21p5aAVXNmpLumc+bp8XbXTL8UMrkeuLesATQTxbK7s+7PnL3z767CDYSjlkJqZNezdwKwT0TvUpAEdtQvfrI+CcXhJY+Dkqu8p0p/uRvnlRV/mX/INc94CPwGyk6uZz646gArgLtRkZFBC8ggprYMsZPwvNsbdh3dHwpfhtbRuWN/9QFod4cB7pQ3g25rZ7rtDg4SGScGPDvi76RvSwM9kXZ6EkbkbyRSN2cvGdWuW4jmq0+q/vNmvPWa538+meU657g4zNi/sX3BREn4fawTgQBpRU8fWcuVSsecJcYCg8oMLTJpALp3igU7x4FSGi+Eh/xEcKSXER7SjxfddiuV1jbNThCmsl2LUdIhoJUYhJZOic5BDbH/YQETMs/ERWzQWmYH3+aJIfbK+CmRI6FR/gtZjal7nW0GQZER4ODa9MTZCCj1Cv2RWUwRaCCPq4JD30mkbmvRsHQ/U9MLou983S+6fJKPafjpuLCcBr1CSetwSUqLi3g6+mXMLyy7R5tkP+FFRwp2kEyz+Qjm0QdrA7K+W2821+cFywChufTljNhlq1Pn2FQDhpudO0ie2TihCmM3trRVR+ChxV0JRDDztVMVOM8FK7Y5tEo/kXAwRCen94IySTBKmMlq6smkUX1ZfmXFdju3J5/eO574eeaR9xY2BQgMqpE+NMUwysPwqnYmjnhfVBSTuM5yAVLxIj5GpkuCnjDsectTfxlJcvnSue1AV0T40HaLj15kvi6vcGJMGHx5WA8nclS5QdcDT9qMNpUK5C6IxKb5LFkpoTgPnhZ0TVWNrxNA6sLrOy78D+vsg7dNPNOy7EAPh+5Fcf+cVfVfoRO2oSct8+UcXQAAAAAAA==">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#08070a;--fg:#f3eef1;--muted:#b0a4ad;--line:#ffffff20;--glass:rgba(255,255,255,.075);--font:'Chewy',cursive}
-*{box-sizing:border-box;font-family:var(--font);font-weight:400}
-html{scroll-behavior:smooth;scroll-padding-top:40px}
-body{margin:0;min-height:100vh;color:var(--fg);background:radial-gradient(ellipse at 12% 10%,#51213966,transparent 38%),radial-gradient(ellipse at 88% 28%,#30245b55,transparent 35%),radial-gradient(ellipse at 50% 85%,#3d182c44,transparent 42%),var(--bg);overflow-x:hidden}
-body:before,body:after{content:"";position:fixed;pointer-events:none;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.45}
-body:before{width:390px;height:390px;top:8%;left:-180px;background:#752849}
-body:after{width:430px;height:430px;right:-190px;bottom:4%;background:#3e326f}
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-.wrap{width:min(920px,calc(100% - 40px));margin:0 auto}
-.glass{background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 60px #0005,inset 0 1px 0 #ffffff18;backdrop-filter:blur(28px) saturate(165%);-webkit-backdrop-filter:blur(28px) saturate(165%)}
-header{height:80px;display:flex;align-items:center}
-.brand{display:flex;align-items:center;gap:12px;font-size:27px;letter-spacing:.15px}
-.brand img{width:36px;height:36px;object-fit:contain;filter:drop-shadow(0 3px 12px #fff2)}
-main{padding:44px 0 118px}
-.profile{padding:34px 36px 32px;border-radius:28px}
-.profile-top{display:flex;align-items:center;justify-content:space-between;gap:24px}
-.identity{min-width:0}
-h1{font-size:clamp(88px,15vw,150px);letter-spacing:-2px;line-height:.86;margin:0 0 14px}
-.handle{font-size:clamp(25px,4vw,35px);color:#c9bdc5}
-.avatar{width:116px;height:116px;flex:0 0 116px;border-radius:50%;padding:10px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#ffffff21,#ffffff07);border:1px solid #ffffff38;box-shadow:0 12px 35px #0007,inset 0 1px 0 #ffffff38;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
-.avatar img{width:100%;height:100%;object-fit:contain}
-.socials{display:flex;gap:13px;flex-wrap:wrap;margin:25px 0 0}
-.social{width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:rgba(225,222,238,.13);border:1px solid #ffffff24;color:#e5dfe5;box-shadow:inset 0 1px 0 #ffffff24,0 8px 26px #0003;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:transform .2s ease,background .2s ease,border-color .2s ease}
-.social:hover{transform:translateY(-4px);background:rgba(255,255,255,.22);border-color:#ffffff52}
-.social svg{width:23px;height:23px;display:block;fill:currentColor}
-.social.instagram svg{fill:none;stroke:currentColor;stroke-width:1.8}
-.social.discord svg{width:25px;height:25px}
-.bio{margin-top:30px;color:#d0c6cd;font-size:clamp(19px,2.5vw,23px);line-height:1.58}
-.bio p{margin:0}
-.bio p+p{margin-top:16px}
-.bio strong{color:#fff;font-weight:400}
-section{margin-top:30px;scroll-margin-top:35px}
-.section-shell{padding:26px;border-radius:26px}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 22px}
-.section-title{font-size:34px;margin:0;color:#f1eaf0}
-.section-count{font-size:15px;color:#b6aab2}
-.projects{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.project{min-height:300px;position:relative;overflow:hidden;border-radius:20px;border:1px solid #ffffff22;background:#120d15;isolation:isolate;box-shadow:0 16px 35px #0004;transition:transform .25s ease,border-color .25s ease}
-.project:hover{transform:translateY(-5px);border-color:#ffffff55}
-.project:after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#09070a08 24%,#09070a15 44%,#09070adf 100%)}
-.project-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform .45s ease}
-.project:hover .project-image{transform:scale(1.055)}
-.project-info{position:absolute;z-index:1;bottom:0;left:0;right:0;padding:18px 20px;display:flex;align-items:end;justify-content:space-between;gap:10px;background:linear-gradient(180deg,transparent,rgba(8,6,10,.56));}
-.project-name{font-size:29px;text-shadow:0 2px 16px #000}
-.project-type{font-size:15px;color:#d4c8d0;border:1px solid #ffffff35;border-radius:999px;padding:6px 11px;background:#ffffff13;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.music{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;padding:25px;min-height:390px;background:rgba(18,11,20,.46)}
-.music:before{content:"";position:absolute;inset:-50px;z-index:-2;background-image:var(--cover,linear-gradient(120deg,#511b34,#21142d));background-size:cover;background-position:center;filter:blur(45px) saturate(1.3);opacity:.65;transform:scale(1.15)}
-.music:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,rgba(22,10,19,.58),rgba(12,8,18,.76))}
-.track-head{display:flex;align-items:center;gap:17px}
-.cover{width:76px;height:76px;border-radius:16px;object-fit:cover;background:#221823;border:1px solid #ffffff3a;box-shadow:0 10px 26px #0007;flex:0 0 auto}
-.track-meta{min-width:0}
-.track-state{font-size:14px;letter-spacing:.7px;color:#e2cbd7;margin:0 0 5px}
-.track-title{font-size:clamp(23px,4vw,34px);line-height:1.08;margin:0;overflow-wrap:anywhere}
-.track-artist{font-size:19px;color:#d1c1ca;margin-top:6px}
-.music-main{margin-top:60px;max-width:740px}
-.music-label{font-size:15px;color:#e2cbd7;letter-spacing:.9px}
-.big-track{font-size:clamp(48px,8vw,84px);line-height:.98;letter-spacing:-1px;margin:12px 0 8px;overflow-wrap:anywhere;text-shadow:0 4px 30px #0009}
-.album-name{font-size:19px;color:#d3c1ca}
-.equalizer{display:flex;align-items:end;gap:4px;height:22px;margin-top:25px}
-.equalizer i{display:block;width:4px;background:#f0d9e3;border-radius:3px;opacity:.85;animation:wave 1s ease-in-out infinite alternate}
-.equalizer i:nth-child(1){height:7px}.equalizer i:nth-child(2){height:15px;animation-delay:.2s}.equalizer i:nth-child(3){height:10px;animation-delay:.4s}.equalizer i:nth-child(4){height:20px;animation-delay:.1s}.equalizer i:nth-child(5){height:12px;animation-delay:.3s}
-@keyframes wave{to{height:4px;opacity:.5}}
-.recent{margin-top:18px;padding:18px 20px;border-radius:20px}
-.recent-title{font-size:19px;color:#e7dce4;margin-bottom:13px}
-.recent-list{display:grid;gap:11px}
-.recent-row{display:flex;align-items:center;gap:12px;min-width:0}
-.recent-row img{width:43px;height:43px;object-fit:cover;border-radius:11px;background:#261b28;border:1px solid #ffffff1c}
-.recent-text{min-width:0}
-.recent-track{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.recent-artist{font-size:15px;color:#b7aab4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.work-card{display:grid;grid-template-columns:112px 1fr;gap:24px;align-items:center;padding:27px;border-radius:26px}
-.work-logo{width:100px;height:100px;object-fit:contain;padding:13px;border-radius:24px;background:#ffffff0b;border:1px solid #ffffff20;backdrop-filter:blur(20px)}
-.work-label{font-size:14px;color:#c6b6c0;letter-spacing:.6px;margin-bottom:6px}
-.work-title{font-size:37px;margin:0 0 8px}
-.work-copy{max-width:650px;margin:0;color:#d0c5cc;font-size:20px;line-height:1.45}
-.work-founded{font-size:15px;color:#a99ba5;margin-top:12px}
-footer{display:flex;justify-content:space-between;gap:14px;padding:30px 4px 8px;color:#9a8e97;font-size:15px}
-.dock{position:fixed;z-index:20;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:5px;padding:7px;border-radius:999px;background:rgba(28,24,33,.66);border:1px solid rgba(255,255,255,.24);box-shadow:0 16px 55px #0009,inset 0 1px 0 #ffffff24;backdrop-filter:blur(32px) saturate(175%);-webkit-backdrop-filter:blur(32px) saturate(175%)}
-.dock a{display:flex;align-items:center;gap:8px;padding:11px 15px;border-radius:999px;color:#c5bac3;font-size:16px;transition:background .2s ease,color .2s ease}
-.dock a:hover,.dock a.active{background:rgba(220,211,235,.17);color:#fff}
-.dock svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
-@media(max-width:640px){
- .wrap{width:calc(100% - 28px)}header{height:65px}.brand{font-size:24px}.brand img{width:32px;height:32px}
- main{padding:35px 0 108px}.profile{padding:23px 20px 23px;border-radius:23px}
- .profile-top{align-items:start;gap:14px}h1{font-size:clamp(68px,17vw,105px);letter-spacing:-1.5px;margin-top:4px}
- .handle{font-size:24px}.avatar{width:82px;height:82px;flex-basis:82px;padding:7px}
- .socials{gap:10px;margin-top:22px}.social{width:48px;height:48px}
- .bio{margin-top:24px;font-size:19px;line-height:1.52}
- section{margin-top:20px}.section-shell{padding:19px;border-radius:22px}.section-head{margin-bottom:17px}.section-title{font-size:30px}
- .projects{grid-template-columns:1fr;gap:13px}.project{min-height:270px;border-radius:17px}
- .music{min-height:370px;padding:20px;border-radius:22px}.cover{width:63px;height:63px;border-radius:13px}
- .track-title{font-size:25px}.track-artist{font-size:17px}.music-main{margin-top:55px}.big-track{font-size:clamp(42px,12vw,64px)}
- .recent{padding:16px;border-radius:18px}.work-card{grid-template-columns:67px 1fr;gap:15px;padding:19px;border-radius:22px}
- .work-logo{width:65px;height:65px;padding:8px;border-radius:18px}.work-title{font-size:30px}.work-copy{font-size:18px}
- footer{font-size:14px;flex-direction:column;gap:7px}
- .dock{width:calc(100% - 26px);justify-content:space-around;gap:1px;padding:6px}
- .dock a{padding:10px 11px;gap:6px;font-size:14px}
- .dock svg{width:18px;height:18px}
-}
-@media(max-width:380px){.dock a{padding:10px 8px;font-size:13px}.dock svg{width:17px;height:17px}.project{min-height:235px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header><a class="brand" href="#about"><img src="data:image/webp;base64,UklGRigEAABXRUJQVlA4IBwEAAAQGgCdASrAAMAAPmEwlEgkIqIhIhOY4IAMCWlu4XYBG+s57Uv7x0dDCX3UiKWst34zB/tOMXSWYzvQ2z2/UvsG/rYG+urDR1Jyd0NM+GYtd0NM+GYtdzoiTZwP8o0z4Y5ZdH/7+4xd+QtMye/uF6YHOc6Vhl1mkT/02rkfvP4nzQmJcwy40EqZD2Yh6VhotVV02Um5wdrcOibu9gI8ti3x8gNv/yR1JyKjwKL/NweAzrCdYcOMj+UuPQQ0z43q85a4zOk6Y8+eAHqYuxbqw0dScndDTPhmLXbAAP7/1KMALntj+X/QuZjh7pN3Lz4ssJJukUIllWU7ZHLL0SjDwEfvrslJ84ylN5f8fyQDe7Ow12mENlwhHwUvU+lYJ1VLXqWeu7V86849p2AhX/Zq4H1ziTrsH2s2kCE3bITGwMzfIjX+41ktRZodtcI8wjEhSC13VHpq8UtCy6LLb0Fz2eDDRDnUIzAo6HHNxI0oV3xAzL3dbmtnuaRghxVdmJ2DBqk5uInzPkaryLmCYsA72Tm1tblHu3XOgkb21p5aAVXNmpLumc+bp8XbXTL8UMrkeuLesATQTxbK7s+7PnL3z767CDYSjlkJqZNezdwKwT0TvUpAEdtQvfrI+CcXhJY+Dkqu8p0p/uRvnlRV/mX/INc94CPwGyk6uZz646gArgLtRkZFBC8ggprYMsZPwvNsbdh3dHwpfhtbRuWN/9QFod4cB7pQ3g25rZ7rtDg4SGScGPDvi76RvSwM9kXZ6EkbkbyRSN2cvGdWuW4jmq0+q/vNmvPWa538+meU657g4zNi/sX3BREn4fawTgQBpRU8fWcuVSsecJcYCg8oMLTJpALp3igU7x4FSGi+Eh/xEcKSXER7SjxfddiuV1jbNThCmsl2LUdIhoJUYhJZOic5BDbH/YQETMs/ERWzQWmYH3+aJIfbK+CmRI6FR/gtZjal7nW0GQZER4ODa9MTZCCj1Cv2RWUwRaCCPq4JD30mkbmvRsHQ/U9MLou983S+6fJKPafjpuLCcBr1CSetwSUqLi3g6+mXMLyy7R5tkP+FFRwp2kEyz+Qjm0QdrA7K+W2821+cFywChufTljNhlq1Pn2FQDhpudO0ie2TihCmM3trRVR+ChxV0JRDDztVMVOM8FK7Y5tEo/kXAwRCen94IySTBKmMlq6smkUX1ZfmXFdju3J5/eO574eeaR9xY2BQgMqpE+NMUwysPwqnYmjnhfVBSTuM5yAVLxIj5GpkuCnjDsectTfxlJcvnSue1AV0T40HaLj15kvi6vcGJMGHx5WA8nclS5QdcDT9qMNpUK5C6IxKb5LFkpoTgPnhZ0TVWNrxNA6sLrOy78D+vsg7dNPNOy7EAPh+5Fcf+cVfVfoRO2oSct8+UcXQAAAAAAA==" alt="">Aether</a></header>
-<main>
-<section class="profile glass" id="about" style="margin-top:0">
-<div class="profile-top">
-<div class="identity">
-<h1>431tf</h1>
-<div class="handle">developer & creator</div>
-</div>
-<div class="avatar"><img src="data:image/webp;base64,UklGRigEAABXRUJQVlA4IBwEAAAQGgCdASrAAMAAPmEwlEgkIqIhIhOY4IAMCWlu4XYBG+s57Uv7x0dDCX3UiKWst34zB/tOMXSWYzvQ2z2/UvsG/rYG+urDR1Jyd0NM+GYtd0NM+GYtdzoiTZwP8o0z4Y5ZdH/7+4xd+QtMye/uF6YHOc6Vhl1mkT/02rkfvP4nzQmJcwy40EqZD2Yh6VhotVV02Um5wdrcOibu9gI8ti3x8gNv/yR1JyKjwKL/NweAzrCdYcOMj+UuPQQ0z43q85a4zOk6Y8+eAHqYuxbqw0dScndDTPhmLXbAAP7/1KMALntj+X/QuZjh7pN3Lz4ssJJukUIllWU7ZHLL0SjDwEfvrslJ84ylN5f8fyQDe7Ow12mENlwhHwUvU+lYJ1VLXqWeu7V86849p2AhX/Zq4H1ziTrsH2s2kCE3bITGwMzfIjX+41ktRZodtcI8wjEhSC13VHpq8UtCy6LLb0Fz2eDDRDnUIzAo6HHNxI0oV3xAzL3dbmtnuaRghxVdmJ2DBqk5uInzPkaryLmCYsA72Tm1tblHu3XOgkb21p5aAVXNmpLumc+bp8XbXTL8UMrkeuLesATQTxbK7s+7PnL3z767CDYSjlkJqZNezdwKwT0TvUpAEdtQvfrI+CcXhJY+Dkqu8p0p/uRvnlRV/mX/INc94CPwGyk6uZz646gArgLtRkZFBC8ggprYMsZPwvNsbdh3dHwpfhtbRuWN/9QFod4cB7pQ3g25rZ7rtDg4SGScGPDvi76RvSwM9kXZ6EkbkbyRSN2cvGdWuW4jmq0+q/vNmvPWa538+meU657g4zNi/sX3BREn4fawTgQBpRU8fWcuVSsecJcYCg8oMLTJpALp3igU7x4FSGi+Eh/xEcKSXER7SjxfddiuV1jbNThCmsl2LUdIhoJUYhJZOic5BDbH/YQETMs/ERWzQWmYH3+aJIfbK+CmRI6FR/gtZjal7nW0GQZER4ODa9MTZCCj1Cv2RWUwRaCCPq4JD30mkbmvRsHQ/U9MLou983S+6fJKPafjpuLCcBr1CSetwSUqLi3g6+mXMLyy7R5tkP+FFRwp2kEyz+Qjm0QdrA7K+W2821+cFywChufTljNhlq1Pn2FQDhpudO0ie2TihCmM3trRVR+ChxV0JRDDztVMVOM8FK7Y5tEo/kXAwRCen94IySTBKmMlq6smkUX1ZfmXFdju3J5/eO574eeaR9xY2BQgMqpE+NMUwysPwqnYmjnhfVBSTuM5yAVLxIj5GpkuCnjDsectTfxlJcvnSue1AV0T40HaLj15kvi6vcGJMGHx5WA8nclS5QdcDT9qMNpUK5C6IxKb5LFkpoTgPnhZ0TVWNrxNA6sLrOy78D+vsg7dNPNOy7EAPh+5Fcf+cVfVfoRO2oSct8+UcXQAAAAAAA==" alt="Aether mark"></div>
-</div>
-<div class="socials" aria-label="Social profiles">
-<a class="social" href="https://github.com/dontcare-dev" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.07c-3.1.67-3.76-1.31-3.76-1.31-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.16 1.71 1.16 1 .71 2.62.5 3.26.38.1-.72.39-1.22.7-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.21 1.16-2.99-.12-.28-.5-1.42.11-2.95 0 0 .95-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.1-1.43 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.16 1.77 1.16 2.99 0 4.29-2.62 5.24-5.11 5.52.4.35.75 1.03.75 2.08V22c0 .29.2.64.77.53A11.1 11.1 0 0 0 12 .9Z"/></svg></a>
-<a class="social instagram" href="https://instagram.com/nyxcxcxcx" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg></a>
-<a class="social discord" href="https://discord.com/users/1516912322512158875" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 5.2A18.7 18.7 0 0 0 15.1 3.8l-.6 1.2a17.3 17.3 0 0 0-5 0l-.6-1.2a18.7 18.7 0 0 0-4.6 1.4C1.4 9.5.6 13.7 1 17.8a18.8 18.8 0 0 0 5.7 2.9l1.2-1.9a12 12 0 0 1-1.9-.9l.5-.4a13.4 13.4 0 0 0 11 0l.5.4a12 12 0 0 1-1.9.9l1.2 1.9a18.8 18.8 0 0 0 5.7-2.9c.5-4.8-.8-9-3.3-12.6ZM8.7 15.3c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg></a>
-</div>
-<div class="bio">
-<p>I'm <strong>431tf</strong>. I build software, developer tools, and projects that make everyday things easier.</p>
-<p>Most of my time goes into turning ideas into useful apps, exploring new technologies, and making the details feel right.</p>
-</div>
-</section>
-
-<section id="projects">
-<div class="section-shell glass">
-<div class="section-head"><h2 class="section-title">projects</h2><span class="section-count">02</span></div>
-<div class="projects">
-<article class="project"><img class="project-image" src="/assets/enhanced.webp" alt="Enhanced project"><div class="project-info"><span class="project-name">Enhanced</span><span class="project-type">Desktop</span></div></article>
-<article class="project"><img class="project-image" src="/assets/study.webp" alt="Study project"><div class="project-info"><span class="project-name">Study</span><span class="project-type">Android</span></div></article>
-</div>
-</div>
-</section>
-
-<section id="currently">
-<div class="section-shell glass">
-<div class="section-head"><h2 class="section-title">currently</h2><span class="section-count">MUSIC</span></div>
-<div class="music" id="music-card">
-<div class="track-head">
-<img class="cover" id="track-cover" src="data:image/webp;base64,UklGRigEAABXRUJQVlA4IBwEAAAQGgCdASrAAMAAPmEwlEgkIqIhIhOY4IAMCWlu4XYBG+s57Uv7x0dDCX3UiKWst34zB/tOMXSWYzvQ2z2/UvsG/rYG+urDR1Jyd0NM+GYtd0NM+GYtdzoiTZwP8o0z4Y5ZdH/7+4xd+QtMye/uF6YHOc6Vhl1mkT/02rkfvP4nzQmJcwy40EqZD2Yh6VhotVV02Um5wdrcOibu9gI8ti3x8gNv/yR1JyKjwKL/NweAzrCdYcOMj+UuPQQ0z43q85a4zOk6Y8+eAHqYuxbqw0dScndDTPhmLXbAAP7/1KMALntj+X/QuZjh7pN3Lz4ssJJukUIllWU7ZHLL0SjDwEfvrslJ84ylN5f8fyQDe7Ow12mENlwhHwUvU+lYJ1VLXqWeu7V86849p2AhX/Zq4H1ziTrsH2s2kCE3bITGwMzfIjX+41ktRZodtcI8wjEhSC13VHpq8UtCy6LLb0Fz2eDDRDnUIzAo6HHNxI0oV3xAzL3dbmtnuaRghxVdmJ2DBqk5uInzPkaryLmCYsA72Tm1tblHu3XOgkb21p5aAVXNmpLumc+bp8XbXTL8UMrkeuLesATQTxbK7s+7PnL3z767CDYSjlkJqZNezdwKwT0TvUpAEdtQvfrI+CcXhJY+Dkqu8p0p/uRvnlRV/mX/INc94CPwGyk6uZz646gArgLtRkZFBC8ggprYMsZPwvNsbdh3dHwpfhtbRuWN/9QFod4cB7pQ3g25rZ7rtDg4SGScGPDvi76RvSwM9kXZ6EkbkbyRSN2cvGdWuW4jmq0+q/vNmvPWa538+meU657g4zNi/sX3BREn4fawTgQBpRU8fWcuVSsecJcYCg8oMLTJpALp3igU7x4FSGi+Eh/xEcKSXER7SjxfddiuV1jbNThCmsl2LUdIhoJUYhJZOic5BDbH/YQETMs/ERWzQWmYH3+aJIfbK+CmRI6FR/gtZjal7nW0GQZER4ODa9MTZCCj1Cv2RWUwRaCCPq4JD30mkbmvRsHQ/U9MLou983S+6fJKPafjpuLCcBr1CSetwSUqLi3g6+mXMLyy7R5tkP+FFRwp2kEyz+Qjm0QdrA7K+W2821+cFywChufTljNhlq1Pn2FQDhpudO0ie2TihCmM3trRVR+ChxV0JRDDztVMVOM8FK7Y5tEo/kXAwRCen94IySTBKmMlq6smkUX1ZfmXFdju3J5/eO574eeaR9xY2BQgMqpE+NMUwysPwqnYmjnhfVBSTuM5yAVLxIj5GpkuCnjDsectTfxlJcvnSue1AV0T40HaLj15kvi6vcGJMGHx5WA8nclS5QdcDT9qMNpUK5C6IxKb5LFkpoTgPnhZ0TVWNrxNA6sLrOy78D+vsg7dNPNOy7EAPh+5Fcf+cVfVfoRO2oSct8+UcXQAAAAAAA==" alt="Album artwork">
-<div class="track-meta">
-<p class="track-state" id="track-state">LAST PLAYED</p>
-<h3 class="track-title" id="track-title">Loading music</h3>
-<div class="track-artist" id="track-artist">Nyxieepie · Last.fm</div>
-</div>
-</div>
-<div class="music-main">
-<div class="music-label" id="music-label">LISTENING HISTORY</div>
-<h2 class="big-track" id="big-track">Music, lately.</h2>
-<div class="album-name" id="album-name">Your recent Last.fm scrobbles</div>
-<div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-</div>
-</div>
-<div class="recent glass"><div class="recent-title">recent plays</div><div class="recent-list" id="recent-list"><div class="recent-row"><div class="recent-text"><div class="recent-track">Loading recent tracks…</div></div></div></div></div>
-</div>
-</section>
-
-<section id="work">
-<div class="section-shell glass">
-<div class="section-head"><h2 class="section-title">work</h2><span class="section-count">AETHER</span></div>
-<div class="work-card glass">
-<img class="work-logo" src="data:image/webp;base64,UklGRigEAABXRUJQVlA4IBwEAAAQGgCdASrAAMAAPmEwlEgkIqIhIhOY4IAMCWlu4XYBG+s57Uv7x0dDCX3UiKWst34zB/tOMXSWYzvQ2z2/UvsG/rYG+urDR1Jyd0NM+GYtd0NM+GYtdzoiTZwP8o0z4Y5ZdH/7+4xd+QtMye/uF6YHOc6Vhl1mkT/02rkfvP4nzQmJcwy40EqZD2Yh6VhotVV02Um5wdrcOibu9gI8ti3x8gNv/yR1JyKjwKL/NweAzrCdYcOMj+UuPQQ0z43q85a4zOk6Y8+eAHqYuxbqw0dScndDTPhmLXbAAP7/1KMALntj+X/QuZjh7pN3Lz4ssJJukUIllWU7ZHLL0SjDwEfvrslJ84ylN5f8fyQDe7Ow12mENlwhHwUvU+lYJ1VLXqWeu7V86849p2AhX/Zq4H1ziTrsH2s2kCE3bITGwMzfIjX+41ktRZodtcI8wjEhSC13VHpq8UtCy6LLb0Fz2eDDRDnUIzAo6HHNxI0oV3xAzL3dbmtnuaRghxVdmJ2DBqk5uInzPkaryLmCYsA72Tm1tblHu3XOgkb21p5aAVXNmpLumc+bp8XbXTL8UMrkeuLesATQTxbK7s+7PnL3z767CDYSjlkJqZNezdwKwT0TvUpAEdtQvfrI+CcXhJY+Dkqu8p0p/uRvnlRV/mX/INc94CPwGyk6uZz646gArgLtRkZFBC8ggprYMsZPwvNsbdh3dHwpfhtbRuWN/9QFod4cB7pQ3g25rZ7rtDg4SGScGPDvi76RvSwM9kXZ6EkbkbyRSN2cvGdWuW4jmq0+q/vNmvPWa538+meU657g4zNi/sX3BREn4fawTgQBpRU8fWcuVSsecJcYCg8oMLTJpALp3igU7x4FSGi+Eh/xEcKSXER7SjxfddiuV1jbNThCmsl2LUdIhoJUYhJZOic5BDbH/YQETMs/ERWzQWmYH3+aJIfbK+CmRI6FR/gtZjal7nW0GQZER4ODa9MTZCCj1Cv2RWUwRaCCPq4JD30mkbmvRsHQ/U9MLou983S+6fJKPafjpuLCcBr1CSetwSUqLi3g6+mXMLyy7R5tkP+FFRwp2kEyz+Qjm0QdrA7K+W2821+cFywChufTljNhlq1Pn2FQDhpudO0ie2TihCmM3trRVR+ChxV0JRDDztVMVOM8FK7Y5tEo/kXAwRCen94IySTBKmMlq6smkUX1ZfmXFdju3J5/eO574eeaR9xY2BQgMqpE+NMUwysPwqnYmjnhfVBSTuM5yAVLxIj5GpkuCnjDsectTfxlJcvnSue1AV0T40HaLj15kvi6vcGJMGHx5WA8nclS5QdcDT9qMNpUK5C6IxKb5LFkpoTgPnhZ0TVWNrxNA6sLrOy78D+vsg7dNPNOy7EAPh+5Fcf+cVfVfoRO2oSct8+UcXQAAAAAAA==" alt="Aether logo">
-<div>
-<div class="work-label">INDEPENDENT SOFTWARE COMPANY</div>
-<h3 class="work-title">Aether</h3>
-<p class="work-copy">A small software company creating tools people need — practical software made to simplify everyday life.</p>
-<div class="work-founded">Founded 25 December 2026</div>
-</div>
-</div>
-</div>
-</section>
-</main>
-<footer><span>© 2026 Aether</span><span>431tf</span></footer>
-</div>
-
-<nav class="dock" aria-label="Page navigation">
-<a href="#projects" data-section="projects"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9l-2 3 2 3m4 0 2-6"/></svg><span>projects</span></a>
-<a href="#work" data-section="work"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg><span>work</span></a>
-<a href="#currently" data-section="currently"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>music</span></a>
-<a href="#about" data-section="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 20c.8-4 3.1-6 7-6s6.2 2 7 6"/></svg><span>about</span></a>
-</nav>
-
+:root{color-scheme:dark;--bg:#08090b;--fg:#f2f3f4;--muted:#858b94;--line:#ffffff16;--mono:"JetBrains Mono",monospace;--sans:"Space Grotesk",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}
+.wrap{width:min(920px,calc(100% - 40px));margin:auto}header{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}.brand img{width:26px;height:26px;object-fit:contain}.clock,.eyebrow,.index,.track-state,.recent-artist,.work-date,footer{font:10px var(--mono);color:var(--muted);letter-spacing:.07em}
+main{padding:88px 0 90px}.hero{min-height:350px;display:flex;flex-direction:column;justify-content:center}.eyebrow{display:flex;align-items:center;gap:9px;text-transform:uppercase;letter-spacing:.13em}.dot{height:6px;width:6px;background:#8ac9a2;border-radius:50%;box-shadow:0 0 12px #8ac9a277}
+h1{font-size:clamp(78px,14vw,142px);letter-spacing:-.09em;line-height:.85;font-weight:600;margin:24px 0 18px}.intro{font-size:clamp(18px,2.5vw,22px);color:#aeb3bb;line-height:1.5;max-width:580px;letter-spacing:-.025em}
+.socials{display:flex;gap:10px;margin-top:28px}.social{width:42px;height:42px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;color:#c6cbd2;background:#ffffff04;transition:.2s}.social:hover{background:#ffffff0d;border-color:#ffffff35;transform:translateY(-2px)}.social svg{width:19px;height:19px;fill:currentColor}.social.instagram svg{fill:none;stroke:currentColor;stroke-width:1.8}.social.discord svg{width:21px}
+section{margin-top:82px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}h2{font-size:25px;letter-spacing:-.06em;font-weight:500;margin:0}.index{font-size:10px}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:14px}.project{height:290px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#101216}.project img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.project:hover img{transform:scale(1.04)}.project:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#08090bf0)}.project-info{position:absolute;bottom:17px;left:18px;right:18px;z-index:1;display:flex;justify-content:space-between;align-items:end}.project-name{font-size:22px;font-weight:500}.project-type{font:10px var(--mono);color:#b3b8c0}
+.music{min-height:235px;padding:22px;display:flex;align-items:end;position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:#111318}.music:before{content:"";position:absolute;inset:-45px;z-index:-2;background-image:var(--cover,linear-gradient(135deg,#1a1c22,#101216));background-size:cover;background-position:center;filter:blur(42px);opacity:.55;transform:scale(1.2)}.music:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#08090be0,#08090b70)}
+.track{display:flex;align-items:center;gap:17px;width:100%;min-width:0}.cover{width:104px;height:104px;object-fit:cover;border-radius:9px;border:1px solid #ffffff20;background:#20232a;flex:none}.track-meta{min-width:0}.track-state{margin-bottom:10px}.track-title{font-size:clamp(23px,4vw,36px);letter-spacing:-.05em;line-height:1.08;font-weight:500;overflow-wrap:anywhere}.track-artist{font-size:14px;color:#b2b7bf;margin-top:7px}
+.recent{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:11px}.recent-item{display:flex;align-items:center;gap:9px;min-width:0;padding:9px;border:1px solid var(--line);border-radius:10px}.recent-item img{width:38px;height:38px;border-radius:6px;object-fit:cover;background:#1b1e24;flex:none}.recent-copy{min-width:0}.recent-title{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.recent-artist{margin-top:4px;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.work{display:flex;align-items:center;gap:18px;padding:20px;border:1px solid var(--line);border-radius:14px;background:#ffffff04}.work img{width:56px;height:56px;object-fit:contain;padding:8px;border:1px solid var(--line);border-radius:12px}.work-name{font-size:21px;font-weight:500}.work-copy{font-size:14px;color:#a2a8b1;line-height:1.55;margin-top:5px;max-width:620px}.work-date{margin-top:8px}
+footer{display:flex;justify-content:space-between;padding:25px 0 32px;border-top:1px solid var(--line)}
+@media(max-width:640px){.wrap{width:calc(100% - 30px)}header{height:64px}main{padding:65px 0}.hero{min-height:315px}h1{font-size:clamp(68px,17vw,102px)}section{margin-top:64px}.projects{grid-template-columns:1fr}.project{height:250px}.music{padding:16px;min-height:200px}.cover{width:78px;height:78px}.track{gap:12px}.track-title{font-size:24px}.recent{grid-template-columns:1fr}.recent-item:nth-child(n+3){display:none}.work{align-items:flex-start;padding:16px}.work img{width:48px;height:48px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style></head><body><div class="wrap">
+<header><a class="brand" href="#top"><img src="data:image/webp;base64,UklGRigEAABXRUJQVlA4IBwEAAAQGgCdASrAAMAAPmEwlEgkIqIhIhOY4IAMCWlu4XYBG+s57Uv7x0dDCX3UiKWst34zB/tOMXSWYzvQ2z2/UvsG/rYG+urDR1Jyd0NM+GYtd0NM+GYtdzoiTZwP8o0z4Y5ZdH/7+4xd+QtMye/uF6YHOc6Vhl1mkT/02rkfvP4nzQmJcwy40EqZD2Yh6VhotVV02Um5wdrcOibu9gI8ti3x8gNv/yR1JyKjwKL/NweAzrCdYcOMj+UuPQQ0z43q85a4zOk6Y8+eAHqYuxbqw0dScndDTPhmLXbAAP7/1KMALntj+X/QuZjh7pN3Lz4ssJJukUIllWU7ZHLL0SjDwEfvrslJ84ylN5f8fyQDe7Ow12mENlwhHwUvU+lYJ1VLXqWeu7V86849p2AhX/Zq4H1ziTrsH2s2kCE3bITGwMzfIjX+41ktRZodtcI8wjEhSC13VHpq8UtCy6LLb0Fz2eDDRDnUIzAo6HHNxI0oV3xAzL3dbmtnuaRghxVdmJ2DBqk5uInzPkaryLmCYsA72Tm1tblHu3XOgkb21p5aAVXNmpLumc+bp8XbXTL8UMrkeuLesATQTxbK7s+7PnL3z767CDYSjlkJqZNezdwKwT0TvUpAEdtQvfrI+CcXhJY+Dkqu8p0p/uRvnlRV/mX/INc94CPwGyk6uZz646gArgLtRkZFBC8ggprYMsZPwvNsbdh3dHwpfhtbRuWN/9QFod4cB7pQ3g25rZ7rtDg4SGScGPDvi76RvSwM9kXZ6EkbkbyRSN2cvGdWuW4jmq0+q/vNmvPWa538+meU657g4zNi/sX3BREn4fawTgQBpRU8fWcuVSsecJcYCg8oMLTJpALp3igU7x4FSGi+Eh/xEcKSXER7SjxfddiuV1jbNThCmsl2LUdIhoJUYhJZOic5BDbH/YQETMs/ERWzQWmYH3+aJIfbK+CmRI6FR/gtZjal7nW0GQZER4ODa9MTZCCj1Cv2RWUwRaCCPq4JD30mkbmvRsHQ/U9MLou983S+6fJKPafjpuLCcBr1CSetwSUqLi3g6+mXMLyy7R5tkP+FFRwp2kEyz+Qjm0QdrA7K+W2821+cFywChufTljNhlq1Pn2FQDhpudO0ie2TihCmM3trRVR+ChxV0JRDDztVMVOM8FK7Y5tEo/kXAwRCen94IySTBKmMlq6smkUX1ZfmXFdju3J5/eO574eeaR9xY2BQgMqpE+NMUwysPwqnYmjnhfVBSTuM5yAVLxIj5GpkuCnjDsectTfxlJcvnSue1AV0T40HaLj15kvi6vcGJMGHx5WA8nclS5QdcDT9qMNpUK5C6IxKb5LFkpoTgPnhZ0TVWNrxNA6sLrOy78D+vsg7dNPNOy7EAPh+5Fcf+cVfVfoRO2oSct8+UcXQAAAAAAA==" alt="">431tf</a><div class="clock" id="clock"></div></header>
+<main id="top"><section class="hero" style="margin-top:0"><div class="eyebrow"><span class="dot"></span> independent developer</div><h1>431tf<span style="color:#666d76">.</span></h1><div class="intro">I build software, experiment with ideas, and make useful things.</div>
+<div class="socials" aria-label="Social links">
+<a class="social" href="https://github.com/dontcare-dev" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.07c-3.1.67-3.76-1.31-3.76-1.31-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.16 1.71 1.16 1 .71 2.62.5 3.26.38.1-.72.39-1.22.7-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.21 1.16-2.99-.12-.28-.5-1.42.11-2.95 0 0 .95-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.1-1.43 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.16 1.77 1.16 2.99 0 4.29-2.62 5.24-5.11 5.52.4.35.75 1.03.75 2.08V22c0 .29.2.64.77.53A11.1 11.1 0 0 0 12 .9Z"/></svg></a>
+<a class="social instagram" href="https://instagram.com/nyxcxcxcx" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg></a>
+<a class="social discord" href="https://discord.com/users/1516912322512158875" target="_blank" rel="noopener noreferrer" aria-label="Discord"><svg viewBox="0 0 24 24"><path d="M19.7 5.2A18.7 18.7 0 0 0 15.1 3.8l-.6 1.2a17.3 17.3 0 0 0-5 0l-.6-1.2a18.7 18.7 0 0 0-4.6 1.4C1.4 9.5.6 13.7 1 17.8a18.8 18.8 0 0 0 5.7 2.9l1.2-1.9a12 12 0 0 1-1.9-.9l.5-.4a13.4 13.4 0 0 0 11 0l.5.4a12 12 0 0 1-1.9.9l1.2 1.9a18.8 18.8 0 0 0 5.7-2.9c.5-4.8-.8-9-3.3-12.6ZM8.7 15.3c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg></a></div></section>
+<section id="projects"><div class="section-head"><h2>Projects</h2><span class="index">01 / 02</span></div><div class="projects">
+<article class="project"><img src="/assets/enhanced.webp" alt="Enhanced"><div class="project-info"><span class="project-name">Enhanced</span><span class="project-type">Desktop</span></div></article>
+<article class="project"><img src="/assets/study.webp" alt="Study"><div class="project-info"><span class="project-name">Study</span><span class="project-type">Android</span></div></article></div></section>
+<section id="currently"><div class="section-head"><h2>Currently</h2><span class="index">LAST.FM</span></div><div class="music" id="music-card"><div class="track"><img class="cover" id="track-cover" src="data:image/webp;base64,UklGRigEAABXRUJQVlA4IBwEAAAQGgCdASrAAMAAPmEwlEgkIqIhIhOY4IAMCWlu4XYBG+s57Uv7x0dDCX3UiKWst34zB/tOMXSWYzvQ2z2/UvsG/rYG+urDR1Jyd0NM+GYtd0NM+GYtdzoiTZwP8o0z4Y5ZdH/7+4xd+QtMye/uF6YHOc6Vhl1mkT/02rkfvP4nzQmJcwy40EqZD2Yh6VhotVV02Um5wdrcOibu9gI8ti3x8gNv/yR1JyKjwKL/NweAzrCdYcOMj+UuPQQ0z43q85a4zOk6Y8+eAHqYuxbqw0dScndDTPhmLXbAAP7/1KMALntj+X/QuZjh7pN3Lz4ssJJukUIllWU7ZHLL0SjDwEfvrslJ84ylN5f8fyQDe7Ow12mENlwhHwUvU+lYJ1VLXqWeu7V86849p2AhX/Zq4H1ziTrsH2s2kCE3bITGwMzfIjX+41ktRZodtcI8wjEhSC13VHpq8UtCy6LLb0Fz2eDDRDnUIzAo6HHNxI0oV3xAzL3dbmtnuaRghxVdmJ2DBqk5uInzPkaryLmCYsA72Tm1tblHu3XOgkb21p5aAVXNmpLumc+bp8XbXTL8UMrkeuLesATQTxbK7s+7PnL3z767CDYSjlkJqZNezdwKwT0TvUpAEdtQvfrI+CcXhJY+Dkqu8p0p/uRvnlRV/mX/INc94CPwGyk6uZz646gArgLtRkZFBC8ggprYMsZPwvNsbdh3dHwpfhtbRuWN/9QFod4cB7pQ3g25rZ7rtDg4SGScGPDvi76RvSwM9kXZ6EkbkbyRSN2cvGdWuW4jmq0+q/vNmvPWa538+meU657g4zNi/sX3BREn4fawTgQBpRU8fWcuVSsecJcYCg8oMLTJpALp3igU7x4FSGi+Eh/xEcKSXER7SjxfddiuV1jbNThCmsl2LUdIhoJUYhJZOic5BDbH/YQETMs/ERWzQWmYH3+aJIfbK+CmRI6FR/gtZjal7nW0GQZER4ODa9MTZCCj1Cv2RWUwRaCCPq4JD30mkbmvRsHQ/U9MLou983S+6fJKPafjpuLCcBr1CSetwSUqLi3g6+mXMLyy7R5tkP+FFRwp2kEyz+Qjm0QdrA7K+W2821+cFywChufTljNhlq1Pn2FQDhpudO0ie2TihCmM3trRVR+ChxV0JRDDztVMVOM8FK7Y5tEo/kXAwRCen94IySTBKmMlq6smkUX1ZfmXFdju3J5/eO574eeaR9xY2BQgMqpE+NMUwysPwqnYmjnhfVBSTuM5yAVLxIj5GpkuCnjDsectTfxlJcvnSue1AV0T40HaLj15kvi6vcGJMGHx5WA8nclS5QdcDT9qMNpUK5C6IxKb5LFkpoTgPnhZ0TVWNrxNA6sLrOy78D+vsg7dNPNOy7EAPh+5Fcf+cVfVfoRO2oSct8+UcXQAAAAAAA==" alt="Album artwork"><div class="track-meta"><div class="track-state" id="track-state">RECENTLY PLAYED</div><div class="track-title" id="track-title">Loading…</div><div class="track-artist" id="track-artist">Last.fm</div></div></div></div><div class="recent" id="recent-list"></div></section>
+<section id="work"><div class="section-head"><h2>Work</h2><span class="index">AETHER</span></div><div class="work"><img src="data:image/webp;base64,UklGRigEAABXRUJQVlA4IBwEAAAQGgCdASrAAMAAPmEwlEgkIqIhIhOY4IAMCWlu4XYBG+s57Uv7x0dDCX3UiKWst34zB/tOMXSWYzvQ2z2/UvsG/rYG+urDR1Jyd0NM+GYtd0NM+GYtdzoiTZwP8o0z4Y5ZdH/7+4xd+QtMye/uF6YHOc6Vhl1mkT/02rkfvP4nzQmJcwy40EqZD2Yh6VhotVV02Um5wdrcOibu9gI8ti3x8gNv/yR1JyKjwKL/NweAzrCdYcOMj+UuPQQ0z43q85a4zOk6Y8+eAHqYuxbqw0dScndDTPhmLXbAAP7/1KMALntj+X/QuZjh7pN3Lz4ssJJukUIllWU7ZHLL0SjDwEfvrslJ84ylN5f8fyQDe7Ow12mENlwhHwUvU+lYJ1VLXqWeu7V86849p2AhX/Zq4H1ziTrsH2s2kCE3bITGwMzfIjX+41ktRZodtcI8wjEhSC13VHpq8UtCy6LLb0Fz2eDDRDnUIzAo6HHNxI0oV3xAzL3dbmtnuaRghxVdmJ2DBqk5uInzPkaryLmCYsA72Tm1tblHu3XOgkb21p5aAVXNmpLumc+bp8XbXTL8UMrkeuLesATQTxbK7s+7PnL3z767CDYSjlkJqZNezdwKwT0TvUpAEdtQvfrI+CcXhJY+Dkqu8p0p/uRvnlRV/mX/INc94CPwGyk6uZz646gArgLtRkZFBC8ggprYMsZPwvNsbdh3dHwpfhtbRuWN/9QFod4cB7pQ3g25rZ7rtDg4SGScGPDvi76RvSwM9kXZ6EkbkbyRSN2cvGdWuW4jmq0+q/vNmvPWa538+meU657g4zNi/sX3BREn4fawTgQBpRU8fWcuVSsecJcYCg8oMLTJpALp3igU7x4FSGi+Eh/xEcKSXER7SjxfddiuV1jbNThCmsl2LUdIhoJUYhJZOic5BDbH/YQETMs/ERWzQWmYH3+aJIfbK+CmRI6FR/gtZjal7nW0GQZER4ODa9MTZCCj1Cv2RWUwRaCCPq4JD30mkbmvRsHQ/U9MLou983S+6fJKPafjpuLCcBr1CSetwSUqLi3g6+mXMLyy7R5tkP+FFRwp2kEyz+Qjm0QdrA7K+W2821+cFywChufTljNhlq1Pn2FQDhpudO0ie2TihCmM3trRVR+ChxV0JRDDztVMVOM8FK7Y5tEo/kXAwRCen94IySTBKmMlq6smkUX1ZfmXFdju3J5/eO574eeaR9xY2BQgMqpE+NMUwysPwqnYmjnhfVBSTuM5yAVLxIj5GpkuCnjDsectTfxlJcvnSue1AV0T40HaLj15kvi6vcGJMGHx5WA8nclS5QdcDT9qMNpUK5C6IxKb5LFkpoTgPnhZ0TVWNrxNA6sLrOy78D+vsg7dNPNOy7EAPh+5Fcf+cVfVfoRO2oSct8+UcXQAAAAAAA==" alt="Aether"><div><div class="work-name">Aether</div><div class="work-copy">A small independent software company founded on 25 December 2026. We create practical tools people need to make everyday life easier.</div><div class="work-date">EST. 25.12.2026</div></div></div></section>
+</main><footer><span>© 2026 431tf</span><span>Aether</span></footer></div>
 <script>
-const $=id=>document.getElementById(id);
-const pickText=value=>typeof value==="string"?value:(value&&typeof value["#text"]==="string"?value["#text"]:"");
-function safeArtwork(track){
-  const images=Array.isArray(track?.image)?track.image:[];
-  for(let i=images.length-1;i>=0;i--){
-    const src=images[i]?.["#text"];
-    if(!src)continue;
-    try{const url=new URL(src);if(url.protocol==="https:"&&["lastfm.freetls.fastly.net","lastfm-img2.akamaized.net"].includes(url.hostname))return url.href}catch{}
-  }
-  return "";
-}
-function renderMusic(payload){
-  const tracks=payload?.recenttracks?.track;
-  const list=Array.isArray(tracks)?tracks:(tracks?[tracks]:[]);
-  if(!list.length){
-    $("track-state").textContent="LAST.FM";
-    $("track-title").textContent="No recent tracks";
-    $("track-artist").textContent="Nothing has been scrobbled yet.";
-    $("big-track").textContent="Nothing here yet.";
-    $("album-name").textContent="Check your Spotube Last.fm scrobbling settings.";
-    $("recent-list").replaceChildren();
-    return;
-  }
-  const first=list[0];
-  const playing=first["@attr"]?.nowplaying==="true";
-  const title=pickText(first.name)||"Unknown track";
-  const artist=pickText(first.artist)||"Unknown artist";
-  const album=pickText(first.album)||"";
-  const art=safeArtwork(first);
-  $("track-state").textContent=playing?"NOW PLAYING":"LAST SCROBBLED";
-  $("track-title").textContent=title;
-  $("track-artist").textContent=artist;
-  $("big-track").textContent=title;
-  $("album-name").textContent=album?album+" · "+artist:artist;
-  if(art){
-    $("track-cover").src=art;
-    $("music-card").style.setProperty("--cover",'url("'+art.replace(/["\\]/g,"")+'")');
-  }
-  $("music-label").textContent=playing?"NOW PLAYING":"RECENTLY PLAYED";
-  const recent=list.slice(playing?1:1,playing?4:4);
-  const host=$("recent-list");
-  host.replaceChildren();
-  for(const track of recent){
-    const row=document.createElement("div");row.className="recent-row";
-    const img=document.createElement("img");img.alt="";const image=safeArtwork(track);if(image)img.src=image;
-    const text=document.createElement("div");text.className="recent-text";
-    const name=document.createElement("div");name.className="recent-track";name.textContent=pickText(track.name)||"Unknown track";
-    const by=document.createElement("div");by.className="recent-artist";by.textContent=pickText(track.artist)||"Unknown artist";
-    text.append(name,by);row.append(img,text);host.append(row);
-  }
-}
-async function refreshLastFm(){
-  try{
-    const response=await fetch("/api/lastfm",{headers:{"Accept":"application/json"},cache:"no-store"});
-    const data=await response.json();
-    if(!response.ok||data.error)throw new Error(data.error||"Last.fm unavailable");
-    renderMusic(data);
-  }catch(error){
-    $("track-state").textContent="LAST.FM";
-    $("track-title").textContent="Music feed unavailable";
-    $("track-artist").textContent="Last.fm connection needs setup.";
-    $("big-track").textContent="Last.fm";
-    $("album-name").textContent="Recent tracks will appear here.";
-    $("recent-list").replaceChildren();
-  }
-}
-refreshLastFm();
-setInterval(refreshLastFm,60000);
-
-const navLinks=[...document.querySelectorAll("[data-section]")];
-const targets=["about","projects","currently","work"].map(id=>document.getElementById(id)).filter(Boolean);
-const observer=new IntersectionObserver(entries=>{
-  for(const entry of entries){
-    if(entry.isIntersecting){
-      navLinks.forEach(link=>link.classList.toggle("active",link.dataset.section===entry.target.id));
-    }
-  }
-},{rootMargin:"-30% 0px -55% 0px",threshold:0});
-targets.forEach(target=>observer.observe(target));
-</script>
-</body>
-</html>
+const $=id=>document.getElementById(id);function clock(){const d=new Date();$("clock").textContent=d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hour12:false})+" · "+d.toLocaleDateString([],{day:"2-digit",month:"short"}).toUpperCase()}clock();setInterval(clock,30000);
+const txt=v=>typeof v==="string"?v:(v&&typeof v["#text"]==="string"?v["#text"]:"");
+function art(t){const a=Array.isArray(t?.image)?t.image:[];for(let i=a.length-1;i>=0;i--){const s=a[i]?.["#text"];if(s){try{const u=new URL(s);if(u.protocol==="https:"&&u.hostname==="lastfm.freetls.fastly.net")return u.href}catch{}}}return ""}
+async function refresh(){try{const r=await fetch("/api/lastfm",{headers:{"Accept":"application/json"},cache:"no-store"}),d=await r.json();if(!r.ok||d.error)throw Error();const v=d?.recenttracks?.track,list=Array.isArray(v)?v:(v?[v]:[]);if(!list.length)throw Error();const t=list[0],playing=t["@attr"]?.nowplaying==="true",cover=art(t);$("track-state").textContent=playing?"NOW PLAYING":"RECENTLY PLAYED";$("track-title").textContent=txt(t.name)||"Unknown track";$("track-artist").textContent=txt(t.artist)||"Unknown artist";if(cover){$("track-cover").src=cover;$("music-card").style.setProperty("--cover",'url("'+cover+'")')}const host=$("recent-list");host.replaceChildren();list.slice(1,4).forEach(x=>{const item=document.createElement("div");item.className="recent-item";const img=document.createElement("img");img.alt="";const src=art(x);if(src)img.src=src;const c=document.createElement("div");c.className="recent-copy";const n=document.createElement("div");n.className="recent-title";n.textContent=txt(x.name)||"Unknown track";const a=document.createElement("div");a.className="recent-artist";a.textContent=txt(x.artist)||"Unknown artist";c.append(n,a);item.append(img,c);host.append(item)})}catch{$("track-state").textContent="LAST.FM";$("track-title").textContent="No recent track";$("track-artist").textContent="Your recent listening will appear here."}}refresh();setInterval(refresh,60000);
+</script></body></html>
