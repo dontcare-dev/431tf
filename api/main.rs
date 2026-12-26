@@ -209,7 +209,9 @@ async fn waf_middleware(State(state): State<AppState>, req: Request<Body>, next:
             add_security_headers(&mut response);
             return response;
         }
-        if !has_valid_gate_cookie(req.headers(), &secret, ip, user_agent) {
+        let valid_cookie = has_valid_gate_cookie(req.headers(), &secret, ip, user_agent);
+        let fresh_homepage_check = path == "/" && req.uri().query() != Some("verified=1");
+        if !valid_cookie || fresh_homepage_check {
             let token = match create_challenge_token(&secret, ip, user_agent) {
                 Some(token) => token,
                 None => {
