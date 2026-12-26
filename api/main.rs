@@ -89,6 +89,7 @@ async fn lastfm() -> Response {
 }
 
 async fn study_image() -> Response { image_response(include_bytes!("../static/study.webp")) }
+async fn header_art_image() -> Response { image_response(include_bytes!("../static/header-art.webp")) }
 async fn enhanced_image() -> Response { image_response(include_bytes!("../static/enhanced.webp")) }
 
 fn image_response(bytes: &'static [u8]) -> Response {
@@ -148,7 +149,7 @@ async function run(){
   headline.textContent="Verified";
   state.textContent="Connection verified successfully. Opening your site…";
   document.querySelector(".mark").textContent="✓ VERIFIED";
-  setTimeout(()=>location.replace("/"),900);
+  setTimeout(()=>location.replace("/?verified=1"),900);
  }catch(error){headline.textContent="Check could not finish";state.textContent=error.message||"Browser check failed. Refresh the page.";}
 }
 run();
@@ -235,6 +236,7 @@ async fn main() -> Result<(), Error> {
         .route("/_gate/verify", post(challenge_verify))
         .route("/api/lastfm", get(lastfm))
         .route("/assets/study.webp", get(study_image))
+        .route("/assets/header-art.webp", get(header_art_image))
         .route("/assets/enhanced.webp", get(enhanced_image))
         .route("/healthz", get(health))
         .route("/robots.txt", get(robots))
