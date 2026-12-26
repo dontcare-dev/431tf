@@ -4,7 +4,7 @@ A minimal Rust + Axum website for 431tf with Last.fm and project images.
 
 ## Vercel setup
 
-Set LASTFM_API_KEY and AETHER_WAF_SECRET in Vercel Project Settings → Environment Variables.
+Set LASTFM_API_KEY, AETHER_WAF_SECRET, and DISCORD_USER_ID in Vercel Project Settings → Environment Variables. DISCORD_USER_ID is your numeric Discord account ID used by the Lanyard presence API; LANYARD_USER_ID or LANYARD_ID are also accepted.
 AETHER_WAF_SECRET must be a random secret of at least 32 characters. Never commit it to GitHub. Redeploy after adding it.
 The site fails closed on protected routes if AETHER_WAF_SECRET is missing or too short.
 
