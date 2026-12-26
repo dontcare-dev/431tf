@@ -1,40 +1,34 @@
 # Aether
 
-A minimal Rust + Axum personal site for 431tf, with project imagery, a Last.fm music panel, and an Aether company section.
+A minimal Rust + Axum website for 431tf with Last.fm and project images.
 
-## Vercel
+## Vercel setup
 
-The Vercel Rust function is `api/main.rs`. The root `vercel.json` rewrites requests to that Axum router.
+Set LASTFM_API_KEY and AETHER_WAF_SECRET in Vercel Project Settings → Environment Variables.
+AETHER_WAF_SECRET must be a random secret of at least 32 characters. Never commit it to GitHub. Redeploy after adding it.
+The site fails closed on protected routes if AETHER_WAF_SECRET is missing or too short.
 
-Set this environment variable in Vercel:
+## WAF layers
 
-- `LASTFM_API_KEY` — an API key for the Last.fm read API.
+- Signed HMAC-SHA256 browser proof-of-work challenge for the HTML, Last.fm API, and project artwork.
+- 30-minute HttpOnly, SameSite cookie bound to the visitor IP and User-Agent.
+- Separate per-IP rate limits for pages, images, API, and challenge verification.
+- Vercel client-IP headers; does not trust cf-connecting-ip supplied by visitors.
+- No-store cache headers on protected responses.
+- Method limits, request-size checks, suspicious-path blocking, and security headers.
 
-The key is read by the server only and is never sent to the browser. The site requests the public recent-tracks feed for the Last.fm user `Nyxieepie`.
+The browser check adds friction to basic scripts, not a guarantee against a scraper running a real browser or copying publicly visible content. The in-memory rate limiter is per function instance, not a distributed global counter.
 
-## Run locally
+## Enable Vercel edge bot protection
 
-Requirements: stable Rust and Cargo.
+In Vercel, open project 431tf → Firewall → Rules. Under Bot Management, set Bot Protection to Challenge (or Log first, then switch to Challenge), then Review Changes and Publish.
+Add a custom rate-limit rule for the home page and /assets/*; use a tighter limit for /api/lastfm.
+Vercel documents this managed Bot Protection as available on all plans. It works best when requests reach Vercel directly, not through a reverse proxy.
 
-```sh
-LASTFM_API_KEY=your_key cargo run --bin main
-```
+## Build
 
-Open the URL printed by the local Vercel runtime, or use `npx vercel@latest dev` for the same function routing as deployment.
+cargo check --bin main
+cargo check --bin aether-site
+cargo test --bin aether-site
 
-## Music status
-
-The page polls Last.fm every 60 seconds and shows the most recent scrobble, album artwork, and a short recent-plays list. It recognises Last.fm's `nowplaying` flag when the player sends one. Spotube currently submits scrobbles after its listen threshold and does not submit Last.fm now-playing updates, so Spotube tracks appear after they are scrobbled rather than instantly.
-
-## Stack
-
-- Rust + Axum + Vercel Rust runtime
-- Last.fm `user.getRecentTracks` endpoint
-- Lanyard removed from the page
-- Chewy as the site's only typeface
-- Aether logo embedded in the document
-- Project artwork served from the Rust function
-
-## WAF
-
-The middleware allows GET and HEAD, blocks common scanner paths, limits request volume per function instance, and adds security headers. The limiter is in-memory and per instance, not distributed. Use Vercel Firewall for edge-level protection.
+Spotube scrobbles appear after its scrobble threshold; the currently-playing marker appears only when Last.fm receives now-playing data.
