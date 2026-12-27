@@ -283,10 +283,10 @@ async function run(){
   if(!window.crypto||!crypto.subtle)throw new Error("Secure browser verification is unavailable.");
   let counter=0,found=false;
   const encoder=new TextEncoder();
-  while(counter<15000000){
+  while(counter<2000000){
    const bytes=await crypto.subtle.digest("SHA-256",encoder.encode(token+":"+counter));
    const hash=new Uint8Array(bytes);
-   if(hash[0]===0&&hash[1]===0&&(hash[2]&15)===0){found=true;break;}
+   if(hash[0]===0){found=true;break;}
    counter++;
    if(counter%512===0)await new Promise(resolve=>setTimeout(resolve,0));
   }
