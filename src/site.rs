@@ -720,14 +720,11 @@ function parseLrc(value){
 async function fetchTrackLyrics(track){
  const key=(track.artist+"|"+track.title).toLowerCase();
  if(lyricCache.has(key))return lyricCache.get(key);
- const url="https://lrclib.net/api/search?track_name="+encodeURIComponent(track.title)+"&artist_name="+encodeURIComponent(track.artist);
+ const url="/api/lyrics?track_name="+encodeURIComponent(track.title)+"&artist_name="+encodeURIComponent(track.artist);
  const response=await fetch(url,{headers:{Accept:"application/json"},cache:"no-store"});
- if(!response.ok)throw new Error("Lyrics service returned "+response.status);
- const results=await response.json();
- const normalized=value=>String(value||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
- const exact=results.find(item=>item.syncedLyrics&&normalized(item.trackName)===normalized(track.title)&&normalized(item.artistName)===normalized(track.artist));
- const chosen=exact||results.find(item=>item.syncedLyrics);
- const parsed=chosen?parseLrc(chosen.syncedLyrics||""):[];
+ const payload=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(payload.error||"Lyrics request failed ("+response.status+")");
+ const parsed=parseLrc(payload.syncedLyrics||"");
  lyricCache.set(key,parsed);
  return parsed;
 }
