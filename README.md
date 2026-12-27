@@ -2,33 +2,44 @@
 
 A minimal Rust + Axum website for 431tf with Last.fm and project images.
 
-## Vercel setup
+## Required Vercel environment variables
 
-Set LASTFM_API_KEY and AETHER_WAF_SECRET in Vercel Project Settings → Environment Variables. Discord profile and live music presence are provided by the Lanyard connection in the portfolio.
-AETHER_WAF_SECRET must be a random secret of at least 32 characters. Never commit it to GitHub. Redeploy after adding it.
-The site fails closed on protected routes if AETHER_WAF_SECRET is missing or too short.
+- `LASTFM_API_KEY`
+- `AETHER_WAF_SECRET` — random secret with at least 32 characters
+- `UPSTASH_REDIS_REST_URL` — Upstash Redis REST endpoint
+- `UPSTASH_REDIS_REST_TOKEN` — Upstash Redis REST token
+
+Never commit secrets. Redeploy after setting or rotating them. The WAF fails closed on protected routes if the signing secret is missing. When Redis credentials are configured, the WAF also fails closed if the distributed rate-limit or replay-protection store is unavailable.
 
 ## WAF layers
 
-- Signed HMAC-SHA256 browser proof-of-work challenge for the HTML, Last.fm API, and project artwork.
-- 30-minute HttpOnly, SameSite cookie bound to the visitor IP and User-Agent.
-- Separate per-IP rate limits for pages, images, API, and challenge verification.
-- Vercel client-IP headers; does not trust cf-connecting-ip supplied by visitors.
-- No-store cache headers on protected responses.
-- Method limits, request-size checks, suspicious-path blocking, and security headers.
+1. **Edge:** Vercel Firewall/Bot Protection must be enabled in the Vercel dashboard. This repository cannot publish account-level firewall rules.
+2. **Distributed rate limiting:** Upstash Redis atomic counters across serverless instances, separated by page, API, asset and verification traffic. Without Redis credentials, the app falls back to per-instance limits; that is degraded protection.
+3. **Challenge integrity:** HMAC-SHA256 signed, IP/User-Agent-bound proof-of-work tokens with a five-minute lifetime.
+4. **Replay prevention:** Successful challenge tokens are consumed once in Redis using atomic SET NX with a five-minute expiry. Verification fails closed if Redis is not configured or unavailable.
+5. **Session hardening:** HttpOnly, Secure-on-HTTPS, SameSite=Strict cookie; session lifetime matches the five-minute challenge lifetime.
+6. **Request hardening:** Method allow-list, body-size limit, suspicious-path rejection, origin and Fetch Metadata checks, trusted Vercel client-IP header only, and security headers.
+7. **Detection:** Vercel Firewall logs and Redis counters provide the first telemetry layer. Add alerting/retention in the provider dashboard for operational monitoring.
 
-The browser check adds friction to basic scripts, not a guarantee against a scraper running a real browser or copying publicly visible content. The in-memory rate limiter is per function instance, not a distributed global counter.
+## Activate edge protection
 
-## Enable Vercel edge bot protection
+In Vercel, open project **431tf → Firewall**:
 
-In Vercel, open project 431tf → Firewall → Rules. Under Bot Management, set Bot Protection to Challenge (or Log first, then switch to Challenge), then Review Changes and Publish.
-Add a custom rate-limit rule for the home page and /assets/*; use a tighter limit for /api/lastfm.
-Vercel documents this managed Bot Protection as available on all plans. It works best when requests reach Vercel directly, not through a reverse proxy.
+- Enable Bot Protection in **Log** mode first, review false positives, then switch to **Challenge**.
+- Add rate-limit rules for `/`, `/api/*`, `/assets/*`, and `/_gate/verify`; use the strictest threshold for verification and API routes.
+- Enable managed rules and DDoS protection where available.
+- Review and publish the rules.
+
+Connect an Upstash Redis database to the Vercel project and add the two REST environment variables above to Production, Preview and Development. Redeploy after adding them. Until those variables are present, distributed limits and replay prevention are not active.
+
+The browser proof-of-work is friction against basic automation, not a guarantee against a real browser or copying publicly visible content.
 
 ## Build
 
+```sh
 cargo check --bin main
 cargo check --bin aether-site
 cargo test --bin aether-site
+```
 
 Spotube scrobbles appear after its scrobble threshold; the currently-playing marker appears only when Last.fm receives now-playing data.
