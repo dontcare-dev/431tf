@@ -5,7 +5,7 @@ pub const PAGE: &str = r###"<!doctype html>
 <meta name="theme-color" content="#090909">
 <meta name="description" content="Aether — software, tools and systems.">
 <title>Aether</title>
-<link rel="icon" type="image/webp" href="/assets/aether-icon.webp">
+<link rel="icon" type="image/svg+xml" href="/assets/aether-icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet">
 <style>
@@ -73,8 +73,12 @@ header{display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,auto) minmax
 .brand span{font-size:21px;white-space:nowrap}
 .header-art{justify-self:end;width:104px;height:50px;max-width:100%;object-fit:cover}
 .music-shell{position:relative;z-index:25;justify-self:center;min-width:0;max-width:100%;font-family:Arial,Helvetica,sans-serif}
-.music-island{display:block;width:clamp(85px,18vw,165px);max-width:100%;min-width:0;padding:9px 12px;border:1px solid rgba(255,255,255,.13);border-radius:999px;background:rgba(255,255,255,.055);box-shadow:inset 0 1px 0 rgba(255,255,255,.09);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);color:#e9e9ec;font:600 12px/1.2 Arial,Helvetica,sans-serif;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;cursor:pointer;text-align:center;transition:background .18s,border-color .18s}
+.music-island{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:clamp(142px,20vw,190px);max-width:100%;min-width:0;padding:6px 10px;border:1px solid rgba(255,255,255,.13);border-radius:999px;background:rgba(255,255,255,.055);box-shadow:inset 0 1px 0 rgba(255,255,255,.09);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);color:#e9e9ec;cursor:pointer;text-align:left;transition:background .18s,border-color .18s;overflow:hidden}
 .music-island:hover,.music-island[aria-expanded=true]{background:rgba(255,255,255,.105);border-color:rgba(255,255,255,.24)}
+.music-island-art{width:32px;height:32px;flex:0 0 32px;display:block;object-fit:cover;border-radius:8px;background:#242126}
+.music-island-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.music-island-title{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:650 11px/1.1 Arial,sans-serif;color:#f4f4f5}
+.music-island-artist{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:10px/1.1 Arial,sans-serif;color:rgba(255,255,255,.53)}
 .music-island:focus-visible,.music-btn:focus-visible,.lyrics-action:focus-visible,.lyrics-close:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .music-panel{position:absolute;left:50%;top:calc(100% + 12px);transform:translateX(-50%);width:min(310px,calc(100vw - 26px));padding:13px;border:1px solid rgba(255,255,255,.16);border-radius:19px;background:linear-gradient(145deg,rgba(40,40,45,.96),rgba(13,13,16,.97));box-shadow:0 22px 65px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);color:#f5f5f6;font-family:Arial,Helvetica,sans-serif}
 .music-panel[hidden]{display:none!important}
@@ -120,10 +124,11 @@ header{display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,auto) minmax
 .lyrics-note{font:10px/1.5 Arial,sans-serif;color:rgba(255,255,255,.45)}
 @media(max-width:600px){
  .page{width:calc(100% - 32px);padding:24px 0 42px}
- header{grid-template-columns:minmax(0,1fr) minmax(64px,auto) minmax(0,1fr);column-gap:5px;padding-bottom:14px}
+ header{grid-template-columns:minmax(0,1fr) minmax(142px,190px) minmax(0,1fr);column-gap:5px;padding-bottom:14px}
  .brand{gap:7px}.brand img{width:30px;height:30px;flex-basis:30px}.brand span{font-size:19px}
  .header-art{width:64px;height:39px}
- .music-island{width:min(120px,100%);padding:9px 7px;font-size:11px}
+ .music-island{width:min(100%,160px);padding:5px 7px}
+ .music-island-art{width:29px;height:29px;flex-basis:29px}
  .music-panel{position:fixed;top:max(68px,calc(env(safe-area-inset-top) + 60px));left:50%;width:min(310px,calc(100vw - 20px));z-index:1001}
  .profile{margin:25px 0 25px;gap:13px;align-items:center;flex-wrap:wrap}
  .identity{gap:10px;flex:1 1 155px;min-width:0}
@@ -147,7 +152,7 @@ header{display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,auto) minmax
 @media(max-width:360px){
  .page{width:calc(100% - 26px)}header{column-gap:4px}
  .brand{gap:6px}.brand img{width:27px;height:27px;flex-basis:27px}.brand span{font-size:17px}
- .header-art{width:56px;height:35px}.music-island{width:103px;font-size:10px}
+ .header-art{width:56px;height:35px}.music-island{width:100%;padding:5px}.music-island-art{width:26px;height:26px;flex-basis:26px}.music-island-title{font-size:10px}.music-island-artist{font-size:9px}
  .socials{gap:9px}.avatar-wrap{flex-basis:44px;width:44px;height:44px}.avatar{width:44px;height:44px}
  .username{font-size:18px}.project-copy{font-size:15px}
 }
@@ -159,9 +164,9 @@ header{display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,auto) minmax
 <canvas id="snow" aria-hidden="true"></canvas>
 <main class="page">
 <header>
-<a class="brand" href="/" aria-label="Aether home"><img src="/assets/aether-icon.webp" alt="Aether icon" width="36" height="36"><span>Aether</span></a>
+<a class="brand" href="/" aria-label="Aether home"><img src="/assets/aether-icon.svg" alt="Aether icon" width="36" height="36"><span>Aether</span></a>
 <div class="music-shell" id="music-shell">
-<button class="music-island" id="music-island" type="button" aria-label="Open music controls" aria-expanded="false" aria-controls="music-panel"><span id="music-island-title">ski slopes</span></button>
+<button class="music-island" id="music-island" type="button" aria-label="Open music controls" aria-expanded="false" aria-controls="music-panel"><img class="music-island-art" id="music-island-art" src="https://i.ytimg.com/vi/H-GBVPldA6U/hqdefault.jpg" alt="" width="32" height="32"><span class="music-island-copy"><span class="music-island-title" id="music-island-title">ski slopes</span><span class="music-island-artist" id="music-island-artist">Lex Armani</span></span></button>
 <div class="music-panel" id="music-panel" hidden>
 <div class="music-panel-head"><span class="music-panel-track"><span id="music-panel-title">ski slopes</span><span class="music-panel-artist" id="music-panel-artist">Lex Armani</span></span></div>
 <div class="youtube-frame"><div id="youtube-player"></div></div>
@@ -199,7 +204,7 @@ header{display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,auto) minmax
 <div class="project"><img class="project-image" src="/assets/enhanced.webp" alt="Enhanced app icon" width="38" height="38"><div class="project-copy">I wanted one place for my development tools, so I built <a href="https://github.com/dontcare-dev/Enhanced"><img src="/assets/enhanced.webp" alt="">Enhanced</a> — a developer workstation for coding and media tools.</div></div>
 <div class="project"><img class="project-image" src="/assets/study.webp" alt="Study app icon" width="38" height="38"><div class="project-copy">I’m working on <a href="#"><img src="/assets/study.webp" alt="">Study</a>, a revision app that turns learning material into interactive practice.</div></div>
 </section>
-<section class="section" id="work"><div class="section-head"><h2 class="section-title">Work</h2></div><div class="work"><div class="work-main"><img class="work-icon" src="/assets/aether-icon.webp" alt="Aether icon" width="42" height="42"><div><div class="work-title">Aether</div><div class="work-sub">Building software and technology</div></div></div><div class="work-date">Ongoing</div></div></section>
+<section class="section" id="work"><div class="section-head"><h2 class="section-title">Work</h2></div><div class="work"><div class="work-main"><img class="work-icon" src="/assets/aether-icon.svg" alt="Aether icon" width="42" height="42"><div><div class="work-title">Aether</div><div class="work-sub">Building software and technology</div></div></div><div class="work-date">Ongoing</div></div></section>
 <footer>© 2026 431tf</footer>
 </main>
 
@@ -259,6 +264,8 @@ const svgPause='<svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/><
 function renderMusicTrack(){
  const track=trackNow(),thumb=ytThumb(track);
  document.getElementById("music-island-title").textContent=track.title;
+ document.getElementById("music-island-artist").textContent=track.artist;
+ document.getElementById("music-island-art").src=thumb;
  document.getElementById("music-panel-title").textContent=track.title;
  document.getElementById("music-panel-artist").textContent=track.artist;
  document.getElementById("youtube-music-link").href="https://music.youtube.com/watch?v="+track.id;
