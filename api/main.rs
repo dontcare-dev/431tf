@@ -7,6 +7,7 @@ use axum::{
     middleware::{self, Next},
     response::{Html, IntoResponse, Response},
     routing::{get, post},
+    extract::Query,
     Json, Router,
 };
 use serde::Deserialize;
@@ -103,6 +104,53 @@ fn waf_log(event: &str, ip: std::net::IpAddr, path: &str, status: u16) {
     let safe_path = path.chars().take(160).collect::<String>();
     eprintln!("{}", serde_json::json!({"component":"aether_waf","event":event,"client":ip_tag,"path":safe_path,"status":status}));
 }
+#[derive(Deserialize)]
+struct LyricsQuery { track_name: String, artist_name: String }
+
+async fn lyrics(Query(query): Query<LyricsQuery>) -> Response {
+    let track = query.track_name.trim();
+    let artist = query.artist_name.trim();
+    if track.is_empty() || artist.is_empty() || track.len() > 180 || artist.len() > 180 {
+        return (StatusCode::BAD_REQUEST, Json(serde_json::json!({"error":"Track and artist are required"}))).into_response();
+    }
+    let client = match reqwest::Client::builder()
+        .user_agent("Aether/1.0 (https://431tf.vercel.app)")
+        .timeout(Duration::from_secs(10))
+        .build() {
+        Ok(client) => client,
+        Err(_) => return (StatusCode::BAD_GATEWAY, Json(serde_json::json!({"error":"Could not create lyrics client"}))).into_response(),
+    };
+    let exact = client.get("https://lrclib.net/api/get")
+        .query(&[("track_name", track), ("artist_name", artist)])
+        .send().await;
+    let result = match exact {
+        Ok(response) if response.status().is_success() => response.json::<serde_json::Value>().await.ok(),
+        Ok(response) if response.status() == StatusCode::NOT_FOUND => None,
+        _ => return (StatusCode::BAD_GATEWAY, Json(serde_json::json!({"error":"Lyrics provider is temporarily unavailable"}))).into_response(),
+    };
+    let data = if let Some(data) = result { Some(data) } else {
+        match client.get("https://lrclib.net/api/search")
+            .query(&[("track_name", track), ("artist_name", artist)])
+            .send().await {
+            Ok(response) if response.status().is_success() => response.json::<Vec<serde_json::Value>>().await.ok()
+                .and_then(|items| {
+                    let norm = |value: &str| value.to_lowercase().chars().filter(|c| c.is_ascii_alphanumeric()).collect::<String>();
+                    items.into_iter().find(|item| {
+                        item.get("syncedLyrics").and_then(|v| v.as_str()).is_some()
+                            && item.get("trackName").and_then(|v| v.as_str()).map(|v| norm(v) == norm(track)).unwrap_or(false)
+                            && item.get("artistName").and_then(|v| v.as_str()).map(|v| norm(v).contains(&norm(artist)) || norm(artist).contains(&norm(v))).unwrap_or(false)
+                    })
+                }),
+            _ => None,
+        }
+    };
+    match data {
+        Some(value) if value.get("syncedLyrics").and_then(|v| v.as_str()).is_some() =>
+            (StatusCode::OK, Json(value)).into_response(),
+        _ => (StatusCode::NOT_FOUND, Json(serde_json::json!({"error":"No synchronized lyrics found for this track"}))).into_response(),
+    }
+}
+
 async fn lastfm() -> Response {
     let api_key = match std::env::var("LASTFM_API_KEY") {
         Ok(value) if !value.trim().is_empty() => value,
@@ -340,6 +388,7 @@ async fn main() -> Result<(), Error> {
         .route("/", get(index))
         .route("/_gate/verify", post(challenge_verify).layer(DefaultBodyLimit::max(1024)))
         .route("/api/lastfm", get(lastfm))
+        .route("/api/lyrics", get(lyrics))
         .route("/assets/study.webp", get(study_image))
         .route("/assets/header-art.webp", get(header_art_image))
         .route("/assets/aether-icon.webp", get(aether_icon_image))
