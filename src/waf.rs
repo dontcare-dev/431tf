@@ -121,7 +121,7 @@ pub fn is_suspicious_request(path: &str, query: Option<&str>, headers: &HeaderMa
     let Some(user_agent) = headers.get("user-agent").and_then(|value| value.to_str().ok()) else {
         return true;
     };
-    if user_agent.len() > 512 || user_agent.bytes().any(|byte| byte < 0x20 && byte != b'\\t') {
+    if user_agent.len() > 512 || user_agent.bytes().any(|byte| byte < 0x20 && byte != b'\t') {
         return true;
     }
     let ua = user_agent.to_ascii_lowercase();
@@ -265,6 +265,17 @@ mod tests {
     use super::*;
     use axum::body::Body;
     use std::net::{IpAddr, Ipv4Addr};
+
+    #[test]
+    fn request_inspector_rejects_payloads_and_scanner_agents() {
+        let mut headers = HeaderMap::new();
+        headers.insert("host", HeaderValue::from_static("example.com"));
+        headers.insert("user-agent", HeaderValue::from_static("Mozilla/5.0"));
+        assert!(!is_suspicious_request("/", None, &headers));
+        assert!(is_suspicious_request("/", Some("q=%3Cscript%3E"), &headers));
+        headers.insert("user-agent", HeaderValue::from_static("sqlmap/1.8"));
+        assert!(is_suspicious_request("/", None, &headers));
+    }
 
     #[test]
     fn protects_content_and_blocks_common_scanners() {
