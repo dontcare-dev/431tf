@@ -58,9 +58,18 @@ async fn challenge_verify(headers: HeaderMap, Json(payload): Json<VerifyPayload>
         waf_log("invalid_proof", ip, path, StatusCode::FORBIDDEN.as_u16());
         return (StatusCode::FORBIDDEN, "Challenge failed").into_response();
     }
-    if !consume_challenge_once(&payload.token).await {
-        waf_log("challenge_replay_or_store_error", ip, path, StatusCode::FORBIDDEN.as_u16());
-        return (StatusCode::FORBIDDEN, "Challenge expired or already used").into_response();
+    match consume_challenge_once(&payload.token).await {
+        Ok(true) => {}
+        Ok(false) => {
+            waf_log("challenge_replay", ip, path, StatusCode::FORBIDDEN.as_u16());
+            return (StatusCode::FORBIDDEN, "Challenge expired or already used").into_response();
+        }
+        Err(()) => {
+            waf_log("replay_store_unavailable", ip, path, StatusCode::SERVICE_UNAVAILABLE.as_u16());
+            let mut response = (StatusCode::SERVICE_UNAVAILABLE, "Security service temporarily unavailable").into_response();
+            response.headers_mut().insert(header::RETRY_AFTER, HeaderValue::from_static("10"));
+            return response;
+        }
     }
     let secure = headers.get("x-forwarded-proto").and_then(|v| v.to_str().ok())
         .map(|v| v.eq_ignore_ascii_case("https")).unwrap_or(true);
@@ -98,25 +107,23 @@ async fn redis_command(command: serde_json::Value, url: &str, token: &str) -> Re
 
 static LOCAL_REPLAY_CACHE: OnceLock<Mutex<HashMap<String, Instant>>> = OnceLock::new();
 
-async fn consume_challenge_once(token: &str) -> bool {
+async fn consume_challenge_once(token: &str) -> Result<bool, ()> {
     let digest = Sha256::digest(token.as_bytes());
     let key = format!("{:x}", digest);
     match redis_settings() {
         Ok(Some((url, secret))) => {
             let redis_key = format!("aether:waf:replay:{}", key);
-            match redis_command(serde_json::json!(["SET", redis_key, "1", "NX", "EX", 300]), &url, &secret).await {
-                Ok(value) => value.get("result").and_then(|v| v.as_str()) == Some("OK"),
-                Err(_) => false,
-            }
+            let value = redis_command(serde_json::json!(["SET", redis_key, "1", "NX", "EX", 300]), &url, &secret).await?;
+            Ok(value.get("result").and_then(|v| v.as_str()) == Some("OK"))
         }
-        Err(()) => false,
+        Err(()) => Err(()),
         Ok(None) => {
             let cache = LOCAL_REPLAY_CACHE.get_or_init(|| Mutex::new(HashMap::new()));
-            let Ok(mut entries) = cache.lock() else { return false; };
+            let Ok(mut entries) = cache.lock() else { return Err(()); };
             entries.retain(|_, expires| *expires > Instant::now());
-            if entries.len() >= 4096 || entries.contains_key(&key) { return false; }
+            if entries.len() >= 4096 || entries.contains_key(&key) { return Ok(false); }
             entries.insert(key, Instant::now() + Duration::from_secs(300));
-            true
+            Ok(true)
         }
     }
 }
