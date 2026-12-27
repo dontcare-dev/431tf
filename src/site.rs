@@ -5,7 +5,7 @@ pub const PAGE: &str = r###"<!doctype html>
 <meta name="theme-color" content="#090909">
 <meta name="description" content="Aether — software, tools and systems.">
 <title>Aether</title>
-<link rel="icon" type="image/svg+xml" href="/assets/aether-icon.svg">
+<link rel="icon" type="image/webp" href="/assets/aether-icon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet">
 <style>
@@ -164,7 +164,7 @@ header{display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,auto) minmax
 <canvas id="snow" aria-hidden="true"></canvas>
 <main class="page">
 <header>
-<a class="brand" href="/" aria-label="Aether home"><img src="/assets/aether-icon.svg" alt="Aether icon" width="36" height="36"><span>Aether</span></a>
+<a class="brand" href="/" aria-label="Aether home"><img src="/assets/aether-icon.webp" alt="Aether icon" width="36" height="36"><span>Aether</span></a>
 <div class="music-shell" id="music-shell">
 <button class="music-island" id="music-island" type="button" aria-label="Open music controls" aria-expanded="false" aria-controls="music-panel"><img class="music-island-art" id="music-island-art" src="https://i.ytimg.com/vi/H-GBVPldA6U/hqdefault.jpg" alt="" width="32" height="32"><span class="music-island-copy"><span class="music-island-title" id="music-island-title">ski slopes</span><span class="music-island-artist" id="music-island-artist">Lex Armani</span></span></button>
 <div class="music-panel" id="music-panel" hidden>
@@ -204,7 +204,7 @@ header{display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,auto) minmax
 <div class="project"><img class="project-image" src="/assets/enhanced.webp" alt="Enhanced app icon" width="38" height="38"><div class="project-copy">I wanted one place for my development tools, so I built <a href="https://github.com/dontcare-dev/Enhanced"><img src="/assets/enhanced.webp" alt="">Enhanced</a> — a developer workstation for coding and media tools.</div></div>
 <div class="project"><img class="project-image" src="/assets/study.webp" alt="Study app icon" width="38" height="38"><div class="project-copy">I’m working on <a href="#"><img src="/assets/study.webp" alt="">Study</a>, a revision app that turns learning material into interactive practice.</div></div>
 </section>
-<section class="section" id="work"><div class="section-head"><h2 class="section-title">Work</h2></div><div class="work"><div class="work-main"><img class="work-icon" src="/assets/aether-icon.svg" alt="Aether icon" width="42" height="42"><div><div class="work-title">Aether</div><div class="work-sub">Building software and technology</div></div></div><div class="work-date">Ongoing</div></div></section>
+<section class="section" id="work"><div class="section-head"><h2 class="section-title">Work</h2></div><div class="work"><div class="work-main"><img class="work-icon" src="/assets/aether-icon.webp" alt="Aether icon" width="42" height="42"><div><div class="work-title">Aether</div><div class="work-sub">Building software and technology</div></div></div><div class="work-date">Ongoing</div></div></section>
 <footer>© 2026 431tf</footer>
 </main>
 

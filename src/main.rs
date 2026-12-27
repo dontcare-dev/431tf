@@ -39,6 +39,7 @@ async fn main() {
 
     let app = Router::new()
         .route("/", get(index))
+        .route("/assets/aether-icon.webp", get(aether_icon_image))
         .route("/assets/aether-icon.svg", get(aether_icon_svg))
         .route("/healthz", get(health))
         .route("/robots.txt", get(robots))
@@ -74,6 +75,13 @@ async fn index() -> Response {
 async fn aether_icon_svg() -> Response {
     let mut response = Response::new(Body::from(include_str!("../static/aether-icon.svg")));
     response.headers_mut().insert(header::CONTENT_TYPE, HeaderValue::from_static("image/svg+xml"));
+    response.headers_mut().insert(header::CACHE_CONTROL, HeaderValue::from_static("public, max-age=86400, immutable"));
+    response
+}
+
+async fn aether_icon_image() -> Response {
+    let mut response = Response::new(Body::from(include_bytes!("../static/aether-icon.webp").to_vec()));
+    response.headers_mut().insert(header::CONTENT_TYPE, HeaderValue::from_static("image/webp"));
     response.headers_mut().insert(header::CACHE_CONTROL, HeaderValue::from_static("public, max-age=86400, immutable"));
     response
 }

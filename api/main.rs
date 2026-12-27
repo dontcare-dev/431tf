@@ -1,3 +1,4 @@
+use base64::Engine as _;
 use axum::{
     body::Body,
     extract::DefaultBodyLimit,
@@ -102,12 +103,6 @@ async fn lastfm() -> Response {
 async fn study_image() -> Response { image_response(include_bytes!("../static/study.webp")) }
 async fn header_art_image() -> Response { image_response(include_bytes!("../static/header-art.webp")) }
 async fn aether_icon_image() -> Response { image_response(include_bytes!("../static/aether-icon.webp")) }
-async fn aether_icon_svg() -> Response {
-    let mut response = Response::new(Body::from(include_str!("../static/aether-icon.svg")));
-    response.headers_mut().insert(header::CONTENT_TYPE, HeaderValue::from_static("image/svg+xml"));
-    response.headers_mut().insert(header::CACHE_CONTROL, HeaderValue::from_static("public, max-age=86400, immutable"));
-    response
-}
 async fn enhanced_image() -> Response { image_response(include_bytes!("../static/enhanced.webp")) }
 
 fn image_response(bytes: &'static [u8]) -> Response {
@@ -122,77 +117,78 @@ async fn health() -> &'static str { "ok" }
 async fn robots() -> &'static str { "User-agent: *\\nDisallow: /\\n" }
 async fn not_found() -> impl IntoResponse { (StatusCode::NOT_FOUND, "Not found") }
 
-const AETHER_MARK_SVG: &str = r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Aether">
-<defs>
- <radialGradient id="bg" cx="50%" cy="42%" r="72%"><stop offset="0" stop-color="#20232b"/><stop offset=".58" stop-color="#0a0c11"/><stop offset="1" stop-color="#030407"/></radialGradient>
- <linearGradient id="silver" x1="12%" y1="5%" x2="88%" y2="95%"><stop offset="0" stop-color="#fff"/><stop offset=".23" stop-color="#aeb9ce"/><stop offset=".47" stop-color="#fff"/><stop offset=".68" stop-color="#8793a9"/><stop offset=".88" stop-color="#f8fbff"/><stop offset="1" stop-color="#68758b"/></linearGradient>
- <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".15"/><stop offset=".35" stop-color="#e7f0ff"/><stop offset=".7" stop-color="#8c9bb6"/><stop offset="1" stop-color="#fff" stop-opacity=".72"/></linearGradient>
- <radialGradient id="core"><stop stop-color="#fff"/><stop offset=".35" stop-color="#dce8ff"/><stop offset="1" stop-color="#8e9bb2" stop-opacity="0"/></radialGradient>
- <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="13" result="b"/><feColorMatrix in="b" type="matrix" values="0.75 0 0 0 0.25 0 0.82 0 0 0.32 0 0 1 0 0.55 0 0 0 1 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<rect width="512" height="512" rx="112" fill="url(#bg)"/>
-<circle cx="256" cy="256" r="155" fill="url(#core)" opacity=".38"/>
-<path d="M92 346C143 405 237 394 313 343c71-47 145-125 117-184-25-53-106-36-158 9-67 58-111 139-180 178Z" fill="none" stroke="#e8efff" stroke-opacity=".12" stroke-width="36" filter="url(#glow)"/>
-<path d="M92 346C143 405 237 394 313 343c71-47 145-125 117-184-25-53-106-36-158 9-67 58-111 139-180 178Z" fill="none" stroke="url(#orbit)" stroke-width="17" stroke-linecap="round"/>
-<path d="M256 69C278 184 300 226 443 256 300 286 278 328 256 443 234 328 212 286 69 256 212 226 234 184 256 69Z" fill="url(#silver)" filter="url(#glow)"/>
-<path d="M256 151c12 65 24 93 105 105-81 12-93 40-105 105-12-65-24-93-105-105 81-12 93-40 105-105Z" fill="#10141d" opacity=".3"/>
-<circle cx="256" cy="256" r="17" fill="#fff" opacity=".85" filter="url(#glow)"/>
-</svg>"##;
-
 fn challenge_page(token: &str) -> Response {
     let safe_token = serde_json::to_string(token).unwrap_or_else(|_| String::new());
+    let icon_data = format!(
+        "data:image/webp;base64,{}",
+        base64::engine::general_purpose::STANDARD.encode(include_bytes!("../static/aether-icon.webp"))
+    );
     let page = r##"<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#050507">
-<title>Aether · Browser verification</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#000000">
+<title>Checking browser · Aether</title>
 <style>
 *{box-sizing:border-box}
 html,body{width:100%;min-height:100%;margin:0}
-body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow:hidden;background:#050507;color:#f4f5f7;font-family:Arial,Helvetica,sans-serif}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,rgba(105,126,170,.13),transparent 37%),radial-gradient(ellipse at 50% 100%,rgba(54,68,94,.08),transparent 46%)}
-main{position:relative;width:min(360px,calc(100% - 42px));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 12px}
-.brand-mark{width:clamp(104px,30vw,142px);height:clamp(104px,30vw,142px);filter:drop-shadow(0 0 15px rgba(181,206,255,.38)) drop-shadow(0 0 34px rgba(132,162,229,.2));animation:mark-in .8s cubic-bezier(.2,.8,.2,1) both}
-.brand-mark svg{display:block;width:100%;height:100%}
-.status-mark{display:block;width:min(260px,84vw);height:68px;margin-top:23px;overflow:visible}
-.status-mark text{font:800 43px Arial,Helvetica,sans-serif;letter-spacing:3px;text-anchor:middle;fill:#f1f4fb;filter:url(#glow-white)}
-.status-mark #status-icon{fill:none;stroke:#f1f4fb;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:url(#glow-white)}
-.status-mark[data-state=checking] #status-icon{stroke-dasharray:25 14;animation:spin 1.2s linear infinite;transform-origin:32px 34px}
-.status-mark[data-state=verified] text{fill:#a5ffc8;filter:url(#glow-green)}
-.status-mark[data-state=verified] #status-icon{stroke:#a5ffc8;filter:url(#glow-green)}
-.status-mark[data-state=denied] text{fill:#ff9da5;filter:url(#glow-red)}
-.status-mark[data-state=denied] #status-icon{stroke:#ff9da5;filter:url(#glow-red)}
-#state{min-height:18px;margin:0;color:rgba(226,231,241,.52);font-size:12px;line-height:1.6;letter-spacing:.04em}
+body{min-height:100vh;display:grid;place-items:center;background:#000;color:#eee;font:16px Arial,Helvetica,sans-serif}
+main{width:min(370px,calc(100% - 40px));text-align:center;padding:34px 24px}
+.spinner{width:25px;height:25px;border:2px solid #292929;border-top-color:#eee;border-radius:50%;margin:0 auto 25px;animation:spin .85s linear infinite}
+h1{font-size:16px;font-weight:500;letter-spacing:.01em;margin:0}
+p{color:#777;font-size:12px;line-height:1.6;margin:9px 0 0}
 @keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spinner{animation:none}}
+[hidden]{display:none!important}
+#result{width:min(370px,calc(100% - 40px));min-height:280px;flex-direction:column;align-items:center;justify-content:center}
+#result:not([hidden]){display:flex}
+.aether-mark{width:clamp(118px,32vw,158px);height:clamp(118px,32vw,158px);object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 0 17px rgba(205,218,255,.24)) drop-shadow(0 0 37px rgba(165,190,255,.16));animation:mark-in .7s cubic-bezier(.2,.8,.2,1) both}
+.result-state{display:flex;align-items:center;justify-content:center;gap:13px;margin-top:23px}
+.result-state svg{width:36px;height:36px;flex:0 0 36px;overflow:visible;fill:none;stroke:currentColor;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
+.result-state strong{font:800 clamp(27px,8vw,34px)/1 Arial,Helvetica,sans-serif;letter-spacing:.12em}
+.result-state[data-status=verified]{color:#a8ffc7}
+.result-state[data-status=verified] svg{filter:drop-shadow(0 0 6px rgba(90,255,158,.8)) drop-shadow(0 0 18px rgba(70,255,145,.45))}
+.result-state[data-status=verified] strong{text-shadow:0 0 7px rgba(90,255,158,.8),0 0 21px rgba(70,255,145,.48)}
+.result-state[data-status=denied]{color:#ff9da5}
+.result-state[data-status=denied] svg{filter:drop-shadow(0 0 6px rgba(255,90,110,.8)) drop-shadow(0 0 18px rgba(255,70,90,.45))}
+.result-state[data-status=denied] strong{text-shadow:0 0 7px rgba(255,90,110,.8),0 0 21px rgba(255,70,90,.48)}
+#result-message{margin-top:13px;color:#777;font-size:12px;line-height:1.6}
 @keyframes mark-in{from{opacity:0;transform:translateY(9px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(prefers-reduced-motion:reduce){.brand-mark{animation:none}.status-mark[data-state=checking] #status-icon{animation:none}}
+@media(prefers-reduced-motion:reduce){.aether-mark{animation:none}}
 </style></head>
 <body>
-<main id="card">
-<div class="brand-mark" aria-label="Aether">__AETHER_MARK__</div>
-<svg class="status-mark" id="status-mark" data-state="checking" viewBox="0 0 320 76" role="img" aria-label="Checking">
-<defs>
- <filter id="glow-white" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
- <filter id="glow-green" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
- <filter id="glow-red" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<path id="status-icon" d="M32 13a21 21 0 1 0 0 42a21 21 0 1 0 0-42Z"/>
-<text id="status-word" x="185" y="48">CHECKING</text>
-</svg>
-<p id="state" aria-live="polite">Verifying this browser connection</p>
+<main id="checking">
+<h1 id="headline">Checking your browser</h1>
+<div class="spinner" aria-hidden="true"></div>
+<p id="state" aria-live="polite">Verifying this connection. This should only take a moment.</p>
+</main>
+<main id="result" hidden>
+<img class="aether-mark" src="__AETHER_ICON__" alt="Aether">
+<div class="result-state" id="result-state" data-status="verified">
+<svg id="result-icon" viewBox="0 0 48 48" role="img" aria-label="Verified"><path d="M9 25l10 10L39 13"/></svg>
+<strong id="result-word">VERIFIED</strong>
+</div>
+<p id="result-message" aria-live="polite">Connection verified successfully. Opening your site…</p>
 </main>
 <script>
 const token=__TOKEN__;
-const statusMark=document.getElementById("status-mark");
-const statusWord=document.getElementById("status-word");
-const statusIcon=document.getElementById("status-icon");
+const checking=document.getElementById("checking");
+const result=document.getElementById("result");
 const state=document.getElementById("state");
-function showDenied(message){
- statusMark.dataset.state="denied";
- statusMark.setAttribute("aria-label","Denied");
- statusWord.textContent="DENIED";
- statusIcon.setAttribute("d","M18 18L46 46M46 18L18 46");
- state.textContent=message||"This browser check could not be completed.";
+const resultState=document.getElementById("result-state");
+const resultWord=document.getElementById("result-word");
+const resultIcon=document.getElementById("result-icon");
+const resultMessage=document.getElementById("result-message");
+function showResult(status,message){
+ checking.hidden=true;
+ result.hidden=false;
+ resultState.dataset.status=status;
+ resultWord.textContent=status==="verified"?"VERIFIED":"DENIED";
+ resultState.setAttribute("aria-label",status==="verified"?"Verified":"Denied");
+ resultIcon.setAttribute("aria-label",status==="verified"?"Verified":"Denied");
+ resultIcon.innerHTML=status==="verified"
+  ?'<path d="M9 25l10 10L39 13"/>'
+  :'<path d="M13 13l22 22M35 13L13 35"/>';
+ resultMessage.textContent=message;
 }
 async function run(){
  try{
@@ -209,17 +205,13 @@ async function run(){
   if(!found)throw new Error("Proof of work could not be completed. Refresh and try again.");
   const response=await fetch("/_gate/verify",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({token,counter})});
   if(!response.ok)throw new Error("The verification server denied this connection.");
-  statusMark.dataset.state="verified";
-  statusMark.setAttribute("aria-label","Verified");
-  statusWord.textContent="VERIFIED";
-  statusIcon.setAttribute("d","M17 33l10 10 20-23");
-  state.textContent="Connection verified · entering Aether";
+  showResult("verified","Connection verified successfully. Opening your site…");
   setTimeout(()=>location.replace("/?verified=1"),850);
- }catch(error){showDenied(error.message)}
+ }catch(error){showResult("denied",error.message||"This browser check could not be completed.");}
 }
 run();
 </script></body></html>"##;
-    let page = page.replace("__AETHER_MARK__", AETHER_MARK_SVG).replace("__TOKEN__", &safe_token);
+    let page = page.replace("__AETHER_ICON__", &icon_data).replace("__TOKEN__", &safe_token);
     let mut response = (StatusCode::FORBIDDEN, Html(page)).into_response();
     response.headers_mut().insert(header::CACHE_CONTROL,
         HeaderValue::from_static("private, no-store, max-age=0"));
@@ -306,7 +298,6 @@ async fn main() -> Result<(), Error> {
         .route("/assets/study.webp", get(study_image))
         .route("/assets/header-art.webp", get(header_art_image))
         .route("/assets/aether-icon.webp", get(aether_icon_image))
-        .route("/assets/aether-icon.svg", get(aether_icon_svg))
         .route("/assets/enhanced.webp", get(enhanced_image))
         .route("/healthz", get(health))
         .route("/robots.txt", get(robots))
