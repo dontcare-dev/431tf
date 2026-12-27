@@ -351,6 +351,111 @@ footer{margin-top:52px;padding-top:14px;border-color:var(--line);font-size:11px;
   .page { width: min(calc(100% - 64px), 820px); }
 }
 
+
+/* Mobile-first spacing correction: use the screen width instead of squeezing columns */
+@media (max-width: 700px) {
+  .page {
+    width: calc(100% - 32px);
+    max-width: 560px;
+    padding: 24px 0 48px;
+  }
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "brand art"
+      "music music";
+    row-gap: 16px;
+    column-gap: 12px;
+    padding-bottom: 18px;
+    min-height: 0;
+  }
+  .brand { grid-area: brand; gap: 9px; }
+  .brand img { width: 31px; height: 31px; flex-basis: 31px; }
+  .brand span { font-size: 18px; }
+  .header-art {
+    grid-area: art;
+    width: 66px;
+    height: 40px;
+  }
+  .music-shell {
+    grid-area: music;
+    justify-self: stretch;
+    width: 100%;
+  }
+  .music-island {
+    width: 100%;
+    max-width: none;
+    min-height: 44px;
+    padding: 7px 10px;
+  }
+  .music-island-art { width: 30px; height: 30px; flex-basis: 30px; }
+  .profile {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 18px;
+    margin: 38px 0 32px;
+  }
+  .identity { flex: 1 1 190px; min-width: 0; gap: 12px; }
+  .avatar-wrap, .avatar { width: 50px; height: 50px; flex-basis: 50px; }
+  .username { font-size: 18px; }
+  .userstatus { font-size: 12px; }
+  .socials {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    gap: 20px;
+    padding-left: 2px;
+  }
+  .social { width: 25px; height: 28px; }
+  .social svg { width: 21px; height: 21px; }
+  .intro {
+    max-width: none;
+    margin: 0 0 54px;
+    font-size: clamp(20px, 5.2vw, 24px);
+    line-height: 1.58;
+    letter-spacing: -.035em;
+  }
+  .section { margin-top: 50px; }
+  .section-head { gap: 12px; margin-bottom: 18px; }
+  .section-title { font-size: 13px; }
+  .section-link { font-size: 12px; }
+  .project {
+    align-items: flex-start;
+    gap: 14px;
+    padding: 17px 0;
+  }
+  .project-image { width: 40px; height: 40px; flex-basis: 40px; }
+  .project-copy {
+    flex: 1;
+    min-width: 0;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+  }
+  .project-copy a { white-space: normal; }
+  .work {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px;
+    padding: 17px 0;
+  }
+  .work-main { min-width: 0; gap: 13px; }
+  .work-icon { width: 40px; height: 40px; flex-basis: 40px; }
+  .work-title { font-size: 15px; }
+  .work-sub { font-size: 12px; line-height: 1.5; }
+  .work-date { font-size: 11px; }
+  footer { margin-top: 58px; padding-top: 17px; font-size: 11px; }
+}
+@media (max-width: 380px) {
+  .page { width: calc(100% - 28px); }
+  .profile { gap: 13px; }
+  .socials { gap: 17px; }
+  .intro { font-size: 19px; }
+  .project-copy { font-size: 14px; }
+  .work-date { font-size: 10px; }
+}
+
 </style>
 </head>
 <body>
