@@ -7,7 +7,7 @@ pub const PAGE: &str = r###"<!doctype html>
 <title>Aether</title>
 <link rel="icon" type="image/webp" href="/assets/aether-icon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 
 :root{color-scheme:dark;--bg:#090909;--text:#e8e8e8;--muted:#929292;--line:#252525;--font:'Chewy',cursive}
