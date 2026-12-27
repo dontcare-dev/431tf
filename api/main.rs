@@ -11,7 +11,7 @@ use axum::{
 };
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
-use std::time::Duration;
+use std::{collections::HashMap, sync::{Mutex, OnceLock}, time::{Duration, Instant}};
 use tower::ServiceBuilder;
 use vercel_runtime::{axum::VercelLayer, Error};
 
@@ -80,15 +80,27 @@ async fn redis_command(command: serde_json::Value) -> Result<serde_json::Value, 
     response.json::<serde_json::Value>().await.map_err(|_| ())
 }
 
+static LOCAL_REPLAY_CACHE: OnceLock<Mutex<HashMap<String, Instant>>> = OnceLock::new();
+
 async fn consume_challenge_once(token: &str) -> bool {
     let digest = Sha256::digest(token.as_bytes());
-    let key = format!("aether:waf:replay:{:x}", digest);
-    match redis_command(serde_json::json!(["SET", key, "1", "NX", "EX", 300])).await {
-        Ok(value) => value.get("result").and_then(|v| v.as_str()) == Some("OK"),
-        Err(_) => false,
+    let key = format!("{:x}", digest);
+    let has_redis = std::env::var("UPSTASH_REDIS_REST_URL").ok().is_some_and(|v| !v.trim().is_empty())
+        && std::env::var("UPSTASH_REDIS_REST_TOKEN").ok().is_some_and(|v| !v.trim().is_empty());
+    if has_redis {
+        let redis_key = format!("aether:waf:replay:{}", key);
+        return match redis_command(serde_json::json!(["SET", redis_key, "1", "NX", "EX", 300])).await {
+            Ok(value) => value.get("result").and_then(|v| v.as_str()) == Some("OK"),
+            Err(_) => false,
+        };
     }
+    let cache = LOCAL_REPLAY_CACHE.get_or_init(|| Mutex::new(HashMap::new()));
+    let Ok(mut entries) = cache.lock() else { return false; };
+    entries.retain(|_, expires| *expires > Instant::now());
+    if entries.len() >= 4096 || entries.contains_key(&key) { return false; }
+    entries.insert(key, Instant::now() + Duration::from_secs(300));
+    true
 }
-
 async fn distributed_rate_limit(ip: std::net::IpAddr, path: &str) -> Result<bool, ()> {
     let (group, limit, window) = if path == "/_gate/verify" { ("verify", 5u32, 60u32) }
         else if path.starts_with("/api/") { ("api", 20, 60) }
