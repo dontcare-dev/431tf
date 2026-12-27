@@ -20,7 +20,7 @@ mod waf;
 
 use waf::{
     add_security_headers, client_ip, client_ip_from_headers, create_challenge_token,
-    gate_cookie, has_valid_gate_cookie, is_protected_path, is_suspicious_path,
+    gate_cookie, has_valid_gate_cookie, is_protected_path, is_suspicious_request,
     local_remote_ip, verify_challenge, WafState,
 };
 
@@ -269,7 +269,7 @@ async fn waf_middleware(State(state): State<AppState>, req: Request<Body>, next:
         _ => false,
     };
 
-    let rejection = if is_suspicious_path(path) {
+    let rejection = if is_suspicious_request(path, req.uri().query(), req.headers()) {
         Some((StatusCode::NOT_FOUND, "Not found", None))
     } else if !method_allowed {
         Some((StatusCode::METHOD_NOT_ALLOWED, "Method not allowed", Some("GET, HEAD, POST")))
