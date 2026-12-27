@@ -101,6 +101,37 @@ fn percent_decode_once(value: &str) -> String {
     String::from_utf8_lossy(&output).into_owned()
 }
 
+pub fn is_suspicious_request(path: &str, query: Option<&str>, headers: &HeaderMap) -> bool {
+    if is_suspicious_path(path) { return true; }
+    if let Some(query) = query {
+        if query.len() > 2048 { return true; }
+        let decoded = percent_decode_once(&percent_decode_once(query)).to_ascii_lowercase();
+        const QUERY_ATTACKS: &[&str] = &[
+            "<script", "</script", "javascript:", "data:text/html", "union select",
+            "information_schema", "sleep(", "benchmark(", "load_file(", "into outfile",
+            "or 1=1", "and 1=1", "../", "%00", "base64_decode",
+            "php://", "file://", "expect://", "cmd.exe", "/bin/sh", "powershell -",
+        ];
+        if QUERY_ATTACKS.iter().any(|pattern| decoded.contains(pattern)) { return true; }
+    }
+    let Some(host) = headers.get("host").and_then(|value| value.to_str().ok()) else { return true; };
+    if host.is_empty() || host.len() > 255 || host.bytes().any(|byte| byte <= 0x20 || byte == 0x7f) {
+        return true;
+    }
+    let Some(user_agent) = headers.get("user-agent").and_then(|value| value.to_str().ok()) else {
+        return true;
+    };
+    if user_agent.len() > 512 || user_agent.bytes().any(|byte| byte < 0x20 && byte != b'\\t') {
+        return true;
+    }
+    let ua = user_agent.to_ascii_lowercase();
+    const SCANNERS: &[&str] = &[
+        "sqlmap", "nikto", "masscan", "zgrab", "nmap", "nessus", "acunetix",
+        "dirbuster", "gobuster", "ffuf", "nuclei", "wpscan", "whatweb", "arachni",
+    ];
+    SCANNERS.iter().any(|scanner| ua.contains(scanner))
+}
+
 pub fn is_suspicious_path(path: &str) -> bool {
     let mut normalized = path.to_owned();
     for _ in 0..3 {
