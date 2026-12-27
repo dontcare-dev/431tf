@@ -139,20 +139,22 @@ p{color:#777;font-size:12px;line-height:1.6;margin:9px 0 0}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.spinner{animation:none}}
 [hidden]{display:none!important}
-#result{width:min(370px,calc(100% - 40px));min-height:280px;flex-direction:column;align-items:center;justify-content:center}
+#result{width:min(360px,calc(100% - 40px));min-height:0;padding:26px 20px;flex-direction:column;align-items:center;justify-content:center}
 #result:not([hidden]){display:flex}
-.aether-mark{width:clamp(118px,32vw,158px);height:clamp(118px,32vw,158px);object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 0 17px rgba(205,218,255,.24)) drop-shadow(0 0 37px rgba(165,190,255,.16));animation:mark-in .7s cubic-bezier(.2,.8,.2,1) both}
-.result-state{display:flex;align-items:center;justify-content:center;gap:13px;margin-top:23px}
-.result-state svg{width:36px;height:36px;flex:0 0 36px;overflow:visible;fill:none;stroke:currentColor;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
-.result-state strong{font:800 clamp(27px,8vw,34px)/1 Arial,Helvetica,sans-serif;letter-spacing:.12em}
-.result-state[data-status=verified]{color:#a8ffc7}
-.result-state[data-status=verified] svg{filter:drop-shadow(0 0 6px rgba(90,255,158,.8)) drop-shadow(0 0 18px rgba(70,255,145,.45))}
-.result-state[data-status=verified] strong{text-shadow:0 0 7px rgba(90,255,158,.8),0 0 21px rgba(70,255,145,.48)}
-.result-state[data-status=denied]{color:#ff9da5}
-.result-state[data-status=denied] svg{filter:drop-shadow(0 0 6px rgba(255,90,110,.8)) drop-shadow(0 0 18px rgba(255,70,90,.45))}
-.result-state[data-status=denied] strong{text-shadow:0 0 7px rgba(255,90,110,.8),0 0 21px rgba(255,70,90,.48)}
-#result-message{margin-top:13px;color:#777;font-size:12px;line-height:1.6}
-@keyframes mark-in{from{opacity:0;transform:translateY(9px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.aether-mark{display:block;width:170px;height:170px;max-width:52vw;max-height:52vw;object-fit:contain;opacity:.96;mix-blend-mode:screen;filter:none;animation:mark-in .55s ease-out both}
+.result-state{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:19px;color:#d7e1e4}
+.result-state svg{width:25px;height:25px;flex:0 0 25px;overflow:visible;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px currentColor)}
+.result-state strong{font:650 18px/1 Arial,Helvetica,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.result-state[data-status=verified]{color:#b3edc7}
+.result-state[data-status=verified] svg{filter:drop-shadow(0 0 5px rgba(112,235,158,.48))}
+.result-state[data-status=verified] strong{text-shadow:0 0 12px rgba(112,235,158,.22)}
+.result-state[data-status=denied]{color:#f0a9ad}
+.result-state[data-status=denied] svg{filter:drop-shadow(0 0 5px rgba(239,105,117,.48))}
+.result-state[data-status=denied] strong{text-shadow:0 0 12px rgba(239,105,117,.22)}
+#result-message{margin-top:12px;color:#74777d;font:12px/1.65 Arial,Helvetica,sans-serif;letter-spacing:.01em;max-width:290px}
+#result:after{content:"";display:block;width:74px;height:1px;margin-top:25px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent)}
+@keyframes mark-in{from{opacity:0;transform:translateY(5px)}to{opacity:.96;transform:translateY(0)}}
+@media(max-width:480px){.aether-mark{width:148px;height:148px}.result-state{margin-top:16px}.result-state strong{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.aether-mark{animation:none}}
 </style></head>
 <body>
@@ -182,7 +184,7 @@ function showResult(status,message){
  checking.hidden=true;
  result.hidden=false;
  resultState.dataset.status=status;
- resultWord.textContent=status==="verified"?"VERIFIED":"DENIED";
+ resultWord.textContent=status==="verified"?"Verified":"Denied";
  resultState.setAttribute("aria-label",status==="verified"?"Verified":"Denied");
  resultIcon.setAttribute("aria-label",status==="verified"?"Verified":"Denied");
  resultIcon.innerHTML=status==="verified"
@@ -205,7 +207,7 @@ async function run(){
   if(!found)throw new Error("Proof of work could not be completed. Refresh and try again.");
   const response=await fetch("/_gate/verify",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({token,counter})});
   if(!response.ok)throw new Error("The verification server denied this connection.");
-  showResult("verified","Connection verified successfully. Opening your site…");
+  showResult("verified","Connection verified. Opening Aether…");
   setTimeout(()=>location.replace("/?verified=1"),850);
  }catch(error){showResult("denied",error.message||"This browser check could not be completed.");}
 }
