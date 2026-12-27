@@ -623,8 +623,10 @@ const avatar=document.getElementById("discord-avatar"),nameEl=document.getElemen
 let socket=null,heartbeat=null,retry=null,closed=false;
 function setStatus(s){statusEl.textContent=({online:"Online",idle:"Idle",dnd:"Do Not Disturb",offline:"Offline"})[s]||"Offline";dot.className="presence "+(s||"offline")}
 function render(data){if(!data)return;const user=data.discord_user||{};nameEl.textContent=user.global_name||user.display_name||user.username||"Discord user";if(user.avatar){const ext=user.avatar.startsWith("a_")?"gif":"webp";avatar.src="https://cdn.discordapp.com/avatars/"+DISCORD_ID+"/"+user.avatar+"."+ext+"?size=256"}else if(user.id){avatar.src="https://cdn.discordapp.com/embed/avatars/"+(Number(user.discriminator||0)%5)+".png"}setStatus(data.discord_status)}
-function connect(){if(closed)return;socket=new WebSocket("wss://api.lanyard.rest/socket");socket.addEventListener("message",event=>{let p;try{p=JSON.parse(event.data)}catch{return}if(p.op===1&&p.d){if(heartbeat)clearInterval(heartbeat);heartbeat=setInterval(()=>{if(socket&&socket.readyState===WebSocket.OPEN)socket.send(JSON.stringify({op:3}))},p.d.heartbeat_interval);socket.send(JSON.stringify({op:2,d:{subscribe_to_id:DISCORD_ID}}))}if(p.op===0&&p.d)render(p.d)});socket.addEventListener("close",()=>{if(heartbeat)clearInterval(heartbeat);setStatus("offline");if(!closed)retry=setTimeout(connect,5000)});socket.addEventListener("error",()=>{if(socket&&socket.readyState===WebSocket.OPEN)socket.close()})}
-connect();window.addEventListener("pagehide",()=>{closed=true;if(heartbeat)clearInterval(heartbeat);if(retry)clearTimeout(retry);if(socket)socket.close()});
+let lanyardFallbackTimer=null;
+async function loadDiscordProfile(){try{const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),7000);const response=await fetch("https://api.lanyard.rest/v1/users/"+DISCORD_ID,{signal:controller.signal,cache:"no-store"});clearTimeout(timeout);if(!response.ok)throw Error("Lanyard HTTP "+response.status);const payload=await response.json();if(payload&&payload.success&&payload.data)render(payload.data)}catch(error){statusEl.textContent="Discord presence unavailable";setStatus("offline")}}
+function connect(){if(closed)return;try{socket=new WebSocket("wss://api.lanyard.rest/socket")}catch(error){if(!closed)retry=setTimeout(connect,8000);return}socket.addEventListener("open",()=>{if(lanyardFallbackTimer)clearTimeout(lanyardFallbackTimer)});socket.addEventListener("message",event=>{let p;try{p=JSON.parse(event.data)}catch{return}if(p.op===1&&p.d){if(heartbeat)clearInterval(heartbeat);heartbeat=setInterval(()=>{if(socket&&socket.readyState===WebSocket.OPEN)socket.send(JSON.stringify({op:3}))},p.d.heartbeat_interval);socket.send(JSON.stringify({op:2,d:{subscribe_to_id:DISCORD_ID}}))}if(p.op===0&&p.d)render(p.d)});socket.addEventListener("close",()=>{if(heartbeat)clearInterval(heartbeat);if(!closed)retry=setTimeout(connect,8000)});socket.addEventListener("error",()=>{if(socket&&socket.readyState===WebSocket.OPEN)socket.close()})}
+loadDiscordProfile();connect();window.addEventListener("pagehide",()=>{closed=true;if(heartbeat)clearInterval(heartbeat);if(retry)clearTimeout(retry);if(lanyardFallbackTimer)clearTimeout(lanyardFallbackTimer);if(socket)socket.close()});
 const canvas=document.getElementById("snow"),ctx=canvas.getContext("2d",{alpha:true});let flakes=[],w=0,h=0,raf=0;
 function resize(){const d=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);flakes=Array.from({length:Math.min(48,Math.max(22,Math.round(w/18)))},()=>({x:Math.random()*w,y:Math.random()*h,r:.7+Math.random()*1.7,v:.35+Math.random()*.75,dr:(Math.random()-.5)*.35,a:.25+Math.random()*.48}))}
 function snow(){ctx.clearRect(0,0,w,h);for(const f of flakes){ctx.beginPath();ctx.fillStyle="rgba(235,240,255,"+f.a+")";ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.v;f.x+=f.dr;if(f.y>h+4){f.y=-4;f.x=Math.random()*w}if(f.x<-4)f.x=w+4;if(f.x>w+4)f.x=-4}raf=requestAnimationFrame(snow)}
@@ -857,9 +859,10 @@ document.addEventListener("keydown",function(event){
 (function(){
  const canvas=document.getElementById("pavilion-webgl");
  if(!canvas)return;
- const gl=canvas.getContext("webgl",{alpha:true,antialias:true,powerPreference:"low-power"});
  const fallback=document.getElementById("workstation-fallback");
- if(!gl){fallback.style.display="grid";return}
+ let gl;
+ try{gl=canvas.getContext("webgl",{alpha:true,antialias:true,powerPreference:"low-power"})}catch(error){gl=null}
+ if(!gl){fallback.style.display="grid";fallback.textContent="3D preview unavailable on this browser.";return}
  const vs="attribute vec3 aPosition;attribute vec3 aNormal;uniform mat4 uMvp;uniform mat4 uModel;varying vec3 vNormal;varying vec3 vPos;void main(){vec4 p=uModel*vec4(aPosition,1.0);vPos=p.xyz;vNormal=normalize(mat3(uModel)*aNormal);gl_Position=uMvp*vec4(aPosition,1.0);}";
  const fs="precision mediump float;uniform vec3 uColor;varying vec3 vNormal;varying vec3 vPos;void main(){vec3 n=normalize(vNormal);vec3 l=normalize(vec3(-0.4,0.8,0.65));float d=max(dot(n,l),0.0);float rim=pow(1.0-max(dot(n,normalize(vec3(0.0,0.0,1.0))),0.0),2.0);vec3 c=uColor*(0.42+0.58*d)+vec3(0.12,0.16,0.23)*rim*0.45;gl_FragColor=vec4(c,1.0);}";
  function shader(type,src){const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh}
@@ -911,7 +914,7 @@ document.addEventListener("keydown",function(event){
  let frame=0,raf=0;
  function resize(){const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.6),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}}
  function draw(){resize();const w=canvas.width,h=canvas.height;gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
- const radius=10.2,eye=[Math.sin(camera.yaw)*radius,3.3+Math.sin(camera.pitch)*2.0,Math.cos(camera.yaw)*radius],view=look(eye,[0,.3,0],[0,1,0]),proj=perspective(Math.PI/4,w/h,.1,40),vp=mul(proj,view);
+ const radius=7.6,eye=[Math.sin(camera.yaw)*radius,2.7+Math.sin(camera.pitch)*1.5,Math.cos(camera.yaw)*radius],view=look(eye,[0,.3,0],[0,1,0]),proj=perspective(Math.PI/4,w/h,.1,40),vp=mul(proj,view);
  laptopParts.forEach(p=>{gl.uniformMatrix4fv(uModel,false,new Float32Array(p.m));gl.uniformMatrix4fv(uMvp,false,new Float32Array(mul(vp,p.m)));gl.uniform3fv(uColor,new Float32Array(p.c));gl.drawArrays(gl.TRIANGLES,0,36)});
  }
  function loop(){draw();raf=requestAnimationFrame(loop)}
