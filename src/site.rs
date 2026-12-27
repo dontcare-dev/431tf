@@ -274,6 +274,83 @@ footer{margin-top:52px;padding-top:14px;border-color:var(--line);font-size:11px;
  .socials{gap:6px}
 }
 
+
+/* Roomier desktop layout: wider canvas, clearer spacing, larger readable type */
+@media (min-width: 701px) {
+  .page {
+    width: min(calc(100% - 96px), 1080px);
+    padding: 48px 0 68px;
+  }
+  header {
+    min-height: 66px;
+    padding-bottom: 20px;
+    column-gap: 24px;
+  }
+  .brand { gap: 12px; }
+  .brand img { width: 36px; height: 36px; flex-basis: 36px; }
+  .brand span { font-size: 20px; }
+  .header-art { width: 92px; height: 46px; }
+  .music-island { width: 190px; padding: 7px 10px; }
+  .music-island-art { width: 32px; height: 32px; flex-basis: 32px; }
+  .profile {
+    margin: 64px 0 38px;
+    gap: 32px;
+  }
+  .avatar-wrap, .avatar {
+    width: 58px;
+    height: 58px;
+    flex-basis: 58px;
+  }
+  .username { font-size: 21px; }
+  .userstatus { font-size: 13px; }
+  .socials { gap: 18px; }
+  .social { width: 27px; height: 30px; }
+  .social svg { width: 22px; height: 22px; }
+  .intro {
+    max-width: 850px;
+    margin-bottom: 76px;
+    font-size: clamp(23px, 2.35vw, 29px);
+    line-height: 1.62;
+    letter-spacing: -.04em;
+  }
+  .section { margin-top: 66px; }
+  .section-head { margin-bottom: 23px; }
+  .section-title { font-size: 13px; }
+  .section-link { font-size: 13px; }
+  .project {
+    gap: 18px;
+    padding: 19px 0;
+  }
+  .project-image {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+    border-radius: 11px;
+  }
+  .project-copy {
+    max-width: 920px;
+    font-size: 16px;
+    line-height: 1.75;
+  }
+  .project-copy a img { width: 17px; height: 17px; }
+  .work {
+    max-width: 980px;
+    padding: 18px 0;
+  }
+  .work-icon { width: 42px; height: 42px; }
+  .work-title { font-size: 16px; }
+  .work-sub { font-size: 13px; }
+  .work-date { font-size: 12px; }
+  footer {
+    margin-top: 72px;
+    padding-top: 19px;
+    font-size: 12px;
+  }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  .page { width: min(calc(100% - 64px), 820px); }
+}
+
 </style>
 </head>
 <body>
