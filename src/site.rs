@@ -911,7 +911,7 @@ document.addEventListener("keydown",function(event){
  part(0,.025,1.48,.44,.025,.035,[.45,.49,.55]);
  part(0,-.19,1.38,1.8,.035,.045,[.34,.37,.42]);
  const camera={yaw:-.55,pitch:.28,drag:false,lastX:0,lastY:0};
- let frame=0,raf=0;
+ let raf=0;
  function resize(){const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.6),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}}
  function draw(){resize();const w=canvas.width,h=canvas.height;gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  const radius=7.6,eye=[Math.sin(camera.yaw)*radius,2.7+Math.sin(camera.pitch)*1.5,Math.cos(camera.yaw)*radius],view=look(eye,[0,.3,0],[0,1,0]),proj=perspective(Math.PI/4,w/h,.1,40),vp=mul(proj,view);
