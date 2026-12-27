@@ -482,12 +482,12 @@ footer{margin-top:52px;padding-top:14px;border-color:var(--line);font-size:11px;
 .workstation-spec-grid .spec-item small{margin:0 0 7px;font-size:8px;letter-spacing:.14em;color:rgba(225,232,244,.52)}
 .workstation-spec-grid .spec-item strong{font-size:13px;line-height:1.35}
 .spec-icon{width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;border-radius:11px;font:700 16px/1 Arial,sans-serif}
-.spec-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.intel-mark{background:#0877c9;color:#fff;font-style:italic;border-radius:50%;font-size:20px;letter-spacing:-.1em;padding-right:3px}
+.spec-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.spec-icon img{display:block;width:21px;height:21px;object-fit:contain;filter:brightness(0) invert(1)}
+.intel-mark{background:#0071c5;color:#fff;border-radius:10px}
 .ram-mark{background:rgba(155,116,255,.18);color:#b89aff;border:1px solid rgba(176,145,255,.28)}
 .drive-mark{background:rgba(38,190,151,.15);color:#42d6ad;border:1px solid rgba(64,220,176,.25)}
-.windows-mark{background:#087de1;color:white}
-.hp-mark{background:#e8edf5;color:#0877bd;font-size:17px;font-weight:800;letter-spacing:-.08em}
+.windows-mark{background:#087de1;color:white;border-radius:9px}
+.hp-mark{background:#e8edf5;color:#0877bd;border-radius:50%}.hp-mark img{filter:none}
 .workstation-modal-visual:after{content:"HP PAVILION";letter-spacing:.2em}
 .workstation-caption{font-size:10px;letter-spacing:.13em}
 @media(max-width:600px){.workstation-spec-content{padding:22px 17px 18px}.workstation-specs h3{font-size:30px;max-width:none}.workstation-spec-grid>.spec-item{min-height:67px;padding:10px}.spec-icon{width:30px;height:30px;flex-basis:30px}.workstation-spec-grid .spec-item strong{font-size:11px}}
@@ -617,12 +617,12 @@ footer{margin-top:52px;padding-top:14px;border-color:var(--line);font-size:11px;
 <h3>HP Pavilion</h3>
 <p>My everyday laptop for development.</p>
 <div class="workstation-spec-grid">
-<div class="spec-item"><span class="spec-icon intel-mark">i</span><div><small>PROCESSOR</small><strong>Intel Core i3-10110U</strong></div></div>
+<div class="spec-item"><span class="spec-icon intel-mark"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/intel.svg" alt="Intel" loading="lazy"></span><div><small>PROCESSOR</small><strong>Intel Core i3-10110U</strong></div></div>
 <div class="spec-item"><span class="spec-icon ram-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="11" rx="2"/><path d="M7 9h2v4H7zm4 0h2v4h-2zm4 0h2v4h-2zM6 17v2m4-2v2m4-2v2m4-2v2"/></svg></span><div><small>MEMORY</small><strong>20 GB DDR4</strong></div></div>
 <div class="spec-item"><span class="spec-icon drive-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 8h10M7 12h6m4 4h.01"/></svg></span><div><small>SSD</small><strong>1 TB SSD</strong></div></div>
-<div class="spec-item"><span class="spec-icon windows-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.1 10.7 4v7.8H2zm9.7-1.2L22 2.5v9.3h-10.3zM2 12.8h8.7v7.8L2 19.4zm9.7 0H22v9.3l-10.3-1.4z"/></svg></span><div><small>OS</small><strong>Windows 11</strong></div></div>
+<div class="spec-item"><span class="spec-icon windows-mark"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/windows11.svg" alt="Windows 11" loading="lazy"></span><div><small>OS</small><strong>Windows 11</strong></div></div>
 <div class="spec-item"><span class="spec-icon intel-mark">i</span><div><small>GRAPHICS</small><strong>Intel UHD Graphics</strong></div></div>
-<div class="spec-item"><span class="spec-icon hp-mark">hp</span><div><small>LAPTOP</small><strong>HP Pavilion</strong></div></div>
+<div class="spec-item"><span class="spec-icon hp-mark"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/hp.svg" alt="HP" loading="lazy"></span><div><small>LAPTOP</small><strong>HP Pavilion</strong></div></div>
 </div>
 
 </div>
