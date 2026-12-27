@@ -339,8 +339,9 @@ async fn waf_middleware(State(state): State<AppState>, req: Request<Body>, next:
         if let Some(methods) = allow {
             response.headers_mut().insert(header::ALLOW, HeaderValue::from_static(methods));
         }
-        if status == StatusCode::TOO_MANY_REQUESTS {
-            response.headers_mut().insert(header::RETRY_AFTER, HeaderValue::from_static(if status == StatusCode::SERVICE_UNAVAILABLE { "10" } else { "60" }));
+        if status == StatusCode::TOO_MANY_REQUESTS || status == StatusCode::SERVICE_UNAVAILABLE {
+            let retry_after = if status == StatusCode::SERVICE_UNAVAILABLE { "10" } else { "60" };
+            response.headers_mut().insert(header::RETRY_AFTER, HeaderValue::from_static(retry_after));
         }
         add_security_headers(&mut response);
         return response;
