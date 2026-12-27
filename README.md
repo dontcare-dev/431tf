@@ -2,39 +2,41 @@
 
 A minimal Rust + Axum website for 431tf with Last.fm and project images.
 
-## Required Vercel environment variables
+## Environment variables
 
 - `LASTFM_API_KEY`
-- `AETHER_WAF_SECRET` — random secret with at least 32 characters
-- `UPSTASH_REDIS_REST_URL` — Upstash Redis REST endpoint
-- `UPSTASH_REDIS_REST_TOKEN` — Upstash Redis REST token
+- `AETHER_WAF_SECRET` — random secret of at least 32 characters
+- `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` — recommended for cross-instance limits and replay prevention
 
-Never commit secrets. Redeploy after setting or rotating them. The WAF fails closed on protected routes if the signing secret is missing. When Redis credentials are configured, the WAF also fails closed if the distributed rate-limit or replay-protection store is unavailable.
+Do not commit secrets. The site fails closed if `AETHER_WAF_SECRET` is missing or too short. If both Redis credentials are present, Redis is required for distributed rate limiting and replay protection; a Redis outage produces a temporary security-backend error instead of silently switching to weaker local controls. If neither is configured, the app uses per-instance memory fallbacks, which are not global across Vercel instances. Supplying only one Redis variable is treated as a configuration error.
 
-## WAF layers
+## WAF controls
 
-1. **Edge:** Vercel Firewall/Bot Protection must be enabled in the Vercel dashboard. This repository cannot publish account-level firewall rules.
-2. **Distributed rate limiting:** Upstash Redis atomic counters across serverless instances, separated by page, API, asset and verification traffic. Without Redis credentials, the app falls back to per-instance limits; that is degraded protection.
-3. **Challenge integrity:** HMAC-SHA256 signed, IP/User-Agent-bound proof-of-work tokens with a five-minute lifetime.
-4. **Replay prevention:** Successful challenge tokens are consumed once in Redis using atomic SET NX with a five-minute expiry. Verification fails closed if Redis is not configured or unavailable.
-5. **Session hardening:** HttpOnly, Secure-on-HTTPS, SameSite=Strict cookie; session lifetime matches the five-minute challenge lifetime.
-6. **Request hardening:** Method allow-list, body-size limit, suspicious-path rejection, origin and Fetch Metadata checks, trusted Vercel client-IP header only, and security headers.
-7. **Detection:** Vercel Firewall logs and Redis counters provide the first telemetry layer. Add alerting/retention in the provider dashboard for operational monitoring.
+- HMAC-SHA256 signed, IP and User-Agent-bound browser challenges with five-minute expiry and unique nonces.
+- Fixed 20-bit proof of work remains unchanged for normal visitors. Strictness is applied through rate controls and request rejection rather than making every phone do more work.
+- One-time challenge consumption: Redis `SET NX EX` when configured; bounded local replay cache otherwise.
+- Two-window rate limiting: a 10-second burst window plus a 60-second sustained window, split into page, API, asset and verification groups. Redis checks both counters atomically with one Lua script.
+- Current limits per client IP: verification 2 per 10 seconds / 5 per minute; API 3 / 12; assets 24 / 180; page requests 6 / 30.
+- Path inspection decodes up to three rounds of percent encoding, normalizes backslashes, and rejects traversal, control characters and common scanner targets.
+- Verification validates same-origin and Fetch Metadata, token length, User-Agent length and proof before issuing a five-minute HttpOnly, Secure-on-HTTPS, SameSite=Strict cookie.
+- Security rejections emit structured server logs with a truncated hash of the client IP rather than the raw address.
+- Method restrictions, body-size limits, no-store behavior and defensive browser security headers remain enabled.
 
-## Activate edge protection
+These counters are keyed by client IP. Shared networks can therefore share a quota; the asset budget is deliberately higher to reduce false positives from normal page loads.
+
+## Vercel edge protection — dashboard action still required
 
 In Vercel, open project **431tf → Firewall**:
 
-- Enable Bot Protection in **Log** mode first, review false positives, then switch to **Challenge**.
-- Add rate-limit rules for `/`, `/api/*`, `/assets/*`, and `/_gate/verify`; use the strictest threshold for verification and API routes.
-- Enable managed rules and DDoS protection where available.
-- Review and publish the rules.
+- Start Bot Protection in **Log** mode and inspect false positives before enabling **Challenge**.
+- Add edge rate-limit rules for `/`, `/api/*`, `/assets/*` and `/_gate/verify`; keep verification most restrictive and assets more generous.
+- Enable available managed rules and DDoS mitigation, then review and publish.
 
-Connect an Upstash Redis database to the Vercel project and add the two REST environment variables above to Production, Preview and Development. Redeploy after adding them. Until those variables are present, distributed limits and replay prevention are not active.
+Connect Upstash Redis to the Vercel project and add both Redis REST variables to the Production environment (and Preview/Development if used). Redeploy after configuring them. Until then, distributed counters and globally shared replay prevention are not active.
 
-The browser proof-of-work is friction against basic automation, not a guarantee against a real browser or copying publicly visible content.
+The browser challenge adds friction to basic automation; it is not a guarantee against real-browser automation or copying publicly served content.
 
-## Build
+## Build and test
 
 ```sh
 cargo check --bin main
