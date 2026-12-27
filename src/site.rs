@@ -172,6 +172,108 @@ header{display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,auto) minmax
  .socials{gap:7px}.social{width:20px}.social svg{width:18px;height:18px}
  .work{gap:7px}.work-date{font-size:11px}
 }
+
+/* Aether visual refresh: quieter typography, tighter hierarchy, less chrome */
+:root{
+ color-scheme:dark;
+ --bg:#08090b;
+ --text:#eceef2;
+ --muted:#858b96;
+ --line:rgba(255,255,255,.085);
+ --font:'Space Grotesk',sans-serif;
+}
+*{font-family:var(--font);font-weight:400}
+html,body{background:var(--bg);color:var(--text)}
+body{font-size:15px;letter-spacing:-.015em}
+.page{width:min(100% - 44px,720px);padding:30px 0 44px}
+header{
+ min-height:54px;padding:0 0 15px;
+ border-bottom:1px solid var(--line);
+ grid-template-columns:1fr auto 1fr;
+}
+.brand{gap:9px}.brand img{width:29px;height:29px;flex-basis:29px;border-radius:8px}
+.brand span{font-size:17px;letter-spacing:-.04em}
+.header-art{width:76px;height:38px;border:1px solid var(--line);opacity:.9}
+.music-island{width:166px;padding:5px 8px;background:rgba(255,255,255,.035);border-color:var(--line);box-shadow:none;backdrop-filter:blur(16px)}
+.music-island-art{width:28px;height:28px;flex-basis:28px;border-radius:7px}
+.profile{margin:48px 0 25px;gap:20px}
+.avatar-wrap,.avatar{width:48px;height:48px;flex-basis:48px}
+.avatar{border:1px solid var(--line)}
+.presence{width:11px;height:11px}
+.username{font-size:18px;letter-spacing:-.04em}
+.userstatus{font-size:12px;color:var(--muted);margin-top:3px}
+.socials{gap:13px}
+.social{width:23px;height:25px;opacity:.65}
+.social:hover{opacity:1;transform:translateY(-1px)}
+.social svg{width:19px;height:19px}
+.intro{
+ max-width:640px;margin:0 0 54px;color:#b9bec8;
+ font-size:clamp(19px,3vw,23px);line-height:1.48;
+ letter-spacing:-.045em;
+}
+.section{margin-top:48px}
+.section-head{margin-bottom:17px}
+.section-title{font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:#858b96}
+.section-link{font-size:12px;color:#9298a3}
+.project{
+ align-items:center;gap:14px;margin:0;padding:15px 0;
+ border-top:1px solid var(--line);
+}
+.project:last-child{border-bottom:1px solid var(--line)}
+.project-image{
+ width:34px;height:34px;flex-basis:34px;padding:3px;
+ border:1px solid var(--line);border-radius:9px;background:#101216;
+}
+.project-copy{font-size:14px;line-height:1.55;color:#aeb4bf}
+.project-copy a{
+ display:inline-flex;align-items:center;gap:5px;padding:0;
+ border:0;border-radius:0;background:transparent;color:#f0f2f6;
+ font-weight:600;white-space:nowrap;
+}
+.project-copy a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.project-copy a img{width:15px;height:15px}
+.work{padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.work-main{gap:12px}
+.work-icon{width:34px;height:34px;border-radius:8px}
+.work-title{font-size:14px;font-weight:600}
+.work-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.work-date{font-size:11px;color:#737985}
+footer{margin-top:52px;padding-top:14px;border-color:var(--line);font-size:11px;color:#666d78}
+#snow{opacity:.48}
+.music-panel{box-shadow:0 18px 55px rgba(0,0,0,.55);border-color:rgba(255,255,255,.12)}
+@media(max-width:600px){
+ .page{width:calc(100% - 36px);padding:22px 0 36px}
+ header{grid-template-columns:auto minmax(105px,1fr) auto;column-gap:8px}
+ .brand img{width:27px;height:27px;flex-basis:27px}
+ .brand span{font-size:16px}
+ .header-art{width:58px;height:34px}
+ .music-island{max-width:158px;width:100%}
+ .profile{margin:36px 0 22px;gap:8px}
+ .avatar-wrap,.avatar{width:43px;height:43px;flex-basis:43px}
+ .username{font-size:16px}
+ .userstatus{font-size:11px}
+ .socials{gap:9px}
+ .social{width:20px}
+ .social svg{width:18px;height:18px}
+ .intro{font-size:20px;line-height:1.5;margin-bottom:43px}
+ .section{margin-top:40px}
+ .section-head{margin-bottom:13px}
+ .project{gap:11px;padding:13px 0}
+ .project-copy{font-size:13px;line-height:1.55}
+ .work{gap:8px}
+ .work-date{font-size:10px}
+}
+@media(max-width:380px){
+ .page{width:calc(100% - 28px)}
+ header{grid-template-columns:auto minmax(92px,1fr) 50px;column-gap:6px}
+ .brand{gap:6px}.brand span{font-size:15px}
+ .header-art{width:50px;height:31px}
+ .music-island{max-width:142px;padding:4px 6px}
+ .music-island-title{font-size:10px}
+ .music-island-artist{font-size:9px}
+ .socials{gap:6px}
+}
+
 </style>
 </head>
 <body>
