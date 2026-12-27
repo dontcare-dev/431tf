@@ -743,7 +743,7 @@ function drawLyrics(entries){
 }
 async function loadLyrics(){
  const track=trackNow(),key=track.artist+"|"+track.title,token=++lyricFetchToken;
- lyricTrackKey=key;activeLyricIndex=-1;setLyricsState("loading");
+ lyricTrackKey=key;activeLyricIndex=-1;lyricEntries=[];setLyricsState("loading");
  lyricsLines.replaceChildren();
  try{
   const entries=await fetchTrackLyrics(track);
