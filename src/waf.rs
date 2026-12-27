@@ -218,11 +218,11 @@ pub fn proof_is_valid(token: &str, counter: u64) -> bool {
     hash.update(b":");
     hash.update(counter.to_string().as_bytes());
     let digest = hash.finalize();
-    digest[0] == 0 && digest[1] == 0 && (digest[2] & 15) == 0
+    digest[0] == 0
 }
 
 pub fn verify_challenge(secret: &str, token: &str, counter: u64, ip: IpAddr, ua: &str) -> bool {
-    counter <= 15_000_000 && verify_token(secret, token, ip, ua) && proof_is_valid(token, counter)
+    counter <= 2_000_000 && verify_token(secret, token, ip, ua) && proof_is_valid(token, counter)
 }
 
 pub fn has_valid_gate_cookie(headers: &HeaderMap, secret: &str, ip: IpAddr, ua: &str) -> bool {
