@@ -471,25 +471,58 @@ footer{margin-top:52px;padding-top:14px;border-color:var(--line);font-size:11px;
 @media(max-width:600px){.lyrics-lines{gap:20px;padding:17vh 0}.lyric-line{font-size:clamp(24px,7vw,36px)}.lyrics-stage{padding-top:14px;padding-bottom:14px}}
 
 /* Self-contained WebGL workstation */
-.workstation-section{margin-top:64px}
-.workstation-frame{position:relative;isolation:isolate;width:100%;height:clamp(360px,48vw,570px);overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:radial-gradient(ellipse at 50% 40%,#202733 0%,#0b0e14 62%,#07080b 100%);box-shadow:0 24px 70px rgba(0,0,0,.3);contain:paint}
+.workstation-section{margin-top:72px}
+.workstation-frame{position:relative;isolation:isolate;width:100%;height:clamp(420px,55vw,620px);overflow:hidden;border:1px solid rgba(255,255,255,.11);border-radius:26px;background:radial-gradient(ellipse at 50% 43%,#171c25 0%,#0b0d12 58%,#08090b 100%);box-shadow:0 28px 90px rgba(0,0,0,.38);contain:layout paint}
 #pavilion-webgl{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline:0}
 #pavilion-webgl:active{cursor:grabbing}
 .workstation-fallback{display:none;position:absolute;inset:0;place-items:center;color:#aeb4c0;font:12px ui-monospace,monospace}
-.workstation-explore{position:absolute;right:20px;top:20px;z-index:4;padding:11px 15px;border:1px solid #ffffff32;border-radius:999px;background:#171b24bd;backdrop-filter:blur(18px);color:#f4f5f7;font:10px ui-monospace,monospace;letter-spacing:.1em;cursor:pointer}
-.workstation-explore span{margin-left:8px;color:#b8a8ff}
-.workstation-caption{position:absolute;z-index:2;left:17px;right:17px;bottom:14px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;font:10px/1.4 ui-monospace,monospace;letter-spacing:.04em;color:rgba(235,239,247,.7);text-shadow:0 1px 10px #000}
-.workstation-specs{position:absolute;z-index:5;inset:14px 14px 14px auto;width:min(440px,calc(100% - 28px));overflow:auto;padding:32px 26px;border:1px solid #ffffff28;border-radius:23px;background:linear-gradient(145deg,rgba(35,40,51,.94),rgba(12,15,22,.96));backdrop-filter:blur(28px) saturate(140%);box-shadow:0 24px 70px #0009}
-.workstation-specs[hidden]{display:none}
-.workstation-specs-close{position:absolute;right:15px;top:14px;width:34px;height:34px;border:1px solid #ffffff25;border-radius:50%;background:#ffffff0b;color:white;font-size:21px;cursor:pointer}
-.workstation-specs-kicker{margin:4px 0 15px;color:#b7a8ff;font:10px ui-monospace,monospace;letter-spacing:.16em}
-.workstation-specs h3{margin:0 0 12px;font-size:clamp(27px,3vw,37px);line-height:1.02;letter-spacing:-.06em}
-.workstation-specs p{margin:0 0 22px;color:#aeb4c0;font-size:13px;line-height:1.6}
-.workstation-spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.workstation-spec-grid>div{min-height:78px;padding:13px;border:1px solid #ffffff16;border-radius:14px;background:#ffffff08}
-.workstation-spec-grid small{display:block;margin-bottom:9px;color:#929aaa;font:9px ui-monospace,monospace;letter-spacing:.12em}
-.workstation-spec-grid strong{font-size:14px;line-height:1.3;font-weight:600}
-@media(max-width:600px){.workstation-section{margin-top:48px}.workstation-frame{height:440px;border-radius:17px}.workstation-explore{right:12px;top:12px;padding:10px 12px;font-size:9px}.workstation-caption{left:12px;right:12px;bottom:11px;font-size:9px;flex-wrap:wrap}.workstation-specs{inset:8px;width:calc(100% - 16px);padding:27px 17px;border-radius:18px}.workstation-spec-grid{gap:7px}.workstation-spec-grid>div{padding:11px;min-height:74px}.workstation-spec-grid strong{font-size:13px}}
+.workstation-explore{position:absolute;right:22px;top:22px;z-index:4;padding:13px 18px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(22,24,31,.78);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);color:#f4f5f7;font:11px ui-monospace,monospace;letter-spacing:.13em;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.workstation-explore:hover{background:rgba(48,43,67,.9);border-color:#a99af4;transform:translateY(-2px)}
+.workstation-explore span{margin-left:10px;color:#b8a8ff}
+.workstation-caption{position:absolute;z-index:2;left:22px;right:22px;bottom:19px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;font:11px/1.5 ui-monospace,monospace;letter-spacing:.035em;color:rgba(235,239,247,.66);text-shadow:0 1px 12px #000}
+.workstation-specs{position:fixed;z-index:2000;inset:clamp(16px,4vh,42px) clamp(16px,4vw,54px);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:0;max-width:1240px;margin:auto;overflow:hidden;border:1px solid rgba(255,255,255,.16);border-radius:30px;background:rgba(12,14,19,.94);box-shadow:0 35px 120px rgba(0,0,0,.72),inset 0 1px rgba(255,255,255,.1);backdrop-filter:blur(38px) saturate(145%);-webkit-backdrop-filter:blur(38px) saturate(145%);color:#f1f2f5;animation:workstationIn .38s cubic-bezier(.2,.8,.2,1) both}
+.workstation-specs[hidden]{display:none!important}
+@keyframes workstationIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.workstation-modal-visual{position:relative;min-width:0;min-height:440px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#242b38 0%,#11151d 48%,#0b0d12 100%);border-right:1px solid rgba(255,255,255,.09)}
+.workstation-modal-visual:after{content:"HP PAVILION / MODIFIED WORKSTATION";position:absolute;left:28px;bottom:25px;color:rgba(238,241,248,.48);font:10px ui-monospace,monospace;letter-spacing:.16em;pointer-events:none}
+.workstation-modal-visual #pavilion-webgl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.workstation-spec-content{position:relative;min-width:0;overflow:auto;padding:clamp(30px,4vw,58px);display:flex;flex-direction:column;justify-content:center}
+.workstation-specs-close{position:absolute;right:23px;top:22px;width:42px;height:42px;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:rgba(255,255,255,.055);color:white;font:24px/1 Arial,sans-serif;cursor:pointer;transition:background .2s,transform .2s}
+.workstation-specs-close:hover{background:rgba(255,255,255,.14);transform:rotate(90deg)}
+.workstation-specs-kicker{margin:0 54px 22px 0;color:#b8a8ff;font:10px ui-monospace,monospace;letter-spacing:.19em}
+.workstation-specs h3{margin:0 0 17px;font-size:clamp(30px,4vw,52px);line-height:1.02;letter-spacing:-.065em;font-weight:500}
+.workstation-specs p{max-width:440px;margin:0 0 30px;color:#aeb4c0;font-size:15px;line-height:1.7}
+.workstation-spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.workstation-spec-grid>div{min-height:94px;padding:17px 16px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.035);transition:background .2s,border-color .2s}
+.workstation-spec-grid>div:hover{background:rgba(255,255,255,.065);border-color:rgba(184,168,255,.32)}
+.workstation-spec-grid small{display:block;margin-bottom:12px;color:#858d9a;font:9px ui-monospace,monospace;letter-spacing:.15em}
+.workstation-spec-grid strong{font-size:14px;line-height:1.4;font-weight:500;color:#eceef3}
+@media(max-width:760px){
+ .workstation-section{margin-top:54px}
+ .workstation-frame{height:clamp(390px,112vw,520px);border-radius:21px}
+ .workstation-explore{right:14px;top:14px;padding:11px 14px;font-size:9px}
+ .workstation-caption{left:15px;right:15px;bottom:14px;display:grid;gap:4px;font-size:9px}
+ .workstation-specs{inset:10px;grid-template-columns:1fr;grid-template-rows:minmax(190px,34vh) minmax(0,1fr);border-radius:23px;max-height:calc(100dvh - 20px)}
+ .workstation-modal-visual{min-height:0;border-right:0;border-bottom:1px solid rgba(255,255,255,.09)}
+ .workstation-modal-visual:after{left:17px;bottom:13px;font-size:8px}
+ .workstation-spec-content{padding:24px 18px 22px;justify-content:flex-start}
+ .workstation-specs-close{right:14px;top:14px;width:36px;height:36px}
+ .workstation-specs-kicker{margin:0 48px 13px 0;font-size:9px}
+ .workstation-specs h3{font-size:clamp(27px,7vw,36px);margin-bottom:10px}
+ .workstation-specs p{font-size:13px;line-height:1.55;margin-bottom:18px}
+ .workstation-spec-grid{gap:8px}
+ .workstation-spec-grid>div{min-height:72px;padding:12px;border-radius:13px}
+ .workstation-spec-grid small{font-size:8px;margin-bottom:8px}
+ .workstation-spec-grid strong{font-size:12px}
+}
+@media(max-width:390px){
+ .workstation-specs{grid-template-rows:minmax(165px,29vh) minmax(0,1fr)}
+ .workstation-spec-content{padding:19px 14px}
+ .workstation-spec-grid{gap:6px}
+ .workstation-spec-grid>div{min-height:66px;padding:10px}
+ .workstation-spec-grid strong{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.workstation-specs{animation:none}.workstation-explore,.workstation-spec-grid>div,.workstation-specs-close{transition:none}}
 </style>
 </head>
 <body>
@@ -537,15 +570,17 @@ footer{margin-top:52px;padding-top:14px;border-color:var(--line);font-size:11px;
 <canvas id="pavilion-webgl" aria-label="Interactive 3D model of a silver HP Pavilion laptop"></canvas>
 <div class="workstation-fallback" id="workstation-fallback">Interactive 3D preview requires WebGL.</div>
 <button class="workstation-explore" id="workstation-explore" type="button">EXPLORE MY SETUP <span>↗</span></button>
-<div class="workstation-specs" id="workstation-specs" hidden>
+<div class="workstation-specs" id="workstation-specs" role="dialog" aria-modal="true" aria-label="HP Pavilion workstation specifications" hidden>
+<div class="workstation-modal-visual" id="workstation-modal-visual"></div>
+<div class="workstation-spec-content">
 <button class="workstation-specs-close" id="workstation-specs-close" type="button" aria-label="Close specifications">×</button>
-<div class="workstation-specs-kicker">MY WORKSTATION / 01</div><h3>HP Pavilion.<br>Modified for work.</h3>
-<p>My everyday Windows development machine, upgraded for the work I do.</p>
+<div class="workstation-specs-kicker">WORKSTATION / 01</div><h3>HP Pavilion.<br>Built for my workflow.</h3>
+<p>A modified everyday machine for building software, experimenting and creating.</p>
 <div class="workstation-spec-grid">
 <div><small>PROCESSOR</small><strong>Intel Core i3-10110U</strong></div><div><small>MEMORY</small><strong>20 GB DDR4</strong></div>
 <div><small>STORAGE</small><strong>1 TB NVMe SSD</strong></div><div><small>OPERATING SYSTEM</small><strong>Windows 11</strong></div>
 <div><small>GRAPHICS</small><strong>Intel UHD Graphics</strong></div><div><small>DEVICE</small><strong>HP Pavilion</strong></div>
-</div></div>
+</div></div></div>
 <div class="workstation-caption"><span>HP Pavilion · Modified workstation</span><span>Drag to rotate · Tap to explore</span></div>
 </div>
 </section>
@@ -876,7 +911,7 @@ document.addEventListener("keydown",function(event){
  let frame=0,raf=0;
  function resize(){const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.6),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}}
  function draw(){resize();const w=canvas.width,h=canvas.height;gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
- const radius=7.4,eye=[Math.sin(camera.yaw)*radius,3.0+Math.sin(camera.pitch)*2.4,Math.cos(camera.yaw)*radius],view=look(eye,[0,.3,0],[0,1,0]),proj=perspective(Math.PI/4,w/h,.1,40),vp=mul(proj,view);
+ const radius=10.2,eye=[Math.sin(camera.yaw)*radius,3.3+Math.sin(camera.pitch)*2.0,Math.cos(camera.yaw)*radius],view=look(eye,[0,.3,0],[0,1,0]),proj=perspective(Math.PI/4,w/h,.1,40),vp=mul(proj,view);
  laptopParts.forEach(p=>{gl.uniformMatrix4fv(uModel,false,new Float32Array(p.m));gl.uniformMatrix4fv(uMvp,false,new Float32Array(mul(vp,p.m)));gl.uniform3fv(uColor,new Float32Array(p.c));gl.drawArrays(gl.TRIANGLES,0,36)});
  }
  function loop(){draw();raf=requestAnimationFrame(loop)}
@@ -884,8 +919,14 @@ document.addEventListener("keydown",function(event){
  canvas.addEventListener("pointermove",e=>{if(!camera.drag)return;camera.yaw-=(e.clientX-camera.lastX)*.009;camera.pitch=Math.max(-.15,Math.min(.8,camera.pitch+(e.clientY-camera.lastY)*.006));camera.lastX=e.clientX;camera.lastY=e.clientY});
  canvas.addEventListener("pointerup",()=>camera.drag=false);canvas.addEventListener("pointercancel",()=>camera.drag=false);
  const specs=document.getElementById("workstation-specs");
- document.getElementById("workstation-explore").addEventListener("click",()=>{specs.hidden=false});
- document.getElementById("workstation-specs-close").addEventListener("click",()=>{specs.hidden=true});
+ const modalVisual=document.getElementById("workstation-modal-visual");
+ const frame=document.getElementById("workstation-frame");
+ const openSpecs=()=>{modalVisual.appendChild(canvas);specs.hidden=false;document.body.style.overflow="hidden";resize()};
+ const closeSpecs=()=>{frame.insertBefore(canvas,document.getElementById("workstation-fallback"));specs.hidden=true;document.body.style.overflow="";resize()};
+ document.getElementById("workstation-explore").addEventListener("click",openSpecs);
+ document.getElementById("workstation-specs-close").addEventListener("click",closeSpecs);
+ specs.addEventListener("click",e=>{if(e.target===specs)closeSpecs()});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!specs.hidden)closeSpecs()});
  document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(raf)}else{cancelAnimationFrame(raf);loop()}});
  if("ResizeObserver"in window)new ResizeObserver(resize).observe(canvas);
  loop();
