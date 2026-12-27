@@ -27,6 +27,7 @@ use waf::{
 #[path = "../src/site.rs"]
 mod site;
 const PAGE: &str = site::PAGE;
+include!(concat!(env!("OUT_DIR"), "/waf_secret.rs"));
 
 #[derive(Clone)]
 struct AppState { waf: WafState }
@@ -53,8 +54,8 @@ async fn challenge_verify(headers: HeaderMap, Json(payload): Json<VerifyPayload>
         waf_log("invalid_challenge_shape", ip, path, StatusCode::BAD_REQUEST.as_u16());
         return (StatusCode::BAD_REQUEST, "Invalid verification request").into_response();
     }
-    let secret = std::env::var("AETHER_WAF_SECRET").unwrap_or_default();
-    if !verify_challenge(&secret, &payload.token, payload.counter, ip, user_agent) {
+    let secret = WAF_SECRET;
+    if !verify_challenge(secret, &payload.token, payload.counter, ip, user_agent) {
         waf_log("invalid_proof", ip, path, StatusCode::FORBIDDEN.as_u16());
         return (StatusCode::FORBIDDEN, "Challenge failed").into_response();
     }
@@ -83,63 +84,17 @@ async fn challenge_verify(headers: HeaderMap, Json(payload): Json<VerifyPayload>
     response
 }
 
-fn redis_settings() -> Result<Option<(String, String)>, ()> {
-    let url = std::env::var("UPSTASH_REDIS_REST_URL").ok().filter(|value| !value.trim().is_empty());
-    let token = std::env::var("UPSTASH_REDIS_REST_TOKEN").ok().filter(|value| !value.trim().is_empty());
-    match (url, token) {
-        (Some(url), Some(token)) => Ok(Some((url, token))),
-        (None, None) => Ok(None),
-        _ => Err(()),
-    }
-}
-
-static REDIS_HTTP_CLIENT: OnceLock<reqwest::Client> = OnceLock::new();
-
-async fn redis_command(command: serde_json::Value, url: &str, token: &str) -> Result<serde_json::Value, ()> {
-    let client = REDIS_HTTP_CLIENT.get_or_init(|| reqwest::Client::builder()
-        .connect_timeout(Duration::from_secs(1)).timeout(Duration::from_secs(2))
-        .pool_max_idle_per_host(16).build().expect("valid Redis HTTP client"));
-    let response = client.post(url.trim_end_matches('/')).bearer_auth(token)
-        .json(&command).send().await.map_err(|_| ())?;
-    if !response.status().is_success() { return Err(()); }
-    response.json::<serde_json::Value>().await.map_err(|_| ())
-}
-
 static LOCAL_REPLAY_CACHE: OnceLock<Mutex<HashMap<String, Instant>>> = OnceLock::new();
 
 async fn consume_challenge_once(token: &str) -> Result<bool, ()> {
     let digest = Sha256::digest(token.as_bytes());
     let key = format!("{:x}", digest);
-    match redis_settings() {
-        Ok(Some((url, secret))) => {
-            let redis_key = format!("aether:waf:replay:{}", key);
-            let value = redis_command(serde_json::json!(["SET", redis_key, "1", "NX", "EX", 300]), &url, &secret).await?;
-            Ok(value.get("result").and_then(|v| v.as_str()) == Some("OK"))
-        }
-        Err(()) => Err(()),
-        Ok(None) => {
-            let cache = LOCAL_REPLAY_CACHE.get_or_init(|| Mutex::new(HashMap::new()));
-            let Ok(mut entries) = cache.lock() else { return Err(()); };
-            entries.retain(|_, expires| *expires > Instant::now());
-            if entries.len() >= 4096 || entries.contains_key(&key) { return Ok(false); }
-            entries.insert(key, Instant::now() + Duration::from_secs(300));
-            Ok(true)
-        }
-    }
-}
-
-async fn distributed_rate_limit(ip: std::net::IpAddr, path: &str, url: &str, token: &str) -> Result<bool, ()> {
-    let (group, burst_limit, minute_limit) = if path == "/_gate/verify" { ("verify", 2u32, 5u32) }
-        else if path.starts_with("/api/") { ("api", 3, 12) }
-        else if path.starts_with("/assets/") { ("assets", 24, 180) }
-        else { ("page", 6, 30) };
-    let ip_digest = Sha256::digest(ip.to_string().as_bytes());
-    let short_key = format!("aether:waf:burst:{:x}:{}", ip_digest, group);
-    let minute_key = format!("aether:waf:rate:{:x}:{}", ip_digest, group);
-    let script = "local b=redis.call('INCR',KEYS[1]); if b==1 then redis.call('EXPIRE',KEYS[1],ARGV[1]) end; local m=redis.call('INCR',KEYS[2]); if m==1 then redis.call('EXPIRE',KEYS[2],ARGV[3]) end; if b>tonumber(ARGV[2]) or m>tonumber(ARGV[4]) then return 0 end; return 1";
-    let command = serde_json::json!(["EVAL", script, "2", short_key, minute_key, "10", burst_limit.to_string(), "60", minute_limit.to_string()]);
-    let result = redis_command(command, url, token).await?;
-    Ok(result.get("result").and_then(|value| value.as_u64()) == Some(1))
+    let cache = LOCAL_REPLAY_CACHE.get_or_init(|| Mutex::new(HashMap::new()));
+    let Ok(mut entries) = cache.lock() else { return Err(()); };
+    entries.retain(|_, expires| *expires > Instant::now());
+    if entries.len() >= 8192 || entries.contains_key(&key) { return Ok(false); }
+    entries.insert(key, Instant::now() + Duration::from_secs(300));
+    Ok(true)
 }
 
 fn waf_log(event: &str, ip: std::net::IpAddr, path: &str, status: u16) {
@@ -322,15 +277,10 @@ async fn waf_middleware(State(state): State<AppState>, req: Request<Body>, next:
         .and_then(|v| v.parse::<u64>().ok()).is_some_and(|length| length > 2048) {
         Some((StatusCode::PAYLOAD_TOO_LARGE, "Request too large", None))
     } else {
-        let rate_allowed = match redis_settings() {
-            Ok(Some((url, token))) => distributed_rate_limit(ip, path, &url, &token).await,
-            Ok(None) => Ok(state.waf.allow_request(ip, path)),
-            Err(()) => Err(()),
-        };
-        match rate_allowed {
-            Ok(true) => None,
-            Ok(false) => Some((StatusCode::TOO_MANY_REQUESTS, "Too many requests", None)),
-            Err(()) => Some((StatusCode::SERVICE_UNAVAILABLE, "Security service temporarily unavailable", None)),
+        if state.waf.allow_request(ip, path) {
+            None
+        } else {
+            Some((StatusCode::TOO_MANY_REQUESTS, "Too many requests", None))
         }
     };
 
@@ -361,17 +311,10 @@ async fn waf_middleware(State(state): State<AppState>, req: Request<Body>, next:
     }
 
     if is_protected_path(path) {
-        let secret = std::env::var("AETHER_WAF_SECRET").unwrap_or_default();
-        if secret.len() < 32 {
-            let mut response = (StatusCode::SERVICE_UNAVAILABLE,
-                "AETHER_WAF_SECRET is missing. Set a random secret of at least 32 characters in Vercel Environment Variables.").into_response();
-            add_security_headers(&mut response);
-            return response;
-        }
-        let valid_cookie = has_valid_gate_cookie(req.headers(), &secret, ip, user_agent);
+        let valid_cookie = has_valid_gate_cookie(req.headers(), WAF_SECRET, ip, user_agent);
         let fresh_homepage_check = path == "/" && req.uri().query() != Some("verified=1");
         if !valid_cookie || fresh_homepage_check {
-            let token = match create_challenge_token(&secret, ip, user_agent) {
+            let token = match create_challenge_token(WAF_SECRET, ip, user_agent) {
                 Some(token) => token,
                 None => {
                     let mut response = StatusCode::SERVICE_UNAVAILABLE.into_response();
