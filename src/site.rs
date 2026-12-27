@@ -469,6 +469,13 @@ footer{margin-top:52px;padding-top:14px;border-color:var(--line);font-size:11px;
 .lyrics-retry{padding:10px 15px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font:600 12px Arial,sans-serif;cursor:pointer}
 .lyrics-stage.loading .lyrics-lines,.lyrics-stage.empty .lyrics-lines{display:none}
 @media(max-width:600px){.lyrics-lines{gap:20px;padding:17vh 0}.lyric-line{font-size:clamp(24px,7vw,36px)}.lyrics-stage{padding-top:14px;padding-bottom:14px}}
+
+/* Interactive 3D workstation */
+.workstation-section{margin-top:64px}
+.workstation-frame{position:relative;width:100%;height:clamp(360px,48vw,570px);overflow:hidden;border:1px solid rgba(255,255,255,.11);border-radius:22px;background:#08090d;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+.workstation-frame iframe{display:block;width:100%;height:100%;border:0;background:#08090d}
+.workstation-caption{position:absolute;left:17px;right:17px;bottom:14px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;font:10px/1.4 ui-monospace,monospace;letter-spacing:.04em;color:rgba(235,239,247,.56);text-shadow:0 1px 10px #000}
+@media(max-width:600px){.workstation-section{margin-top:48px}.workstation-frame{height:440px;border-radius:17px}.workstation-caption{left:12px;right:12px;bottom:11px;font-size:9px;flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -510,6 +517,13 @@ footer{margin-top:52px;padding-top:14px;border-color:var(--line);font-size:11px;
 </nav>
 </section>
 <p class="intro">I build software, tools and systems — from desktop applications to the small details that make everyday technology work better. This is where I keep the things I make.</p>
+<section class="section workstation-section" id="workstation">
+<div class="section-head"><h2 class="section-title">What I work with</h2><span class="section-link">My setup ↗</span></div>
+<div class="workstation-frame">
+<iframe src="https://my.spline.design/431tfmyworkstation-KOH8Kc6rcEvr6e4ciNZ0LHvv/" title="Interactive 3D model of my modified HP Pavilion workstation" loading="lazy" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+<div class="workstation-caption"><span>HP Pavilion · Modified workstation</span><span>Explore the laptop to view specs</span></div>
+</div>
+</section>
 <section class="section" id="projects">
 <div class="section-head"><h2 class="section-title">Things I’ve made</h2><a class="section-link" href="https://github.com/dontcare-dev?tab=repositories">All projects ↗</a></div>
 <div class="project"><img class="project-image" src="/assets/enhanced.webp" alt="Enhanced app icon" width="38" height="38"><div class="project-copy">I wanted one place for my development tools, so I built <a href="https://github.com/dontcare-dev/Enhanced"><img src="/assets/enhanced.webp" alt="">Enhanced</a> — a developer workstation for coding and media tools.</div></div>
