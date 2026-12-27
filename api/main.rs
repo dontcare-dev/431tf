@@ -144,7 +144,7 @@ async fn distributed_rate_limit(ip: std::net::IpAddr, path: &str, url: &str, tok
 
 fn waf_log(event: &str, ip: std::net::IpAddr, path: &str, status: u16) {
     let digest = Sha256::digest(ip.to_string().as_bytes());
-    let ip_tag = format!("{:x}", &digest[..8]);
+    let ip_tag = digest[..8].iter().map(|byte| format!("{:02x}", byte)).collect::<String>();
     let safe_path = path.chars().take(160).collect::<String>();
     eprintln!("{}", serde_json::json!({"component":"aether_waf","event":event,"client":ip_tag,"path":safe_path,"status":status}));
 }
