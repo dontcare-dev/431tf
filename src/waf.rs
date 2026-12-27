@@ -5,7 +5,7 @@ use sha2::{Digest, Sha256};
 use std::{
     collections::HashMap,
     net::{IpAddr, Ipv4Addr},
-    sync::{Arc, Mutex},
+    sync::{Arc, Mutex, atomic::{AtomicU64, Ordering}},
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 
@@ -14,13 +14,14 @@ const WINDOW: Duration = Duration::from_secs(60);
 const COOKIE_LIFETIME: u64 = 5 * 60;
 const CHALLENGE_LIFETIME: u64 = 5 * 60;
 const MAX_BUCKETS: usize = 16_384;
+static CHALLENGE_NONCE: AtomicU64 = AtomicU64::new(0);
 
 #[derive(Clone)]
 pub struct WafState {
     buckets: Arc<Mutex<HashMap<(IpAddr, &'static str), Bucket>>>,
     pub trust_proxy_headers: bool,
 }
-struct Bucket { started: Instant, requests: u16 }
+struct Bucket { minute_started: Instant, minute_requests: u16, burst_started: Instant, burst_requests: u16 }
 
 impl WafState {
     pub fn new(trust_proxy_headers: bool) -> Self {
@@ -28,25 +29,31 @@ impl WafState {
     }
 
     pub fn allow_request(&self, ip: IpAddr, path: &str) -> bool {
-        let (group, limit) = if path == "/_gate/verify" { ("verify", 5) }
-            else if path.starts_with("/api/") { ("api", 5) }
-            else if path.starts_with("/assets/") { ("assets", 40) }
-            else { ("page", 10) };
+        let (group, minute_limit, burst_limit) = if path == "/_gate/verify" { ("verify", 5, 2) }
+            else if path.starts_with("/api/") { ("api", 12, 3) }
+            else if path.starts_with("/assets/") { ("assets", 180, 24) }
+            else { ("page", 30, 6) };
 
         let mut buckets = self.buckets.lock().unwrap_or_else(|error| error.into_inner());
         if !buckets.contains_key(&(ip, group)) && buckets.len() >= MAX_BUCKETS {
-            buckets.retain(|_, bucket| bucket.started.elapsed() < Duration::from_secs(300));
+            buckets.retain(|_, bucket| bucket.minute_started.elapsed() < Duration::from_secs(300));
             if buckets.len() >= MAX_BUCKETS { return false; }
         }
         let bucket = buckets.entry((ip, group)).or_insert_with(|| Bucket {
-            started: Instant::now(), requests: 0,
+            minute_started: Instant::now(), minute_requests: 0,
+            burst_started: Instant::now(), burst_requests: 0,
         });
-        if bucket.started.elapsed() >= WINDOW {
-            bucket.started = Instant::now();
-            bucket.requests = 0;
+        if bucket.minute_started.elapsed() >= WINDOW {
+            bucket.minute_started = Instant::now();
+            bucket.minute_requests = 0;
         }
-        bucket.requests = bucket.requests.saturating_add(1);
-        bucket.requests <= limit
+        if bucket.burst_started.elapsed() >= Duration::from_secs(10) {
+            bucket.burst_started = Instant::now();
+            bucket.burst_requests = 0;
+        }
+        bucket.minute_requests = bucket.minute_requests.saturating_add(1);
+        bucket.burst_requests = bucket.burst_requests.saturating_add(1);
+        bucket.minute_requests <= minute_limit && bucket.burst_requests <= burst_limit
     }
 }
 
@@ -67,16 +74,53 @@ pub fn is_protected_path(path: &str) -> bool {
     path == "/" || path.starts_with("/api/") || path.starts_with("/assets/")
 }
 
+fn hex_nibble(byte: u8) -> Option<u8> {
+    match byte {
+        b'0'..=b'9' => Some(byte - b'0'),
+        b'a'..=b'f' => Some(byte - b'a' + 10),
+        b'A'..=b'F' => Some(byte - b'A' + 10),
+        _ => None,
+    }
+}
+
+fn percent_decode_once(value: &str) -> String {
+    let bytes = value.as_bytes();
+    let mut output = Vec::with_capacity(bytes.len());
+    let mut index = 0;
+    while index < bytes.len() {
+        if bytes[index] == b'%' && index + 2 < bytes.len() {
+            if let (Some(high), Some(low)) = (hex_nibble(bytes[index + 1]), hex_nibble(bytes[index + 2])) {
+                output.push((high << 4) | low);
+                index += 3;
+                continue;
+            }
+        }
+        output.push(bytes[index]);
+        index += 1;
+    }
+    String::from_utf8_lossy(&output).into_owned()
+}
+
 pub fn is_suspicious_path(path: &str) -> bool {
-    let path = path.to_ascii_lowercase();
-    const BLOCKED: [&str; 27] = [
-        "../", "%2e%2e", "/.git", "/.env", "/wp-admin", "/wp-login.php",
-        "/phpmyadmin", "/phpunit", "/cgi-bin", "/etc/passwd", "/server-status",
-        "/actuator", "/vendor/phpunit", "/.well-known/security.txt", "/config.php",
-        "/backup", "/dump.sql", "/database.sql", "/.svn", "/.hg", "/.DS_Store",
-        "/web.config", "/id_rsa", "/.aws", "/graphql", "/swagger", "/openapi.json",
+    let mut normalized = path.to_owned();
+    for _ in 0..3 {
+        let decoded = percent_decode_once(&normalized);
+        if decoded == normalized { break; }
+        normalized = decoded;
+    }
+    let normalized = normalized.replace('\\', "/").to_ascii_lowercase();
+    if normalized.bytes().any(|byte| byte == 0 || byte < 0x20 || byte == 0x7f) { return true; }
+    if normalized.split('/').any(|part| part == ".." || part == ".") { return true; }
+    const BLOCKED: &[&str] = &[
+        "/.git", "/.env", "/.svn", "/.hg", "/.aws", "/.ssh", "/.docker", "/.kube",
+        "/.ds_store", "/.well-known/security.txt", "/wp-admin", "/wp-login.php",
+        "/xmlrpc.php", "/phpmyadmin", "/phpunit", "/cgi-bin", "/etc/passwd",
+        "/server-status", "/actuator", "/vendor/phpunit", "/config.php",
+        "/backup", "/dump.sql", "/database.sql", "/web.config", "/id_rsa",
+        "/graphql", "/swagger", "/openapi.json", "/jenkins", "/solr",
+        "/console", "/debug", "/telescope", "/.idea", "/.vscode",
     ];
-    BLOCKED.iter().any(|pattern| path.contains(pattern))
+    BLOCKED.iter().any(|pattern| normalized.contains(pattern))
 }
 
 fn now_seconds() -> Option<u64> {
@@ -109,7 +153,10 @@ fn signing_key(secret: &str) -> Option<HmacSha256> {
 
 pub fn create_challenge_token(secret: &str, ip: IpAddr, ua: &str) -> Option<String> {
     let issued = now_seconds()?;
-    let payload = format!("{}|{}|{}", issued, ip, ua_hash(ua));
+    let nanos = SystemTime::now().duration_since(UNIX_EPOCH).ok()?.as_nanos();
+    let sequence = CHALLENGE_NONCE.fetch_add(1, Ordering::Relaxed);
+    let nonce = nanos ^ u128::from(sequence);
+    let payload = format!("{}|{}|{}|{:x}", issued, ip, ua_hash(ua), nonce);
     let encoded = URL_SAFE_NO_PAD.encode(payload.as_bytes());
     let mut mac = signing_key(secret)?;
     mac.update(encoded.as_bytes());
@@ -125,9 +172,10 @@ fn verify_token(secret: &str, token: &str, ip: IpAddr, ua: &str) -> bool {
     let Ok(payload_bytes) = URL_SAFE_NO_PAD.decode(encoded) else { return false; };
     let Ok(payload) = String::from_utf8(payload_bytes) else { return false; };
     let mut fields = payload.split('|');
-    let (Some(issued), Some(bound_ip), Some(bound_ua), None) =
-        (fields.next(), fields.next(), fields.next(), fields.next()) else { return false; };
+    let (Some(issued), Some(bound_ip), Some(bound_ua), Some(nonce), None) =
+        (fields.next(), fields.next(), fields.next(), fields.next(), fields.next()) else { return false; };
     let Ok(issued) = issued.parse::<u64>() else { return false; };
+    if nonce.is_empty() || u128::from_str_radix(nonce, 16).is_err() { return false; }
     let Some(now) = now_seconds() else { return false; };
     issued <= now + 30 && now.saturating_sub(issued) <= CHALLENGE_LIFETIME
         && bound_ip == ip.to_string() && bound_ua == ua_hash(ua)
@@ -201,7 +249,7 @@ mod tests {
     fn separates_route_limits() {
         let state = WafState::new(false);
         let ip = IpAddr::V4(Ipv4Addr::LOCALHOST);
-        for _ in 0..5 { assert!(state.allow_request(ip, "/api/lastfm")); }
+        for _ in 0..3 { assert!(state.allow_request(ip, "/api/lastfm")); }
         assert!(!state.allow_request(ip, "/api/lastfm"));
         assert!(state.allow_request(ip, "/"));
     }
@@ -224,5 +272,23 @@ mod tests {
         assert!(verify_challenge(secret, &token, counter, ip, ua));
         assert!(!verify_challenge(secret, &token, counter, IpAddr::V4(Ipv4Addr::new(10, 0, 0, 1)), ua));
         assert!(!verify_challenge(secret, &token, counter, ip, "different browser"));
+    }
+    #[test]
+    fn blocks_double_encoded_traversal_and_backslash_paths() {
+        assert!(is_suspicious_path("/%252e%252e%252fetc/passwd"));
+        assert!(is_suspicious_path("/safe/%2e%2e/.env"));
+        assert!(is_suspicious_path("/..\\.git/config"));
+        assert!(!is_suspicious_path("/assets/study.webp"));
+        assert!(!is_suspicious_path("/projects/enhanced"));
+    }
+
+    #[test]
+    fn challenge_tokens_are_unique_even_within_the_same_second() {
+        let secret = "test-secret-long-enough-for-hmac-256!";
+        let ip = IpAddr::V4(Ipv4Addr::LOCALHOST);
+        let ua = "test browser";
+        let first = create_challenge_token(secret, ip, ua).unwrap();
+        let second = create_challenge_token(secret, ip, ua).unwrap();
+        assert_ne!(first, second);
     }
 }
