@@ -921,8 +921,8 @@ document.addEventListener("keydown",function(event){
  const specs=document.getElementById("workstation-specs");
  const modalVisual=document.getElementById("workstation-modal-visual");
  const frame=document.getElementById("workstation-frame");
- const openSpecs=()=>{modalVisual.appendChild(canvas);specs.hidden=false;document.body.style.overflow="hidden";resize()};
- const closeSpecs=()=>{frame.insertBefore(canvas,document.getElementById("workstation-fallback"));specs.hidden=true;document.body.style.overflow="";resize()};
+ const openSpecs=()=>{document.body.appendChild(specs);modalVisual.appendChild(canvas);specs.hidden=false;document.body.style.overflow="hidden";resize()};
+ const closeSpecs=()=>{frame.insertBefore(canvas,document.getElementById("workstation-fallback"));specs.hidden=true;frame.appendChild(specs);document.body.style.overflow="";resize()};
  document.getElementById("workstation-explore").addEventListener("click",openSpecs);
  document.getElementById("workstation-specs-close").addEventListener("click",closeSpecs);
  specs.addEventListener("click",e=>{if(e.target===specs)closeSpecs()});
