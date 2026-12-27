@@ -470,17 +470,26 @@ footer{margin-top:52px;padding-top:14px;border-color:var(--line);font-size:11px;
 .lyrics-stage.loading .lyrics-lines,.lyrics-stage.empty .lyrics-lines{display:none}
 @media(max-width:600px){.lyrics-lines{gap:20px;padding:17vh 0}.lyric-line{font-size:clamp(24px,7vw,36px)}.lyrics-stage{padding-top:14px;padding-bottom:14px}}
 
-/* Interactive 3D workstation */
+/* Self-contained WebGL workstation */
 .workstation-section{margin-top:64px}
-.workstation-frame{position:relative;isolation:isolate;width:100%;height:clamp(360px,48vw,570px);overflow:hidden;border:1px solid rgba(255,255,255,.11);border-radius:22px;background:#08090d;box-shadow:0 24px 70px rgba(0,0,0,.28);contain:paint}
-.workstation-frame iframe{position:relative;z-index:2;display:block;width:100%;height:100%;border:0;background:#08090d;color-scheme:dark;opacity:0;transition:opacity .55s ease}
-.workstation-frame.is-ready iframe{opacity:1}
-.workstation-loading{position:absolute;z-index:1;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:radial-gradient(ellipse at 50% 45%,#171b25 0%,#08090d 68%);color:#aeb4c0;font:11px/1.5 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;transition:opacity .45s ease,visibility .45s ease}
-.workstation-loading:before{content:"";width:30px;height:30px;border:1px solid #ffffff20;border-top-color:#b8a8ff;border-radius:50%;animation:workstation-spin .85s linear infinite}
-.workstation-frame.is-ready .workstation-loading{opacity:0;visibility:hidden}
-@keyframes workstation-spin{to{transform:rotate(360deg)}}
-.workstation-caption{position:absolute;z-index:3;left:17px;right:17px;bottom:14px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;font:10px/1.4 ui-monospace,monospace;letter-spacing:.04em;color:rgba(235,239,247,.72);text-shadow:0 1px 10px #000}
-@media(max-width:600px){.workstation-section{margin-top:48px}.workstation-frame{height:440px;border-radius:17px}.workstation-frame iframe{min-height:440px}.workstation-caption{left:12px;right:12px;bottom:11px;font-size:9px;flex-wrap:wrap}}
+.workstation-frame{position:relative;isolation:isolate;width:100%;height:clamp(360px,48vw,570px);overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:radial-gradient(ellipse at 50% 40%,#202733 0%,#0b0e14 62%,#07080b 100%);box-shadow:0 24px 70px rgba(0,0,0,.3);contain:paint}
+#pavilion-webgl{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline:0}
+#pavilion-webgl:active{cursor:grabbing}
+.workstation-fallback{display:none;position:absolute;inset:0;place-items:center;color:#aeb4c0;font:12px ui-monospace,monospace}
+.workstation-explore{position:absolute;right:20px;top:20px;z-index:4;padding:11px 15px;border:1px solid #ffffff32;border-radius:999px;background:#171b24bd;backdrop-filter:blur(18px);color:#f4f5f7;font:10px ui-monospace,monospace;letter-spacing:.1em;cursor:pointer}
+.workstation-explore span{margin-left:8px;color:#b8a8ff}
+.workstation-caption{position:absolute;z-index:2;left:17px;right:17px;bottom:14px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;font:10px/1.4 ui-monospace,monospace;letter-spacing:.04em;color:rgba(235,239,247,.7);text-shadow:0 1px 10px #000}
+.workstation-specs{position:absolute;z-index:5;inset:14px 14px 14px auto;width:min(440px,calc(100% - 28px));overflow:auto;padding:32px 26px;border:1px solid #ffffff28;border-radius:23px;background:linear-gradient(145deg,rgba(35,40,51,.94),rgba(12,15,22,.96));backdrop-filter:blur(28px) saturate(140%);box-shadow:0 24px 70px #0009}
+.workstation-specs[hidden]{display:none}
+.workstation-specs-close{position:absolute;right:15px;top:14px;width:34px;height:34px;border:1px solid #ffffff25;border-radius:50%;background:#ffffff0b;color:white;font-size:21px;cursor:pointer}
+.workstation-specs-kicker{margin:4px 0 15px;color:#b7a8ff;font:10px ui-monospace,monospace;letter-spacing:.16em}
+.workstation-specs h3{margin:0 0 12px;font-size:clamp(27px,3vw,37px);line-height:1.02;letter-spacing:-.06em}
+.workstation-specs p{margin:0 0 22px;color:#aeb4c0;font-size:13px;line-height:1.6}
+.workstation-spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.workstation-spec-grid>div{min-height:78px;padding:13px;border:1px solid #ffffff16;border-radius:14px;background:#ffffff08}
+.workstation-spec-grid small{display:block;margin-bottom:9px;color:#929aaa;font:9px ui-monospace,monospace;letter-spacing:.12em}
+.workstation-spec-grid strong{font-size:14px;line-height:1.3;font-weight:600}
+@media(max-width:600px){.workstation-section{margin-top:48px}.workstation-frame{height:440px;border-radius:17px}.workstation-explore{right:12px;top:12px;padding:10px 12px;font-size:9px}.workstation-caption{left:12px;right:12px;bottom:11px;font-size:9px;flex-wrap:wrap}.workstation-specs{inset:8px;width:calc(100% - 16px);padding:27px 17px;border-radius:18px}.workstation-spec-grid{gap:7px}.workstation-spec-grid>div{padding:11px;min-height:74px}.workstation-spec-grid strong{font-size:13px}}
 </style>
 </head>
 <body>
@@ -525,9 +534,19 @@ footer{margin-top:52px;padding-top:14px;border-color:var(--line);font-size:11px;
 <section class="section workstation-section" id="workstation">
 <div class="section-head"><h2 class="section-title">What I work with</h2><span class="section-link">My setup ↗</span></div>
 <div class="workstation-frame" id="workstation-frame">
-<div class="workstation-loading" aria-hidden="true">Loading 3D workstation</div>
-<iframe src="https://my.spline.design/431tfmyworkstation-KOH8Kc6rcEvr6e4ciNZ0LHvv/" title="Interactive 3D model of my modified HP Pavilion workstation" loading="eager" fetchpriority="high" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen onload="setTimeout(function(){document.getElementById('workstation-frame')?.classList.add('is-ready')},900)"></iframe>
-<div class="workstation-caption"><span>HP Pavilion · Modified workstation</span><span>Explore the laptop to view specs</span></div>
+<canvas id="pavilion-webgl" aria-label="Interactive 3D model of a silver HP Pavilion laptop"></canvas>
+<div class="workstation-fallback" id="workstation-fallback">Interactive 3D preview requires WebGL.</div>
+<button class="workstation-explore" id="workstation-explore" type="button">EXPLORE MY SETUP <span>↗</span></button>
+<div class="workstation-specs" id="workstation-specs" hidden>
+<button class="workstation-specs-close" id="workstation-specs-close" type="button" aria-label="Close specifications">×</button>
+<div class="workstation-specs-kicker">MY WORKSTATION / 01</div><h3>HP Pavilion.<br>Modified for work.</h3>
+<p>My everyday Windows development machine, upgraded for the work I do.</p>
+<div class="workstation-spec-grid">
+<div><small>PROCESSOR</small><strong>Intel Core i3-10110U</strong></div><div><small>MEMORY</small><strong>20 GB DDR4</strong></div>
+<div><small>STORAGE</small><strong>1 TB NVMe SSD</strong></div><div><small>OPERATING SYSTEM</small><strong>Windows 11</strong></div>
+<div><small>GRAPHICS</small><strong>Intel UHD Graphics</strong></div><div><small>DEVICE</small><strong>HP Pavilion</strong></div>
+</div></div>
+<div class="workstation-caption"><span>HP Pavilion · Modified workstation</span><span>Drag to rotate · Tap to explore</span></div>
 </div>
 </section>
 <section class="section" id="projects">
@@ -798,6 +817,80 @@ document.getElementById("lyrics-close").addEventListener("click",function(){lyri
 document.addEventListener("keydown",function(event){
  if(event.key==="Escape"){lyricScreen.hidden=true;musicPanel.hidden=true;musicIsland.setAttribute("aria-expanded","false");if(lyricSyncTimer)clearInterval(lyricSyncTimer)}
 });
+
+// Self-contained WebGL laptop renderer. No iframe, Spline runtime or external 3D library.
+(function(){
+ const canvas=document.getElementById("pavilion-webgl");
+ if(!canvas)return;
+ const gl=canvas.getContext("webgl",{alpha:true,antialias:true,powerPreference:"low-power"});
+ const fallback=document.getElementById("workstation-fallback");
+ if(!gl){fallback.style.display="grid";return}
+ const vs="attribute vec3 aPosition;attribute vec3 aNormal;uniform mat4 uMvp;uniform mat4 uModel;varying vec3 vNormal;varying vec3 vPos;void main(){vec4 p=uModel*vec4(aPosition,1.0);vPos=p.xyz;vNormal=normalize(mat3(uModel)*aNormal);gl_Position=uMvp*vec4(aPosition,1.0);}";
+ const fs="precision mediump float;uniform vec3 uColor;varying vec3 vNormal;varying vec3 vPos;void main(){vec3 n=normalize(vNormal);vec3 l=normalize(vec3(-0.4,0.8,0.65));float d=max(dot(n,l),0.0);float rim=pow(1.0-max(dot(n,normalize(vec3(0.0,0.0,1.0))),0.0),2.0);vec3 c=uColor*(0.42+0.58*d)+vec3(0.12,0.16,0.23)*rim*0.45;gl_FragColor=vec4(c,1.0);}";
+ function shader(type,src){const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh}
+ let program;
+ try{program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))}catch(e){fallback.style.display="grid";return}
+ gl.useProgram(program);
+ const verts=[];
+ const faces=[
+ [[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1],[0,0,1]],
+ [[1,-1,-1],[-1,-1,-1],[-1,1,-1],[1,1,-1],[0,0,-1]],
+ [[-1,1,1],[1,1,1],[1,1,-1],[-1,1,-1],[0,1,0]],
+ [[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1],[0,-1,0]],
+ [[1,-1,1],[1,-1,-1],[1,1,-1],[1,1,1],[1,0,0]],
+ [[-1,-1,-1],[-1,-1,1],[-1,1,1],[-1,1,-1],[-1,0,0]]
+ ];
+ faces.forEach(f=>{[0,1,2,0,2,3].forEach(i=>verts.push(...f[i],...f[4]))});
+ const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);
+ const stride=24,pos=gl.getAttribLocation(program,"aPosition"),nor=gl.getAttribLocation(program,"aNormal");
+ gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,3,gl.FLOAT,false,stride,0);
+ gl.enableVertexAttribArray(nor);gl.vertexAttribPointer(nor,3,gl.FLOAT,false,stride,12);
+ const uMvp=gl.getUniformLocation(program,"uMvp"),uModel=gl.getUniformLocation(program,"uModel"),uColor=gl.getUniformLocation(program,"uColor");
+ const I=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+ function mul(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o}
+ function perspective(f,asp,n,far){const t=1/Math.tan(f/2),nf=1/(n-far);return[t/asp,0,0,0,0,t,0,0,0,0,(far+n)*nf,-1,0,0,2*far*n*nf,0]}
+ function look(eye,center,up){let z=norm(sub(eye,center)),x=norm(cross(up,z)),y=cross(z,x);return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1]}
+ const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((v,x,i)=>v+x*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)};
+ function transform(x,y,z,sx,sy,sz,rx=0,ry=0,rz=0){let m=I(),cx=Math.cos(rx),sxv=Math.sin(rx),cy=Math.cos(ry),syv=Math.sin(ry),cz=Math.cos(rz),szv=Math.sin(rz);m=mul(m,[1,0,0,0,0,cx,sxv,0,0,-sxv,cx,0,0,0,0,1]);m=mul(m,[cy,0,-syv,0,0,1,0,0,syv,0,cy,0,0,0,0,1]);m=mul(m,[cz,szv,0,0,-szv,cz,0,0,0,0,1,0,0,0,0,1]);m[0]*=sx;m[1]*=sx;m[2]*=sx;m[4]*=sy;m[5]*=sy;m[6]*=sy;m[8]*=sz;m[9]*=sz;m[10]*=sz;m[12]=x;m[13]=y;m[14]=z;return m}
+ const laptopParts=[];
+ function part(x,y,z,sx,sy,sz,color,rx=0,ry=0,rz=0){laptopParts.push({m:transform(x,y,z,sx,sy,sz,rx,ry,rz),c:color})}
+ // Base and raised display, with a restrained metallic silver finish.
+ part(0,-.12,0,2.45,.12,1.55,[.64,.68,.74]);
+ part(0,-.005,.06,2.32,.025,1.42,[.76,.79,.84]);
+ part(0,1.12,-1.36,2.42,1.52,.075,[.58,.62,.69],-.12,0,0);
+ part(0,1.12,-1.275,2.27,1.36,.018,[.025,.045,.08],-.12,0,0);
+ part(0,1.12,-1.245,2.14,1.22,.012,[.045,.105,.19],-.12,0,0);
+ // Display logo accent and hinge barrels.
+ part(0,1.12,-1.225,.36,.055,.012,[.56,.68,.86],-.12,0,0);
+ part(-1.42,.08,-1.22,.52,.075,.075,[.36,.4,.46],0,0,0);
+ part(1.42,.08,-1.22,.52,.075,.075,[.36,.4,.46],0,0,0);
+ // Keyboard bed and individually modeled keycaps.
+ part(0,.045,-.47,1.98,.025,.55,[.25,.28,.33]);
+ for(let r=0;r<5;r++)for(let c=0;c<14;c++){const x=-1.82+c*.28,z=-.91+r*.205;part(x,.085,z,.105,.035,.073,[.12,.14,.18])}
+ part(0,.085,.57,.65,.025,.39,[.68,.71,.76]);
+ part(0,.096,.57,.59,.012,.33,[.56,.6,.66]);
+ // Trackpad detail, front lip, and feet.
+ part(0,.025,1.48,.44,.025,.035,[.45,.49,.55]);
+ part(0,-.19,1.38,1.8,.035,.045,[.34,.37,.42]);
+ const camera={yaw:-.55,pitch:.28,drag:false,lastX:0,lastY:0};
+ let frame=0,raf=0;
+ function resize(){const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.6),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}}
+ function draw(){resize();const w=canvas.width,h=canvas.height;gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const radius=7.4,eye=[Math.sin(camera.yaw)*radius,3.0+Math.sin(camera.pitch)*2.4,Math.cos(camera.yaw)*radius],view=look(eye,[0,.3,0],[0,1,0]),proj=perspective(Math.PI/4,w/h,.1,40),vp=mul(proj,view);
+ laptopParts.forEach(p=>{gl.uniformMatrix4fv(uModel,false,new Float32Array(p.m));gl.uniformMatrix4fv(uMvp,false,new Float32Array(mul(vp,p.m)));gl.uniform3fv(uColor,new Float32Array(p.c));gl.drawArrays(gl.TRIANGLES,0,36)});
+ }
+ function loop(){draw();raf=requestAnimationFrame(loop)}
+ canvas.addEventListener("pointerdown",e=>{camera.drag=true;camera.lastX=e.clientX;camera.lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
+ canvas.addEventListener("pointermove",e=>{if(!camera.drag)return;camera.yaw-=(e.clientX-camera.lastX)*.009;camera.pitch=Math.max(-.15,Math.min(.8,camera.pitch+(e.clientY-camera.lastY)*.006));camera.lastX=e.clientX;camera.lastY=e.clientY});
+ canvas.addEventListener("pointerup",()=>camera.drag=false);canvas.addEventListener("pointercancel",()=>camera.drag=false);
+ const specs=document.getElementById("workstation-specs");
+ document.getElementById("workstation-explore").addEventListener("click",()=>{specs.hidden=false});
+ document.getElementById("workstation-specs-close").addEventListener("click",()=>{specs.hidden=true});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(raf)}else{cancelAnimationFrame(raf);loop()}});
+ if("ResizeObserver"in window)new ResizeObserver(resize).observe(canvas);
+ loop();
+})();
+
 renderModes();renderMusicTrack();
 
 </script>
