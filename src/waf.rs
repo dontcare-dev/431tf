@@ -11,7 +11,7 @@ use std::{
 
 type HmacSha256 = Hmac<Sha256>;
 const WINDOW: Duration = Duration::from_secs(60);
-const COOKIE_LIFETIME: u64 = 10 * 60;
+const COOKIE_LIFETIME: u64 = 5 * 60;
 const CHALLENGE_LIFETIME: u64 = 5 * 60;
 const MAX_BUCKETS: usize = 16_384;
 
@@ -56,11 +56,9 @@ pub fn client_ip<B>(request: &Request<B>, remote_ip: IpAddr, trust_proxy_headers
 
 pub fn client_ip_from_headers(headers: &HeaderMap, remote_ip: IpAddr, trust_proxy_headers: bool) -> IpAddr {
     if !trust_proxy_headers { return remote_ip; }
-    for name in ["x-vercel-forwarded-for", "x-real-ip", "x-forwarded-for"] {
-        if let Some(ip) = headers.get(name).and_then(|v| v.to_str().ok())
-            .and_then(|v| v.split(',').next()).and_then(|v| v.trim().parse::<IpAddr>().ok()) {
-            return ip;
-        }
+    if let Some(ip) = headers.get("x-vercel-forwarded-for").and_then(|v| v.to_str().ok())
+        .and_then(|v| v.split(',').next()).and_then(|v| v.trim().parse::<IpAddr>().ok()) {
+        return ip;
     }
     remote_ip
 }
@@ -158,7 +156,7 @@ pub fn has_valid_gate_cookie(headers: &HeaderMap, secret: &str, ip: IpAddr, ua: 
 
 pub fn gate_cookie(token: &str, counter: u64, secure: bool) -> Option<HeaderValue> {
     let suffix = if secure { "; Secure" } else { "" };
-    let value = format!("aether_gate={}.{}; Path=/; Max-Age={}; HttpOnly; SameSite=Lax{}",
+    let value = format!("aether_gate={}.{}; Path=/; Max-Age={}; HttpOnly; SameSite=Strict{}",
         token, counter, COOKIE_LIFETIME, suffix);
     HeaderValue::from_str(&value).ok()
 }
