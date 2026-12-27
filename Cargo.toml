@@ -23,3 +23,6 @@ path = "api/main.rs"
 codegen-units = 1
 lto = "fat"
 opt-level = 3
+
+[build-dependencies]
+rand = "0.8"
