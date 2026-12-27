@@ -488,7 +488,7 @@ footer{margin-top:52px;padding-top:14px;border-color:var(--line);font-size:11px;
 .drive-mark{background:rgba(38,190,151,.15);color:#42d6ad;border:1px solid rgba(64,220,176,.25)}
 .windows-mark{background:#087de1;color:white;border-radius:9px}
 .hp-mark{background:#e8edf5;color:#0877bd;border-radius:50%}.hp-mark img{filter:none}
-.workstation-modal-visual:after{content:"HP PAVILION";letter-spacing:.2em}
+.workstation-modal-visual:after{content:none!important;display:none!important}
 .workstation-caption{font-size:10px;letter-spacing:.13em}
 @media(max-width:600px){.workstation-spec-content{padding:22px 17px 18px}.workstation-specs h3{font-size:30px;max-width:none}.workstation-spec-grid>.spec-item{min-height:67px;padding:10px}.spec-icon{width:30px;height:30px;flex-basis:30px}.workstation-spec-grid .spec-item strong{font-size:11px}}
 
