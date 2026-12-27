@@ -456,6 +456,19 @@ footer{margin-top:52px;padding-top:14px;border-color:var(--line);font-size:11px;
   .work-date { font-size: 10px; }
 }
 
+
+/* Live synchronized lyrics */
+.lyrics-stage{display:block;position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:clamp(34px,8vh,90px) 0}
+.lyrics-stage::-webkit-scrollbar{display:none}
+.lyrics-lines{width:min(850px,100%);margin:0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:22px;padding:20vh 0;}
+.lyric-line{width:100%;border:0;background:none;padding:0;text-align:left;color:rgba(255,255,255,.3);font:600 clamp(23px,4.8vw,48px)/1.22 Arial,sans-serif;letter-spacing:-.045em;transition:color .22s,opacity .22s,transform .22s;opacity:.7;transform:scale(.985);transform-origin:left center;}
+.lyric-line.active{color:#fff;opacity:1;transform:scale(1)}
+.lyrics-loading,.lyrics-empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,100%);text-align:center;font:13px/1.6 Arial,sans-serif;color:rgba(255,255,255,.7)}
+.lyrics-empty-title{font:700 21px Arial,sans-serif;color:#fff;margin-bottom:10px}
+.lyrics-empty-copy{font:13px/1.6 Arial,sans-serif;color:rgba(255,255,255,.65);margin-bottom:18px}
+.lyrics-retry{padding:10px 15px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font:600 12px Arial,sans-serif;cursor:pointer}
+.lyrics-stage.loading .lyrics-lines,.lyrics-stage.empty .lyrics-lines{display:none}
+@media(max-width:600px){.lyrics-lines{gap:20px;padding:17vh 0}.lyric-line{font-size:clamp(24px,7vw,36px)}.lyrics-stage{padding-top:14px;padding-bottom:14px}}
 </style>
 </head>
 <body>
@@ -517,14 +530,16 @@ footer{margin-top:52px;padding-top:14px;border-color:var(--line);font-size:11px;
 </div>
 <button class="lyrics-close" id="lyrics-close" type="button" aria-label="Close lyrics">×</button>
 </div>
-<div class="lyrics-stage">
-<div class="lyrics-provider-card">
-<h2 class="lyrics-provider-title">Lyrics</h2>
-<p class="lyrics-provider-copy">Open this track’s lyrics with a lyrics provider. Aether links to the source instead of copying or republishing song lyrics.</p>
-<a class="lyrics-provider-link" id="lyrics-provider-link" href="https://www.musixmatch.com/" target="_blank" rel="noopener noreferrer">Find lyrics <svg viewBox="0 0 24 24"><path d="M14 3h7v7M10 14 21 3M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg></a>
+<div class="lyrics-stage" id="lyrics-stage">
+<div class="lyrics-loading" id="lyrics-loading">Finding synchronized lyrics…</div>
+<div class="lyrics-lines" id="lyrics-lines" aria-live="polite"></div>
+<div class="lyrics-empty" id="lyrics-empty" hidden>
+<div class="lyrics-empty-title">Synced lyrics unavailable</div>
+<div class="lyrics-empty-copy">This track may not have a timed lyric match yet. Try again in a moment.</div>
+<button class="lyrics-retry" id="lyrics-retry" type="button">Retry lyrics</button>
 </div>
 </div>
-<div class="lyrics-bottom"><span class="lyrics-note">Lyrics open in a separate tab.</span><span class="lyrics-note">Playback pauses in this view.</span></div>
+<div class="lyrics-bottom"><span class="lyrics-note" id="lyrics-status">Lyrics powered by LRCLIB</span><span class="lyrics-note">Synced to playback</span></div>
 </div>
 
 <script>
@@ -571,7 +586,7 @@ function renderMusicTrack(){
  document.getElementById("lyrics-cover").src=thumb;
  document.getElementById("lyrics-title").textContent=track.title;
  document.getElementById("lyrics-artist").textContent=track.artist;
- document.getElementById("lyrics-provider-link").href="https://www.musixmatch.com/search/"+encodeURIComponent(track.artist+" "+track.title);
+ if(lyricScreen&&!lyricScreen.hidden)loadLyrics();
 }
 function setMusicPlaying(value){
  musicPlaying=!!value;
@@ -675,12 +690,96 @@ document.getElementById("music-previous").addEventListener("click",function(){
 });
 document.getElementById("music-repeat").addEventListener("click",function(){repeatMode=(repeatMode+1)%3;renderModes()});
 document.getElementById("music-shuffle").addEventListener("click",function(){shuffleEnabled=!shuffleEnabled;renderModes()});
+let lyricEntries=[],lyricTrackKey="",lyricFetchToken=0,lyricSyncTimer=null,activeLyricIndex=-1;
+const lyricsStage=document.getElementById("lyrics-stage");
+const lyricsLines=document.getElementById("lyrics-lines");
+const lyricsLoading=document.getElementById("lyrics-loading");
+const lyricsEmpty=document.getElementById("lyrics-empty");
+const lyricsStatus=document.getElementById("lyrics-status");
+const lyricCache=new Map();
+function setLyricsState(state,message){
+ lyricsStage.classList.toggle("loading",state==="loading");
+ lyricsStage.classList.toggle("empty",state==="empty");
+ lyricsLoading.hidden=state!=="loading";
+ lyricsEmpty.hidden=state!=="empty";
+ lyricsLoading.textContent=message||"Finding synchronized lyrics…";
+}
+function parseLrc(value){
+ const rows=[];
+ for(const raw of value.split(/\r?\n/)){
+  const matches=[...raw.matchAll(/\[(\d{1,2}):(\d{2})(?:\.(\d{1,3}))?\]/g)];
+  const text=raw.replace(/\[[^\]]+\]/g,"").trim();
+  if(!text||!matches.length)continue;
+  for(const m of matches){
+   const fraction=(m[3]||"").padEnd(3,"0");
+   rows.push({time:Number(m[1])*60+Number(m[2])+Number(fraction||0)/1000,text});
+  }
+ }
+ return rows.sort((a,b)=>a.time-b.time);
+}
+async function fetchTrackLyrics(track){
+ const key=(track.artist+"|"+track.title).toLowerCase();
+ if(lyricCache.has(key))return lyricCache.get(key);
+ const url="https://lrclib.net/api/search?track_name="+encodeURIComponent(track.title)+"&artist_name="+encodeURIComponent(track.artist);
+ const response=await fetch(url,{headers:{Accept:"application/json"},cache:"no-store"});
+ if(!response.ok)throw new Error("Lyrics service returned "+response.status);
+ const results=await response.json();
+ const normalized=value=>String(value||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+ const exact=results.find(item=>item.syncedLyrics&&normalized(item.trackName)===normalized(track.title)&&normalized(item.artistName)===normalized(track.artist));
+ const chosen=exact||results.find(item=>item.syncedLyrics);
+ const parsed=chosen?parseLrc(chosen.syncedLyrics||""):[];
+ lyricCache.set(key,parsed);
+ return parsed;
+}
+function drawLyrics(entries){
+ lyricsLines.replaceChildren();
+ entries.forEach((entry,index)=>{
+  const line=document.createElement("div");
+  line.className="lyric-line";
+  line.textContent=entry.text;
+  line.dataset.index=String(index);
+  lyricsLines.appendChild(line);
+ });
+}
+async function loadLyrics(){
+ const track=trackNow(),key=track.artist+"|"+track.title,token=++lyricFetchToken;
+ lyricTrackKey=key;activeLyricIndex=-1;setLyricsState("loading");
+ lyricsLines.replaceChildren();
+ try{
+  const entries=await fetchTrackLyrics(track);
+  if(token!==lyricFetchToken||key!==lyricTrackKey)return;
+  if(!entries.length){setLyricsState("empty");lyricsStatus.textContent="No timed match found · LRCLIB";return}
+  lyricEntries=entries;drawLyrics(entries);setLyricsState("ready");
+  lyricsStatus.textContent="Synchronized lyrics · LRCLIB";
+  syncLyrics();
+ }catch(error){
+  if(token!==lyricFetchToken)return;
+  setLyricsState("empty");lyricsStatus.textContent="Lyrics service unavailable";
+ }
+}
+function syncLyrics(){
+ if(!lyricEntries.length||!ytPlayer||!ytPlayerReady||typeof ytPlayer.getCurrentTime!=="function")return;
+ let time=0;try{time=ytPlayer.getCurrentTime()}catch{return}
+ let next=-1;
+ for(let i=0;i<lyricEntries.length;i++){if(lyricEntries[i].time<=time+.12)next=i;else break}
+ if(next===activeLyricIndex)return;
+ activeLyricIndex=next;
+ const lines=lyricsLines.children;
+ for(let i=0;i<lines.length;i++)lines[i].classList.toggle("active",i===next);
+ if(next>=0&&lines[next])lines[next].scrollIntoView({behavior:"smooth",block:"center"});
+}
+function startLyricSync(){
+ if(lyricSyncTimer)clearInterval(lyricSyncTimer);
+ lyricSyncTimer=setInterval(syncLyrics,180);
+}
 document.getElementById("lyrics-open").addEventListener("click",function(event){
- event.preventDefault();if(musicPlaying)pauseCurrent();lyricScreen.hidden=false;musicPanel.hidden=true;musicIsland.setAttribute("aria-expanded","false");
+ event.preventDefault();lyricScreen.hidden=false;musicPanel.hidden=true;musicIsland.setAttribute("aria-expanded","false");
+ loadLyrics();startLyricSync();
 });
-document.getElementById("lyrics-close").addEventListener("click",function(){lyricScreen.hidden=true});
+document.getElementById("lyrics-retry").addEventListener("click",loadLyrics);
+document.getElementById("lyrics-close").addEventListener("click",function(){lyricScreen.hidden=true;if(lyricSyncTimer)clearInterval(lyricSyncTimer)});
 document.addEventListener("keydown",function(event){
- if(event.key==="Escape"){if(musicPlaying)pauseCurrent();lyricScreen.hidden=true;musicPanel.hidden=true;musicIsland.setAttribute("aria-expanded","false")}
+ if(event.key==="Escape"){lyricScreen.hidden=true;musicPanel.hidden=true;musicIsland.setAttribute("aria-expanded","false");if(lyricSyncTimer)clearInterval(lyricSyncTimer)}
 });
 renderModes();renderMusicTrack();
 
