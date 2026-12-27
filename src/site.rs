@@ -63,84 +63,95 @@ footer{margin-top:75px;padding-top:18px;border-top:1px solid var(--line);display
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.social{transition:none}}
 
-/* Liquid Glass music island */
-header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:14px;position:relative}
-.brand{justify-self:start}
-.header-art{justify-self:end}
-.music-shell{position:relative;z-index:25;justify-self:center;font-family:Arial,Helvetica,sans-serif;min-width:0}
-.music-island{width:clamp(205px,33vw,268px);height:54px;padding:6px 9px 6px 7px;display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.17);border-radius:999px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.055) 42%,rgba(0,0,0,.32));box-shadow:0 12px 35px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.035);backdrop-filter:blur(28px) saturate(1.8);-webkit-backdrop-filter:blur(28px) saturate(1.8);color:#f4f4f5;cursor:pointer;text-align:left;transition:background .2s,border-color .2s,transform .2s;overflow:hidden}
-.music-island:hover{background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.075) 42%,rgba(0,0,0,.32));border-color:rgba(255,255,255,.28);transform:translateY(-1px)}
-.music-island:focus-visible,.music-btn:focus-visible,.queue-item:focus-visible,.lyrics-action:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.music-island-art{width:39px;height:39px;flex:0 0 39px;object-fit:cover;border-radius:50%;background:#242126;box-shadow:0 0 0 1px rgba(255,255,255,.16)}
-.music-island-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px;font-family:Arial,Helvetica,sans-serif}
-.music-island-title{font-size:12px;font-weight:650;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.music-island-artist{font-size:10px;color:rgba(255,255,255,.58);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.music-wave{display:flex;align-items:center;gap:2px;height:18px;flex:0 0 16px;opacity:.8}
-.music-wave i{display:block;width:2px;border-radius:2px;background:#eee;height:5px}
-.music-wave i:nth-child(2){height:11px}.music-wave i:nth-child(3){height:15px}.music-wave i:nth-child(4){height:8px}
-.music-shell.is-playing .music-wave i{animation:wave .72s ease-in-out infinite alternate}
-.music-shell.is-playing .music-wave i:nth-child(2){animation-delay:.16s}.music-shell.is-playing .music-wave i:nth-child(3){animation-delay:.31s}.music-shell.is-playing .music-wave i:nth-child(4){animation-delay:.08s}
-@keyframes wave{to{transform:scaleY(.35);opacity:.5}}
-.music-panel{position:absolute;left:50%;top:calc(100% + 13px);transform:translateX(-50%);width:min(390px,calc(100vw - 38px));padding:15px;border:1px solid rgba(255,255,255,.17);border-radius:23px;background:linear-gradient(145deg,rgba(43,43,48,.88),rgba(15,15,18,.9));box-shadow:0 24px 70px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(34px) saturate(1.7);-webkit-backdrop-filter:blur(34px) saturate(1.7);color:#f5f5f6;font-family:Arial,Helvetica,sans-serif}
+
+/* Compact music controls and responsive layout */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+.page{width:min(760px,calc(100% - 40px));padding:34px 0 55px}
+header{display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,auto) minmax(0,1fr);align-items:center;column-gap:10px;position:relative;padding-bottom:17px}
+.brand{justify-self:start;min-width:0;gap:9px}
+.brand img{width:34px;height:34px;flex-basis:34px}
+.brand span{font-size:21px;white-space:nowrap}
+.header-art{justify-self:end;width:104px;height:50px;max-width:100%;object-fit:cover}
+.music-shell{position:relative;z-index:25;justify-self:center;min-width:0;max-width:100%;font-family:Arial,Helvetica,sans-serif}
+.music-island{display:block;width:clamp(85px,18vw,165px);max-width:100%;min-width:0;padding:9px 12px;border:1px solid rgba(255,255,255,.13);border-radius:999px;background:rgba(255,255,255,.055);box-shadow:inset 0 1px 0 rgba(255,255,255,.09);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);color:#e9e9ec;font:600 12px/1.2 Arial,Helvetica,sans-serif;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;cursor:pointer;text-align:center;transition:background .18s,border-color .18s}
+.music-island:hover,.music-island[aria-expanded=true]{background:rgba(255,255,255,.105);border-color:rgba(255,255,255,.24)}
+.music-island:focus-visible,.music-btn:focus-visible,.lyrics-action:focus-visible,.lyrics-close:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.music-panel{position:absolute;left:50%;top:calc(100% + 12px);transform:translateX(-50%);width:min(310px,calc(100vw - 26px));padding:13px;border:1px solid rgba(255,255,255,.16);border-radius:19px;background:linear-gradient(145deg,rgba(40,40,45,.96),rgba(13,13,16,.97));box-shadow:0 22px 65px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);color:#f5f5f6;font-family:Arial,Helvetica,sans-serif}
 .music-panel[hidden]{display:none!important}
-.music-panel-head{display:flex;justify-content:space-between;align-items:center;margin:0 2px 12px;font:600 12px Arial,sans-serif;color:rgba(255,255,255,.68);letter-spacing:.08em;text-transform:uppercase}
-.music-panel-head button,.lyrics-action{border:0;background:transparent;color:#eee;font:600 12px Arial,sans-serif;cursor:pointer}
-.youtube-frame{width:100%;aspect-ratio:16/9;min-height:200px;overflow:hidden;border-radius:15px;background:#050505;box-shadow:0 8px 25px rgba(0,0,0,.35)}
-.youtube-frame iframe{width:100%;height:100%;min-height:200px;border:0;display:block}
-.music-controls{display:flex;align-items:center;justify-content:center;gap:13px;padding:13px 0 10px}
-.music-btn{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.075);color:white;font:600 17px Arial,sans-serif;cursor:pointer}
-.music-btn.primary{width:44px;height:44px;background:#f2f2f2;color:#111;border-color:#fff;font-size:19px}
-.music-btn:hover{background:rgba(255,255,255,.17)}.music-btn.primary:hover{background:#fff}
-.music-actions{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.music-track-state{font:11px Arial,sans-serif;color:rgba(255,255,255,.48)}
-.music-open-link{font:600 11px Arial,sans-serif;color:rgba(255,255,255,.78);text-decoration:none}
-.music-open-link:hover{color:#fff}
-.queue-head{font:600 10px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);margin:15px 2px 7px}
-.music-queue{display:grid;gap:3px}
-.queue-item{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:7px;border:1px solid transparent;border-radius:12px;background:transparent;color:#eee;cursor:pointer}
-.queue-item:hover{background:rgba(255,255,255,.07)}
-.queue-item.active{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.12)}
-.queue-cover{width:32px;height:32px;border-radius:8px;object-fit:cover;background:#262329}
-.queue-copy{display:flex;min-width:0;flex:1;flex-direction:column;gap:3px;font:600 11px Arial,sans-serif}
-.queue-artist{font:10px Arial,sans-serif;color:rgba(255,255,255,.48)}
-.queue-index{font:10px Arial,sans-serif;color:rgba(255,255,255,.38)}
-.lyrics-screen{position:fixed;inset:0;z-index:1000;overflow:hidden;display:flex;flex-direction:column;padding:clamp(20px,5vw,52px);background:#160d13;color:#f7f4f7;font-family:Arial,Helvetica,sans-serif}
+.music-panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:1px 2px 11px}
+.music-panel-track{min-width:0;display:flex;flex-direction:column;gap:3px;font:600 12px Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-panel-artist{font:11px Arial,sans-serif;color:rgba(255,255,255,.5)}
+.youtube-frame{width:100%;height:200px;overflow:hidden;border-radius:13px;background:#050505;box-shadow:0 8px 25px rgba(0,0,0,.35)}
+.youtube-frame iframe,#youtube-player{width:100%;height:200px;border:0;display:block}
+.music-controls{display:flex;align-items:center;justify-content:center;gap:12px;padding:13px 0 11px}
+.music-btn{width:38px;height:38px;display:grid;place-items:center;flex:0 0 38px;border-radius:50%;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.065);color:#f7f7fa;cursor:pointer;transition:background .16s,border-color .16s,transform .16s;position:relative}
+.music-btn svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.music-btn.primary{width:44px;height:44px;flex-basis:44px;background:#f0f0f2;color:#111;border-color:#fff}
+.music-btn.primary svg{width:19px;height:19px;fill:currentColor;stroke:none}
+.music-btn:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}
+.music-btn.primary:hover{background:#fff}
+.music-btn.active{color:#fff;background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.4)}
+.music-btn .repeat-one{position:absolute;right:6px;top:6px;font:700 8px Arial,sans-serif}
+.music-panel-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.09)}
+.music-track-state{font:10px Arial,sans-serif;color:rgba(255,255,255,.46);min-width:0}
+.music-link,.lyrics-option{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 11px Arial,sans-serif;color:rgba(255,255,255,.82);text-decoration:none;white-space:nowrap}
+.music-link:hover,.lyrics-option:hover{color:#fff}
+.lyrics-option svg,.music-link svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lyrics-screen{position:fixed;inset:0;z-index:1000;overflow:hidden;display:flex;flex-direction:column;min-height:100dvh;padding:clamp(18px,4vw,42px);padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom));background:#160d13;color:#f7f4f7;font-family:Arial,Helvetica,sans-serif}
 .lyrics-screen[hidden]{display:none!important}
 .lyrics-backdrop{position:absolute;inset:-35px;width:calc(100% + 70px);height:calc(100% + 70px);object-fit:cover;filter:blur(36px) brightness(.36) saturate(1.5);transform:scale(1.08);opacity:.75}
 .lyrics-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,12,.52),rgba(32,9,20,.3) 45%,rgba(8,8,12,.7))}
 .lyrics-top,.lyrics-stage,.lyrics-bottom{position:relative;z-index:1}
 .lyrics-top{display:flex;align-items:center;justify-content:space-between;gap:15px}
 .lyrics-track{display:flex;align-items:center;gap:13px;min-width:0}
-.lyrics-cover{width:55px;height:55px;flex:0 0 55px;border-radius:13px;object-fit:cover;box-shadow:0 8px 28px rgba(0,0,0,.3)}
+.lyrics-cover{width:54px;height:54px;flex:0 0 54px;border-radius:13px;object-fit:cover;box-shadow:0 8px 28px rgba(0,0,0,.3)}
 .lyrics-track-copy{min-width:0;font-family:Arial,Helvetica,sans-serif}
 .lyrics-track-title{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lyrics-track-artist{font-size:13px;color:rgba(255,255,255,.65);margin-top:4px}
-.lyrics-close{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:rgba(255,255,255,.09);color:#fff;font:18px Arial,sans-serif;cursor:pointer;backdrop-filter:blur(15px)}
-.lyrics-stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:30px 0}
-.lyrics-lines{width:min(100%,650px);text-align:left;font-family:Arial,Helvetica,sans-serif}
-.lyric-line{min-height:1.25em;margin:17px 0;color:rgba(255,255,255,.56);font:750 clamp(25px,6.1vw,43px)/1.25 Arial,Helvetica,sans-serif;letter-spacing:-.04em;filter:blur(2.4px);opacity:.32;transform:scale(.98);transform-origin:left center;transition:opacity .35s,filter .35s,transform .35s}
-.lyric-line.is-active{color:#fff;filter:blur(0);opacity:1;transform:scale(1);text-shadow:0 4px 25px rgba(0,0,0,.15)}
-.lyric-line.is-before{filter:blur(3px);opacity:.22}.lyric-line.is-after{filter:blur(2.7px);opacity:.26}
-.lyrics-empty{width:min(420px,100%);text-align:center;margin:auto;color:rgba(255,255,255,.75);font:13px/1.7 Arial,Helvetica,sans-serif}
-.lyrics-empty strong{display:block;color:#fff;font-size:18px;margin-bottom:7px}
+.lyrics-close{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:rgba(255,255,255,.09);color:#fff;font:22px Arial,sans-serif;cursor:pointer;backdrop-filter:blur(15px)}
+.lyrics-stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:25px 0;overflow:auto}
+.lyrics-provider-card{width:min(420px,100%);margin:auto;text-align:center;padding:24px 20px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:rgba(8,8,12,.16);backdrop-filter:blur(12px)}
+.lyrics-provider-title{font:700 clamp(20px,5vw,29px)/1.2 Arial,sans-serif;color:#fff;letter-spacing:-.03em;margin:0 0 10px}
+.lyrics-provider-copy{font:13px/1.65 Arial,sans-serif;color:rgba(255,255,255,.68);margin:0 auto 18px;max-width:340px}
+.lyrics-provider-link{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.13);font:600 12px Arial,sans-serif;color:#fff;text-decoration:none}
+.lyrics-provider-link:hover{background:rgba(255,255,255,.2)}
+.lyrics-provider-link svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .lyrics-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.lyrics-controls{display:flex;align-items:center;gap:9px}
-.lyrics-action{padding:11px 14px;border:1px solid rgba(255,255,255,.17);border-radius:999px;background:rgba(255,255,255,.1);backdrop-filter:blur(16px);font-size:11px}
-.lyrics-action:hover{background:rgba(255,255,255,.17)}
-.lyrics-action input{display:none}
-.lyrics-note{font:10px Arial,sans-serif;color:rgba(255,255,255,.45)}
-@media(max-width:560px){
- header{grid-template-columns:minmax(0,1fr) auto;row-gap:13px;column-gap:8px;padding-bottom:15px}
- .music-shell{grid-column:1/-1;grid-row:2;justify-self:center;width:min(100%,270px)}
- .music-island{width:100%;height:52px}
- .music-panel{top:calc(100% + 10px)}
- .lyrics-screen{padding:20px 20px 25px}
- .lyrics-cover{width:49px;height:49px;flex-basis:49px}
- .lyric-line{font-size:clamp(26px,7.2vw,36px);margin:20px 0}
+.lyrics-note{font:10px/1.5 Arial,sans-serif;color:rgba(255,255,255,.45)}
+@media(max-width:600px){
+ .page{width:calc(100% - 32px);padding:24px 0 42px}
+ header{grid-template-columns:minmax(0,1fr) minmax(64px,auto) minmax(0,1fr);column-gap:5px;padding-bottom:14px}
+ .brand{gap:7px}.brand img{width:30px;height:30px;flex-basis:30px}.brand span{font-size:19px}
+ .header-art{width:64px;height:39px}
+ .music-island{width:min(120px,100%);padding:9px 7px;font-size:11px}
+ .music-panel{position:fixed;top:max(68px,calc(env(safe-area-inset-top) + 60px));left:50%;width:min(310px,calc(100vw - 20px));z-index:1001}
+ .profile{margin:25px 0 25px;gap:13px;align-items:center;flex-wrap:wrap}
+ .identity{gap:10px;flex:1 1 155px;min-width:0}
+ .avatar-wrap{flex:0 0 49px;width:49px;height:49px}.avatar{width:49px;height:49px}
+ .username{font-size:20px;overflow-wrap:anywhere}.userstatus{font-size:12px}
+ .socials{gap:12px;flex:0 1 auto}.social{width:23px}.social svg{width:21px;height:21px}
+ .intro{font-size:clamp(18px,5vw,21px);line-height:1.58;margin:0 0 45px;overflow-wrap:anywhere}
+ .section{margin-top:48px}.section-head{margin-bottom:18px}
+ .project{gap:10px;margin-bottom:19px}.project-image{width:33px;height:33px;flex-basis:33px}
+ .project-copy{font-size:clamp(15px,4.1vw,17px);line-height:1.58;overflow-wrap:anywhere}
+ .project-copy a{white-space:normal;max-width:100%}
+ .work{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .work-main{min-width:0;gap:10px}.work-icon{width:36px;height:36px;flex:0 0 36px}
+ .work-title{font-size:18px}.work-sub{font-size:12px;overflow-wrap:anywhere}.work-date{font-size:11px}
+ footer{margin-top:55px}
+ .lyrics-screen{padding-left:19px;padding-right:19px}
+ .lyrics-cover{width:48px;height:48px;flex-basis:48px}
+ .lyrics-stage{padding:16px 0}
  .lyrics-bottom{align-items:flex-end}
- .lyrics-note{max-width:115px;text-align:right;line-height:1.5}
 }
-@media(prefers-reduced-motion:reduce){.music-wave i{animation:none!important}.music-island{transition:none}.lyric-line{transition:none}}
+@media(max-width:360px){
+ .page{width:calc(100% - 26px)}header{column-gap:4px}
+ .brand{gap:6px}.brand img{width:27px;height:27px;flex-basis:27px}.brand span{font-size:17px}
+ .header-art{width:56px;height:35px}.music-island{width:103px;font-size:10px}
+ .socials{gap:9px}.avatar-wrap{flex-basis:44px;width:44px;height:44px}.avatar{width:44px;height:44px}
+ .username{font-size:18px}.project-copy{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.music-btn,.music-island{transition:none}.social{transition:none}}
 
 </style>
 </head>
@@ -150,22 +161,22 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align
 <header>
 <a class="brand" href="/" aria-label="Aether home"><img src="/assets/aether-icon.webp" alt="Aether icon" width="36" height="36"><span>Aether</span></a>
 <div class="music-shell" id="music-shell">
-<button class="music-island" id="music-island" type="button" aria-label="Open music player" aria-expanded="false" aria-controls="music-panel">
-<img class="music-island-art" id="music-island-art" src="https://i.ytimg.com/vi/H-GBVPldA6U/hqdefault.jpg" alt="" width="39" height="39">
-<span class="music-island-copy"><span class="music-island-title" id="music-island-title">ski slopes</span><span class="music-island-artist" id="music-island-artist">Lex Amarni</span></span>
-<span class="music-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-</button>
+<button class="music-island" id="music-island" type="button" aria-label="Open music controls" aria-expanded="false" aria-controls="music-panel"><span id="music-island-title">ski slopes</span></button>
 <div class="music-panel" id="music-panel" hidden>
-<div class="music-panel-head"><span>Now playing</span><button type="button" id="lyrics-open">Lyrics ↗</button></div>
+<div class="music-panel-head"><span class="music-panel-track"><span id="music-panel-title">ski slopes</span><span class="music-panel-artist" id="music-panel-artist">Lex Armani</span></span></div>
 <div class="youtube-frame"><div id="youtube-player"></div></div>
 <div class="music-controls">
-<button class="music-btn" id="music-previous" type="button" aria-label="Previous track">↶</button>
-<button class="music-btn primary" id="music-play" type="button" aria-label="Play">▶</button>
-<button class="music-btn" id="music-next" type="button" aria-label="Next track">↠</button>
+<button class="music-btn" id="music-shuffle" type="button" aria-label="Shuffle" title="Shuffle"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M16 16l5 5v-5M4 4l5 5"/></svg></button>
+<button class="music-btn" id="music-previous" type="button" aria-label="Previous track" title="Previous"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 6l-10 6 10 6z"/></svg></button>
+<button class="music-btn primary" id="music-play" type="button" aria-label="Play" title="Play"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4L19 12z"/></svg></button>
+<button class="music-btn" id="music-next" type="button" aria-label="Next track" title="Next"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 6l10 6-10 6z"/></svg></button>
+<button class="music-btn" id="music-repeat" type="button" aria-label="Repeat off" title="Repeat"><svg viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg><span class="repeat-one" id="repeat-one" hidden>1</span></button>
 </div>
-<div class="music-actions"><span class="music-track-state" id="music-state">Ready · tap play</span><a class="music-open-link" id="youtube-music-link" href="https://music.youtube.com/watch?v=H-GBVPldA6U" target="_blank" rel="noopener noreferrer">Open in YouTube Music ↗</a></div>
-<div class="queue-head">Up next</div>
-<div class="music-queue" id="music-queue"></div>
+<div class="music-panel-bottom">
+<span class="music-track-state" id="music-state">Ready · tap play</span>
+<a class="lyrics-option" href="#" id="lyrics-open"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2Zm12-2c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2ZM9 8l12-2"/></svg>Lyrics</a>
+<a class="music-link" id="youtube-music-link" href="https://music.youtube.com/watch?v=H-GBVPldA6U" target="_blank" rel="noopener noreferrer">YouTube Music ↗</a>
+</div>
 </div>
 </div>
 <img class="header-art" src="/assets/header-art.webp" alt="" width="112" height="54">
@@ -192,28 +203,25 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align
 <footer>© 2026 431tf</footer>
 </main>
 
+
 <div class="lyrics-screen" id="lyrics-screen" hidden aria-label="Lyrics">
 <img class="lyrics-backdrop" id="lyrics-backdrop" src="https://i.ytimg.com/vi/H-GBVPldA6U/hqdefault.jpg" alt="">
 <div class="lyrics-shade" aria-hidden="true"></div>
 <div class="lyrics-top">
 <div class="lyrics-track">
 <img class="lyrics-cover" id="lyrics-cover" src="https://i.ytimg.com/vi/H-GBVPldA6U/hqdefault.jpg" alt="">
-<div class="lyrics-track-copy"><div class="lyrics-track-title" id="lyrics-title">ski slopes</div><div class="lyrics-track-artist" id="lyrics-artist">Lex Amarni</div></div>
+<div class="lyrics-track-copy"><div class="lyrics-track-title" id="lyrics-title">ski slopes</div><div class="lyrics-track-artist" id="lyrics-artist">Lex Armani</div></div>
 </div>
 <button class="lyrics-close" id="lyrics-close" type="button" aria-label="Close lyrics">×</button>
 </div>
 <div class="lyrics-stage">
-<div class="lyrics-lines" id="lyrics-lines" hidden></div>
-<div class="lyrics-empty" id="lyrics-empty"><strong>No synced lyrics loaded</strong>Import an LRC file for this track. Each song keeps its own lyrics and follows playback timing.</div>
+<div class="lyrics-provider-card">
+<h2 class="lyrics-provider-title">Lyrics</h2>
+<p class="lyrics-provider-copy">Open this track’s lyrics with a lyrics provider. Aether links to the source instead of copying or republishing song lyrics.</p>
+<a class="lyrics-provider-link" id="lyrics-provider-link" href="https://www.musixmatch.com/" target="_blank" rel="noopener noreferrer">Find lyrics <svg viewBox="0 0 24 24"><path d="M14 3h7v7M10 14 21 3M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg></a>
 </div>
-<div class="lyrics-bottom">
-<div class="lyrics-controls">
-<label class="lyrics-action" for="lrc-file">Import .LRC<input type="file" id="lrc-file" accept=".lrc,text/plain"></label>
-<button class="lyrics-action" id="lyrics-play" type="button">▶ Play</button>
-<button class="lyrics-action" id="lyrics-skip" type="button">Skip ↠</button>
 </div>
-<span class="lyrics-note">Synced to YouTube playback</span>
-</div>
+<div class="lyrics-bottom"><span class="lyrics-note">Lyrics open in a separate tab.</span><span class="lyrics-note">Playback stays synced.</span></div>
 </div>
 
 <script>
@@ -230,78 +238,82 @@ function resize(){const d=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=inner
 function snow(){ctx.clearRect(0,0,w,h);for(const f of flakes){ctx.beginPath();ctx.fillStyle="rgba(235,240,255,"+f.a+")";ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.v;f.x+=f.dr;if(f.y>h+4){f.y=-4;f.x=Math.random()*w}if(f.x<-4)f.x=w+4;if(f.x>w+4)f.x=-4}raf=requestAnimationFrame(snow)}
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){resize();snow();addEventListener("resize",resize,{passive:true});document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelAnimationFrame(raf);else snow()})}
 
+
 const MUSIC_TRACKS=[
- {title:"ski slopes",artist:"Lex Amarni",id:"H-GBVPldA6U"},
+ {title:"ski slopes",artist:"Lex Armani",id:"H-GBVPldA6U"},
  {title:"Godzilla (feat. Juice WRLD)",artist:"Eminem",id:"3qFvCPmee8U"},
  {title:"Monëy so big",artist:"Yeat",id:"w1GBTgxIvcY"},
  {title:"YOSEMITE",artist:"Travis Scott",id:"ykMHDKB0-1o"}
 ];
-let musicIndex=0,ytPlayer=null,ytPlayerReady=false,ytApiPromise=null,ytPendingPlay=false,musicPlaying=false,lyricsData=[],activeLyric=-1,activeLyricsTrack=-1;
+let musicIndex=0,ytPlayer=null,ytPlayerReady=false,ytApiPromise=null,ytPendingPlay=false,musicPlaying=false,repeatMode=0,shuffleEnabled=false;
 const musicShell=document.getElementById("music-shell");
 const musicIsland=document.getElementById("music-island");
 const musicPanel=document.getElementById("music-panel");
 const musicPlay=document.getElementById("music-play");
 const musicState=document.getElementById("music-state");
-const musicQueue=document.getElementById("music-queue");
 const lyricScreen=document.getElementById("lyrics-screen");
-const lyricLines=document.getElementById("lyrics-lines");
-const lyricEmpty=document.getElementById("lyrics-empty");
-const lrcInput=document.getElementById("lrc-file");
 function trackNow(){return MUSIC_TRACKS[musicIndex]}
 function ytThumb(track){return "https://i.ytimg.com/vi/"+track.id+"/hqdefault.jpg"}
+const svgPlay='<svg viewBox="0 0 24 24"><path d="M7 4.8v14.4L19 12z"/></svg>';
+const svgPause='<svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>';
 function renderMusicTrack(){
  const track=trackNow(),thumb=ytThumb(track);
- document.getElementById("music-island-art").src=thumb;
  document.getElementById("music-island-title").textContent=track.title;
- document.getElementById("music-island-artist").textContent=track.artist;
+ document.getElementById("music-panel-title").textContent=track.title;
+ document.getElementById("music-panel-artist").textContent=track.artist;
  document.getElementById("youtube-music-link").href="https://music.youtube.com/watch?v="+track.id;
  document.getElementById("lyrics-backdrop").src=thumb;
  document.getElementById("lyrics-cover").src=thumb;
  document.getElementById("lyrics-title").textContent=track.title;
  document.getElementById("lyrics-artist").textContent=track.artist;
- Array.from(musicQueue.children).forEach(function(item,index){item.classList.toggle("active",index===musicIndex)});
- loadSavedLyrics();
-}
-function buildMusicQueue(){
- MUSIC_TRACKS.forEach(function(track,index){
-  const item=document.createElement("button");item.type="button";item.className="queue-item";item.dataset.index=String(index);
-  const cover=document.createElement("img");cover.className="queue-cover";cover.src=ytThumb(track);cover.alt="";
-  const copy=document.createElement("span");copy.className="queue-copy";copy.textContent=track.title;
-  const artist=document.createElement("span");artist.className="queue-artist";artist.textContent=track.artist;copy.appendChild(artist);
-  const position=document.createElement("span");position.className="queue-index";position.textContent=String(index+1).padStart(2,"0");
-  item.append(cover,copy,position);
-  item.addEventListener("click",function(){selectTrack(index,true)});
-  musicQueue.appendChild(item);
- });
+ document.getElementById("lyrics-provider-link").href="https://www.musixmatch.com/search/"+encodeURIComponent(track.artist+" "+track.title);
 }
 function setMusicPlaying(value){
- musicPlaying=!!value;musicShell.classList.toggle("is-playing",musicPlaying);
- musicPlay.textContent=musicPlaying?"Ⅱ":"▶";musicPlay.setAttribute("aria-label",musicPlaying?"Pause":"Play");
- document.getElementById("lyrics-play").textContent=musicPlaying?"Ⅱ Pause":"▶ Play";
+ musicPlaying=!!value;
+ musicPlay.innerHTML=musicPlaying?svgPause:svgPlay;
+ musicPlay.setAttribute("aria-label",musicPlaying?"Pause":"Play");
+ musicPlay.title=musicPlaying?"Pause":"Play";
+ musicState.textContent=musicPlaying?"Playing":"Paused";
+}
+function renderModes(){
+ const repeat=document.getElementById("music-repeat"),shuffle=document.getElementById("music-shuffle");
+ repeat.classList.toggle("active",repeatMode!==0);
+ repeat.setAttribute("aria-label",["Repeat off","Repeat all","Repeat one"][repeatMode]);
+ repeat.title=["Repeat off","Repeat all","Repeat one"][repeatMode];
+ document.getElementById("repeat-one").hidden=repeatMode!==2;
+ shuffle.classList.toggle("active",shuffleEnabled);
+ shuffle.setAttribute("aria-pressed",String(shuffleEnabled));
 }
 function openMusicPanel(){
  const open=musicPanel.hidden;
- musicPanel.hidden=!open;musicIsland.setAttribute("aria-expanded",String(open));
+ musicPanel.hidden=!open;
+ musicIsland.setAttribute("aria-expanded",String(open));
  if(open)ensureYoutubePlayer();
 }
 musicIsland.addEventListener("click",openMusicPanel);
 document.addEventListener("pointerdown",function(event){
- if(!musicPanel.hidden&&!musicShell.contains(event.target)){musicPanel.hidden=true;musicIsland.setAttribute("aria-expanded","false")}
+ if(!musicPanel.hidden&&!musicShell.contains(event.target)){
+  if(musicPlaying)pauseCurrent();
+  musicPanel.hidden=true;musicIsland.setAttribute("aria-expanded","false");
+ }
 });
 function ensureYoutubePlayer(){
- if(ytPlayer){return}
+ if(ytPlayer)return;
  function createPlayer(){
   if(ytPlayer)return;
   ytPlayer=new YT.Player("youtube-player",{
-   width:"100%",height:"210",videoId:trackNow().id,
-   playerVars:{autoplay:0,controls:1,playsinline:1,rel:0,modestbranding:1,enablejsapi:1,origin:window.location.origin,cc_load_policy:1},
+   width:"280",height:"200",videoId:trackNow().id,
+   playerVars:{autoplay:0,controls:1,playsinline:1,rel:0,enablejsapi:1,origin:window.location.origin},
    events:{
     onReady:function(event){ytPlayerReady=true;if(ytPendingPlay){ytPendingPlay=false;event.target.playVideo()}},
     onStateChange:function(event){
-     if(event.data===YT.PlayerState.PLAYING){setMusicPlaying(true);musicState.textContent="Playing"}
-     else if(event.data===YT.PlayerState.PAUSED){setMusicPlaying(false);musicState.textContent="Paused"}
-     else if(event.data===YT.PlayerState.ENDED){setMusicPlaying(false);playNextTrack(true)}
-     else if(event.data===YT.PlayerState.CUED){setMusicPlaying(false)}
+     if(event.data===YT.PlayerState.PLAYING){musicPlaying=true;musicPlay.innerHTML=svgPause;musicPlay.setAttribute("aria-label","Pause");musicState.textContent="Playing"}
+     else if(event.data===YT.PlayerState.PAUSED){setMusicPlaying(false)}
+     else if(event.data===YT.PlayerState.ENDED){
+      setMusicPlaying(false);
+      if(repeatMode===2){ytPlayer.seekTo(0,true);ytPlayer.playVideo()}
+      else playNextTrack(true);
+     }
     },
     onError:function(){setMusicPlaying(false);musicState.textContent="Unavailable · open YouTube Music"}
    }
@@ -320,95 +332,52 @@ function ensureYoutubePlayer(){
  ytApiPromise.then(createPlayer).catch(function(){musicState.textContent="YouTube player unavailable"});
 }
 function playCurrent(){
- musicPanel.hidden=false;musicIsland.setAttribute("aria-expanded","true");
+ if(musicPanel.hidden){musicPanel.hidden=false;musicIsland.setAttribute("aria-expanded","true")}
  ytPendingPlay=true;ensureYoutubePlayer();
  if(ytPlayer&&ytPlayerReady){ytPendingPlay=false;ytPlayer.playVideo()}
 }
 function pauseCurrent(){if(ytPlayer&&ytPlayerReady)ytPlayer.pauseVideo()}
 function toggleMusic(){if(musicPlaying)pauseCurrent();else playCurrent()}
 musicPlay.addEventListener("click",toggleMusic);
-document.getElementById("lyrics-play").addEventListener("click",toggleMusic);
 function selectTrack(index,autoplay){
  if(index<0||index>=MUSIC_TRACKS.length)return;
- musicIndex=index;renderMusicTrack();musicState.textContent=autoplay?"Loading track…":"Ready · tap play";
+ musicIndex=index;renderMusicTrack();musicState.textContent=autoplay?"Loading track…":"Ready";
  if(ytPlayer&&ytPlayerReady){
   if(autoplay)ytPlayer.loadVideoById(trackNow().id);
   else ytPlayer.cueVideoById(trackNow().id);
  }else if(autoplay){ytPendingPlay=true;ensureYoutubePlayer()}
 }
-function playNextTrack(fromEnd){
- if(musicIndex>=MUSIC_TRACKS.length-1){
-  if(ytPlayer&&ytPlayerReady)ytPlayer.stopVideo();
-  setMusicPlaying(false);musicState.textContent="Queue finished";
-  return;
- }
- selectTrack(musicIndex+1,true);
+function randomNext(){
+ if(MUSIC_TRACKS.length<2)return musicIndex;
+ let next=musicIndex;
+ while(next===musicIndex)next=Math.floor(Math.random()*MUSIC_TRACKS.length);
+ return next;
 }
-function skipCurrent(){playNextTrack(false)}
-document.getElementById("music-next").addEventListener("click",skipCurrent);
-document.getElementById("lyrics-skip").addEventListener("click",skipCurrent);
+function playNextTrack(){
+ if(shuffleEnabled){selectTrack(randomNext(),true);return}
+ if(musicIndex<MUSIC_TRACKS.length-1){selectTrack(musicIndex+1,true);return}
+ if(repeatMode===1){selectTrack(0,true);return}
+ if(ytPlayer&&ytPlayerReady)ytPlayer.stopVideo();
+ setMusicPlaying(false);musicState.textContent="Queue finished";
+}
+document.getElementById("music-next").addEventListener("click",playNextTrack);
 document.getElementById("music-previous").addEventListener("click",function(){
  if(ytPlayer&&ytPlayerReady&&ytPlayer.getCurrentTime()>3){ytPlayer.seekTo(0,true);return}
+ if(shuffleEnabled){selectTrack(randomNext(),true);return}
  if(musicIndex>0)selectTrack(musicIndex-1,true);
+ else if(repeatMode===1)selectTrack(MUSIC_TRACKS.length-1,true);
  else if(ytPlayer&&ytPlayerReady)ytPlayer.seekTo(0,true);
 });
-document.getElementById("lyrics-open").addEventListener("click",function(){lyricScreen.hidden=false;renderLyrics()});
-document.getElementById("lyrics-close").addEventListener("click",function(){lyricScreen.hidden=true});
-document.addEventListener("keydown",function(event){if(event.key==="Escape"){lyricScreen.hidden=true;musicPanel.hidden=true;musicIsland.setAttribute("aria-expanded","false")}});
-function parseLrc(text){
- const parsed=[];
- text.split(/\r?\n/).forEach(function(line){
-  const times=Array.from(line.matchAll(/\[(\d{1,2}):(\d{2})(?:[.,](\d{1,3}))?\]/g));
-  const lyric=line.replace(/\[[^\]]+\]/g,"").trim();
-  if(!lyric)return;
-  times.forEach(function(match){
-   const fraction=(match[3]||"0").padEnd(3,"0");
-   const seconds=Number(match[1])*60+Number(match[2])+Number(fraction)/1000;
-   parsed.push({time:seconds,text:lyric});
-  });
- });
- return parsed.sort(function(a,b){return a.time-b.time});
-}
-function lyricStorageKey(){return "431tf:lyrics:"+trackNow().id}
-function loadSavedLyrics(){
- lyricsData=[];activeLyric=-1;activeLyricsTrack=musicIndex;
- try{const raw=localStorage.getItem(lyricStorageKey());if(raw)lyricsData=JSON.parse(raw)||[]}catch(error){lyricsData=[]}
- renderLyrics();
-}
-lrcInput.addEventListener("change",async function(){
- const file=lrcInput.files&&lrcInput.files[0];if(!file)return;
- if(file.size>262144){musicState.textContent="LRC file is too large";lrcInput.value="";return}
- try{
-  const parsed=parseLrc(await file.text());
-  if(!parsed.length){musicState.textContent="No timestamped lines found in that LRC file";return}
-  lyricsData=parsed;localStorage.setItem(lyricStorageKey(),JSON.stringify(parsed));
-  activeLyric=-1;renderLyrics();musicState.textContent="Lyrics saved for "+trackNow().title;
- }catch(error){musicState.textContent="Could not read that LRC file"}
- lrcInput.value="";
+document.getElementById("music-repeat").addEventListener("click",function(){repeatMode=(repeatMode+1)%3;renderModes()});
+document.getElementById("music-shuffle").addEventListener("click",function(){shuffleEnabled=!shuffleEnabled;renderModes()});
+document.getElementById("lyrics-open").addEventListener("click",function(event){
+ event.preventDefault();lyricScreen.hidden=false;musicPanel.hidden=true;musicIsland.setAttribute("aria-expanded","false");
 });
-function renderLyrics(){
- lyricEmpty.hidden=lyricsData.length>0;lyricLines.hidden=lyricsData.length===0;
- if(!lyricsData.length){lyricLines.replaceChildren();return}
- const center=activeLyric<0?0:activeLyric;
- lyricLines.replaceChildren();
- for(let offset=-2;offset<=2;offset++){
-  const index=center+offset,line=document.createElement("div");
-  line.className="lyric-line "+(offset===0?"is-active":offset<0?"is-before":"is-after");
-  line.textContent=index>=0&&index<lyricsData.length?lyricsData[index].text:" ";
-  lyricLines.appendChild(line);
- }
-}
-function syncLyrics(){
- if(!lyricScreen.hidden&&ytPlayer&&ytPlayerReady&&lyricsData.length){
-  const time=ytPlayer.getCurrentTime?ytPlayer.getCurrentTime():0;
-  let found=-1;
-  for(let i=0;i<lyricsData.length;i++){if(lyricsData[i].time<=time)found=i;else break}
-  if(found!==activeLyric){activeLyric=found;renderLyrics()}
- }
-}
-setInterval(syncLyrics,250);
-document.getElementById("lyrics-open").addEventListener("click",function(){musicPanel.hidden=true;musicIsland.setAttribute("aria-expanded","false")});
-buildMusicQueue();renderMusicTrack();
+document.getElementById("lyrics-close").addEventListener("click",function(){lyricScreen.hidden=true});
+document.addEventListener("keydown",function(event){
+ if(event.key==="Escape"){lyricScreen.hidden=true;musicPanel.hidden=true;musicIsland.setAttribute("aria-expanded","false")}
+});
+renderModes();renderMusicTrack();
 
 </script>
 </body></html>"###;
