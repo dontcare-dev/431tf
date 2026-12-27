@@ -472,10 +472,15 @@ footer{margin-top:52px;padding-top:14px;border-color:var(--line);font-size:11px;
 
 /* Interactive 3D workstation */
 .workstation-section{margin-top:64px}
-.workstation-frame{position:relative;width:100%;height:clamp(360px,48vw,570px);overflow:hidden;border:1px solid rgba(255,255,255,.11);border-radius:22px;background:#08090d;box-shadow:0 24px 70px rgba(0,0,0,.28)}
-.workstation-frame iframe{display:block;width:100%;height:100%;border:0;background:#08090d}
-.workstation-caption{position:absolute;left:17px;right:17px;bottom:14px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;font:10px/1.4 ui-monospace,monospace;letter-spacing:.04em;color:rgba(235,239,247,.56);text-shadow:0 1px 10px #000}
-@media(max-width:600px){.workstation-section{margin-top:48px}.workstation-frame{height:440px;border-radius:17px}.workstation-caption{left:12px;right:12px;bottom:11px;font-size:9px;flex-wrap:wrap}}
+.workstation-frame{position:relative;isolation:isolate;width:100%;height:clamp(360px,48vw,570px);overflow:hidden;border:1px solid rgba(255,255,255,.11);border-radius:22px;background:#08090d;box-shadow:0 24px 70px rgba(0,0,0,.28);contain:paint}
+.workstation-frame iframe{position:relative;z-index:2;display:block;width:100%;height:100%;border:0;background:#08090d;color-scheme:dark;opacity:0;transition:opacity .55s ease}
+.workstation-frame.is-ready iframe{opacity:1}
+.workstation-loading{position:absolute;z-index:1;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:radial-gradient(ellipse at 50% 45%,#171b25 0%,#08090d 68%);color:#aeb4c0;font:11px/1.5 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;transition:opacity .45s ease,visibility .45s ease}
+.workstation-loading:before{content:"";width:30px;height:30px;border:1px solid #ffffff20;border-top-color:#b8a8ff;border-radius:50%;animation:workstation-spin .85s linear infinite}
+.workstation-frame.is-ready .workstation-loading{opacity:0;visibility:hidden}
+@keyframes workstation-spin{to{transform:rotate(360deg)}}
+.workstation-caption{position:absolute;z-index:3;left:17px;right:17px;bottom:14px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;font:10px/1.4 ui-monospace,monospace;letter-spacing:.04em;color:rgba(235,239,247,.72);text-shadow:0 1px 10px #000}
+@media(max-width:600px){.workstation-section{margin-top:48px}.workstation-frame{height:440px;border-radius:17px}.workstation-frame iframe{min-height:440px}.workstation-caption{left:12px;right:12px;bottom:11px;font-size:9px;flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -519,8 +524,9 @@ footer{margin-top:52px;padding-top:14px;border-color:var(--line);font-size:11px;
 <p class="intro">I build software, tools and systems — from desktop applications to the small details that make everyday technology work better. This is where I keep the things I make.</p>
 <section class="section workstation-section" id="workstation">
 <div class="section-head"><h2 class="section-title">What I work with</h2><span class="section-link">My setup ↗</span></div>
-<div class="workstation-frame">
-<iframe src="https://my.spline.design/431tfmyworkstation-KOH8Kc6rcEvr6e4ciNZ0LHvv/" title="Interactive 3D model of my modified HP Pavilion workstation" loading="lazy" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+<div class="workstation-frame" id="workstation-frame">
+<div class="workstation-loading" aria-hidden="true">Loading 3D workstation</div>
+<iframe src="https://my.spline.design/431tfmyworkstation-KOH8Kc6rcEvr6e4ciNZ0LHvv/" title="Interactive 3D model of my modified HP Pavilion workstation" loading="eager" fetchpriority="high" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen onload="setTimeout(function(){document.getElementById('workstation-frame')?.classList.add('is-ready')},900)"></iframe>
 <div class="workstation-caption"><span>HP Pavilion · Modified workstation</span><span>Explore the laptop to view specs</span></div>
 </div>
 </section>
