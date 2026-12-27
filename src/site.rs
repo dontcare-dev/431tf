@@ -9,6 +9,7 @@ pub const PAGE: &str = r###"<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet">
 <style>
+
 :root{color-scheme:dark;--bg:#090909;--text:#e8e8e8;--muted:#929292;--line:#252525;--font:'Chewy',cursive}
 *{box-sizing:border-box;font-family:var(--font);font-weight:400}
 html{background:var(--bg);scroll-behavior:smooth}
@@ -51,16 +52,8 @@ header{display:flex;align-items:center;justify-content:space-between;padding-bot
 .work-title{font-size:20px}.work-sub{font-size:15px;color:#888;margin-top:3px}.work-date{color:#888;font-size:14px}
 footer{margin-top:75px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:flex-start;color:#777;font-size:13px}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
-@media(max-width:560px){
- .page{width:calc(100% - 42px);padding:30px 0 48px}
- .header-art{width:86px;height:44px}
- .profile{align-items:flex-start;flex-direction:column;margin:29px 0 27px;gap:19px}
- .socials{gap:19px;padding-left:2px}
- .intro{font-size:22px;line-height:1.7;margin-bottom:55px}
- .section{margin-top:56px}.section-head{margin-bottom:22px}
- .project{gap:11px;margin-bottom:22px}.project-image{width:36px;height:36px;flex-basis:36px}
- .project-copy{font-size:18px;line-height:1.7}.work-date{font-size:12px}
-}
+
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.social{transition:none}}
 
 
@@ -122,42 +115,63 @@ header{display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,auto) minmax
 .lyrics-provider-link svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .lyrics-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .lyrics-note{font:10px/1.5 Arial,sans-serif;color:rgba(255,255,255,.45)}
+
+
+
+
+@media(prefers-reduced-motion:reduce){.music-btn,.music-island{transition:none}.social{transition:none}}
 @media(max-width:600px){
- .page{width:calc(100% - 32px);padding:24px 0 42px}
- header{grid-template-columns:minmax(0,1fr) minmax(142px,190px) minmax(0,1fr);column-gap:5px;padding-bottom:14px}
- .brand{gap:7px}.brand img{width:30px;height:30px;flex-basis:30px}.brand span{font-size:19px}
- .header-art{width:64px;height:39px}
- .music-island{width:min(100%,160px);padding:5px 7px}
+ .page{width:calc(100% - 32px);padding:30px 0 48px}
+ header{display:grid;grid-template-columns:auto minmax(118px,1fr) auto;align-items:center;column-gap:10px}
+ .brand{gap:8px;min-width:0}
+ .brand img{width:32px;height:32px;flex-basis:32px}
+ .brand span{font-size:20px;white-space:nowrap}
+ .music-shell{justify-self:center;width:100%;min-width:0}
+ .music-island{width:100%;max-width:174px;min-width:0;padding:5px 8px}
  .music-island-art{width:29px;height:29px;flex-basis:29px}
- .music-panel{position:fixed;top:max(68px,calc(env(safe-area-inset-top) + 60px));left:50%;width:min(310px,calc(100vw - 20px));z-index:1001}
- .profile{margin:25px 0 25px;gap:13px;align-items:center;flex-wrap:wrap}
- .identity{gap:10px;flex:1 1 155px;min-width:0}
- .avatar-wrap{flex:0 0 49px;width:49px;height:49px}.avatar{width:49px;height:49px}
- .username{font-size:20px;overflow-wrap:anywhere}.userstatus{font-size:12px}
- .socials{gap:12px;flex:0 1 auto}.social{width:23px}.social svg{width:21px;height:21px}
- .intro{font-size:clamp(18px,5vw,21px);line-height:1.58;margin:0 0 45px;overflow-wrap:anywhere}
- .section{margin-top:48px}.section-head{margin-bottom:18px}
- .project{gap:10px;margin-bottom:19px}.project-image{width:33px;height:33px;flex-basis:33px}
- .project-copy{font-size:clamp(15px,4.1vw,17px);line-height:1.58;overflow-wrap:anywhere}
+ .header-art{justify-self:end;width:68px;height:42px;max-width:100%}
+ .profile{display:flex;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:10px;margin:29px 0 30px}
+ .identity{flex:0 1 auto;min-width:0;gap:10px}
+ .avatar-wrap{flex:0 0 49px;width:49px;height:49px}
+ .avatar{width:49px;height:49px}
+ .username{font-size:clamp(17px,4.8vw,21px);white-space:nowrap}
+ .userstatus{font-size:12px}
+ .socials{display:flex;flex:0 0 auto;gap:clamp(8px,2.5vw,14px);padding:0}
+ .social{width:22px;height:26px}
+ .social svg{width:20px;height:20px}
+ .intro{font-size:clamp(19px,4.7vw,24px);line-height:1.62;margin-bottom:52px;overflow-wrap:break-word}
+ .section{margin-top:54px}
+ .section-head{margin-bottom:22px}
+ .project{gap:12px;margin-bottom:22px}
+ .project-image{width:36px;height:36px;flex-basis:36px}
+ .project-copy{font-size:clamp(16px,4vw,19px);line-height:1.65;overflow-wrap:anywhere}
  .project-copy a{white-space:normal;max-width:100%}
- .work{grid-template-columns:minmax(0,1fr) auto;gap:8px}
- .work-main{min-width:0;gap:10px}.work-icon{width:36px;height:36px;flex:0 0 36px}
- .work-title{font-size:18px}.work-sub{font-size:12px;overflow-wrap:anywhere}.work-date{font-size:11px}
- footer{margin-top:55px}
+ .work{grid-template-columns:minmax(0,1fr) auto;gap:12px}
+ .work-main{min-width:0;gap:12px}
+ .work-icon{width:40px;height:40px;flex:0 0 40px}
+ .work-title{font-size:19px}
+ .work-sub{font-size:14px}
+ .work-date{font-size:13px;white-space:nowrap}
+ .music-panel{position:fixed;top:max(68px,calc(env(safe-area-inset-top) + 60px));left:50%;transform:translateX(-50%);width:min(310px,calc(100vw - 20px));z-index:1001}
  .lyrics-screen{padding-left:19px;padding-right:19px}
  .lyrics-cover{width:48px;height:48px;flex-basis:48px}
  .lyrics-stage{padding:16px 0}
  .lyrics-bottom{align-items:flex-end}
 }
-@media(max-width:360px){
- .page{width:calc(100% - 26px)}header{column-gap:4px}
- .brand{gap:6px}.brand img{width:27px;height:27px;flex-basis:27px}.brand span{font-size:17px}
- .header-art{width:56px;height:35px}.music-island{width:100%;padding:5px}.music-island-art{width:26px;height:26px;flex-basis:26px}.music-island-title{font-size:10px}.music-island-artist{font-size:9px}
- .socials{gap:9px}.avatar-wrap{flex-basis:44px;width:44px;height:44px}.avatar{width:44px;height:44px}
- .username{font-size:18px}.project-copy{font-size:15px}
+@media(max-width:380px){
+ .page{width:calc(100% - 26px)}
+ header{column-gap:6px;grid-template-columns:auto minmax(106px,1fr) 56px}
+ .brand{gap:6px}.brand img{width:28px;height:28px;flex-basis:28px}.brand span{font-size:18px}
+ .header-art{width:56px;height:35px}
+ .music-island{max-width:150px;padding:5px}
+ .music-island-art{width:26px;height:26px;flex-basis:26px}
+ .music-island-title{font-size:10px}.music-island-artist{font-size:9px}
+ .profile{gap:7px}
+ .avatar-wrap{flex-basis:43px;width:43px;height:43px}.avatar{width:43px;height:43px}
+ .username{font-size:17px}
+ .socials{gap:7px}.social{width:20px}.social svg{width:18px;height:18px}
+ .work{gap:7px}.work-date{font-size:11px}
 }
-@media(prefers-reduced-motion:reduce){.music-btn,.music-island{transition:none}.social{transition:none}}
-
 </style>
 </head>
 <body>
