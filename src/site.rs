@@ -470,59 +470,76 @@ footer{margin-top:52px;padding-top:14px;border-color:var(--line);font-size:11px;
 .lyrics-stage.loading .lyrics-lines,.lyrics-stage.empty .lyrics-lines{display:none}
 @media(max-width:600px){.lyrics-lines{gap:20px;padding:17vh 0}.lyric-line{font-size:clamp(24px,7vw,36px)}.lyrics-stage{padding-top:14px;padding-bottom:14px}}
 
-/* Self-contained WebGL workstation */
-.workstation-section{margin-top:72px}
-.workstation-frame{position:relative;isolation:isolate;width:100%;height:clamp(420px,55vw,620px);overflow:hidden;border:1px solid rgba(255,255,255,.11);border-radius:26px;background:radial-gradient(ellipse at 50% 43%,#171c25 0%,#0b0d12 58%,#08090b 100%);box-shadow:0 28px 90px rgba(0,0,0,.38);contain:layout paint}
-#pavilion-webgl{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline:0}
+/* Refined workstation showcase — proper layered liquid glass */
+.workstation-section{margin-top:76px}
+.workstation-frame{position:relative;isolation:isolate;width:100%;height:clamp(430px,54vw,610px);overflow:hidden;border:1px solid rgba(255,255,255,.115);border-radius:28px;background:radial-gradient(ellipse at 50% 42%,rgba(63,76,101,.22) 0%,rgba(19,23,32,.75) 38%,#090b10 78%);box-shadow:0 26px 90px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.06);contain:layout paint}
+.workstation-frame:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 105%,rgba(133,116,255,.12),transparent 55%),linear-gradient(115deg,rgba(255,255,255,.035),transparent 30%,rgba(255,255,255,.018) 68%,transparent)}
+#pavilion-webgl{position:relative;z-index:1;display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline:0}
 #pavilion-webgl:active{cursor:grabbing}
-.workstation-fallback{display:none;position:absolute;inset:0;place-items:center;color:#aeb4c0;font:12px ui-monospace,monospace}
-.workstation-explore{position:absolute;right:22px;top:22px;z-index:4;padding:13px 18px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(22,24,31,.78);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);color:#f4f5f7;font:11px ui-monospace,monospace;letter-spacing:.13em;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
-.workstation-explore:hover{background:rgba(48,43,67,.9);border-color:#a99af4;transform:translateY(-2px)}
-.workstation-explore span{margin-left:10px;color:#b8a8ff}
-.workstation-caption{position:absolute;z-index:2;left:22px;right:22px;bottom:19px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;font:11px/1.5 ui-monospace,monospace;letter-spacing:.035em;color:rgba(235,239,247,.66);text-shadow:0 1px 12px #000}
-.workstation-specs{position:fixed;z-index:2000;inset:clamp(16px,4vh,42px) clamp(16px,4vw,54px);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:0;max-width:1240px;margin:auto;overflow:hidden;border:1px solid rgba(255,255,255,.16);border-radius:30px;background:rgba(12,14,19,.94);box-shadow:0 35px 120px rgba(0,0,0,.72),inset 0 1px rgba(255,255,255,.1);backdrop-filter:blur(38px) saturate(145%);-webkit-backdrop-filter:blur(38px) saturate(145%);color:#f1f2f5;animation:workstationIn .38s cubic-bezier(.2,.8,.2,1) both}
+.workstation-fallback{display:none;position:absolute;z-index:2;inset:0;place-items:center;color:#aeb4c0;font:12px ui-monospace,monospace}
+.workstation-explore{position:absolute;right:22px;top:22px;z-index:4;display:inline-flex;align-items:center;gap:11px;padding:12px 17px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035));box-shadow:inset 0 1px rgba(255,255,255,.18),0 8px 28px rgba(0,0,0,.22);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);color:#f3f4f8;font:10px ui-monospace,monospace;letter-spacing:.13em;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.workstation-explore:hover{background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(170,155,255,.08));border-color:rgba(198,188,255,.48);transform:translateY(-2px)}
+.workstation-explore svg{width:14px;height:14px;stroke:#c6bbff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.workstation-caption{position:absolute;z-index:2;left:22px;right:22px;bottom:18px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;font:10px/1.5 ui-monospace,monospace;letter-spacing:.06em;color:rgba(229,233,244,.62);text-shadow:0 1px 12px #000}
+.workstation-specs{position:fixed;z-index:2000;inset:0;display:grid;place-items:center;padding:clamp(12px,3vw,42px);overflow:hidden;background:rgba(4,6,11,.55);backdrop-filter:blur(26px) saturate(125%);-webkit-backdrop-filter:blur(26px) saturate(125%);color:#f1f3f8;animation:workstationBackdrop .34s ease both}
 .workstation-specs[hidden]{display:none!important}
-@keyframes workstationIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-.workstation-modal-visual{position:relative;min-width:0;min-height:440px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#242b38 0%,#11151d 48%,#0b0d12 100%);border-right:1px solid rgba(255,255,255,.09)}
-.workstation-modal-visual:after{content:"HP PAVILION / MODIFIED WORKSTATION";position:absolute;left:28px;bottom:25px;color:rgba(238,241,248,.48);font:10px ui-monospace,monospace;letter-spacing:.16em;pointer-events:none}
+@keyframes workstationBackdrop{from{opacity:0}to{opacity:1}}
+.workstation-specs:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 16% 18%,rgba(160,149,255,.14),transparent 38%),radial-gradient(ellipse at 85% 80%,rgba(111,167,255,.1),transparent 40%)}
+.workstation-glass{position:relative;z-index:1;width:min(1240px,100%);height:min(780px,calc(100dvh - 2 * clamp(12px,3vw,42px)));min-height:0;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);overflow:hidden;border:1px solid rgba(255,255,255,.2);border-radius:32px;background:linear-gradient(135deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.055) 22%,rgba(23,27,37,.68) 50%,rgba(12,15,22,.82) 100%);box-shadow:0 40px 130px rgba(0,0,0,.66),inset 0 1px rgba(255,255,255,.24),inset 0 -1px rgba(255,255,255,.035);backdrop-filter:blur(44px) saturate(165%);-webkit-backdrop-filter:blur(44px) saturate(165%);animation:workstationGlassIn .48s cubic-bezier(.2,.8,.2,1) both}
+.workstation-glass:before{content:"";position:absolute;inset:1px 1px auto;height:42%;border-radius:31px 31px 50% 50%;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.095),transparent);opacity:.58}
+@keyframes workstationGlassIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.workstation-modal-visual{position:relative;min-width:0;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 48% 48%,rgba(100,115,150,.18),transparent 53%),linear-gradient(145deg,rgba(255,255,255,.045),rgba(6,8,13,.06));border-right:1px solid rgba(255,255,255,.1)}
+.workstation-modal-visual:before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.055);border-radius:25px;pointer-events:none;z-index:1}
+.workstation-modal-visual:after{content:"HP PAVILION  /  MODIFIED WORKSTATION";position:absolute;left:28px;bottom:25px;color:rgba(232,236,246,.42);font:9px ui-monospace,monospace;letter-spacing:.18em;pointer-events:none;z-index:2}
 .workstation-modal-visual #pavilion-webgl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
-.workstation-spec-content{position:relative;min-width:0;overflow:auto;padding:clamp(30px,4vw,58px);display:flex;flex-direction:column;justify-content:center}
-.workstation-specs-close{position:absolute;right:23px;top:22px;width:42px;height:42px;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:rgba(255,255,255,.055);color:white;font:24px/1 Arial,sans-serif;cursor:pointer;transition:background .2s,transform .2s}
-.workstation-specs-close:hover{background:rgba(255,255,255,.14);transform:rotate(90deg)}
-.workstation-specs-kicker{margin:0 54px 22px 0;color:#b8a8ff;font:10px ui-monospace,monospace;letter-spacing:.19em}
-.workstation-specs h3{margin:0 0 17px;font-size:clamp(30px,4vw,52px);line-height:1.02;letter-spacing:-.065em;font-weight:500}
-.workstation-specs p{max-width:440px;margin:0 0 30px;color:#aeb4c0;font-size:15px;line-height:1.7}
-.workstation-spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.workstation-spec-grid>div{min-height:94px;padding:17px 16px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.035);transition:background .2s,border-color .2s}
-.workstation-spec-grid>div:hover{background:rgba(255,255,255,.065);border-color:rgba(184,168,255,.32)}
-.workstation-spec-grid small{display:block;margin-bottom:12px;color:#858d9a;font:9px ui-monospace,monospace;letter-spacing:.15em}
-.workstation-spec-grid strong{font-size:14px;line-height:1.4;font-weight:500;color:#eceef3}
+.workstation-spec-content{position:relative;z-index:2;min-width:0;min-height:0;overflow:auto;padding:clamp(30px,4vw,56px);display:flex;flex-direction:column;justify-content:center}
+.workstation-specs-close{position:absolute;right:24px;top:23px;width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.045));box-shadow:inset 0 1px rgba(255,255,255,.2),0 8px 24px rgba(0,0,0,.2);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:white;font:23px/1 Arial,sans-serif;cursor:pointer;transition:background .2s,transform .25s}
+.workstation-specs-close:hover{background:rgba(255,255,255,.2);transform:rotate(90deg)}
+.workstation-specs-kicker{margin:0 58px 22px 0;color:#beb2ff;font:9px ui-monospace,monospace;letter-spacing:.21em;text-transform:uppercase}
+.workstation-specs h3{margin:0 0 16px;font-size:clamp(32px,4vw,52px);line-height:.99;letter-spacing:-.07em;font-weight:500}
+.workstation-specs p{max-width:430px;margin:0 0 28px;color:rgba(225,230,240,.68);font-size:14px;line-height:1.7}
+.workstation-spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.workstation-spec-grid>div{min-height:88px;padding:15px 15px 14px;border:1px solid rgba(255,255,255,.115);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.095),rgba(255,255,255,.025));box-shadow:inset 0 1px rgba(255,255,255,.09),0 7px 22px rgba(0,0,0,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:background .22s,border-color .22s,transform .22s}
+.workstation-spec-grid>div:hover{background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.045));border-color:rgba(195,184,255,.3);transform:translateY(-2px)}
+.workstation-spec-grid small{display:block;margin-bottom:10px;color:rgba(210,216,230,.48);font:8px ui-monospace,monospace;letter-spacing:.16em}
+.workstation-spec-grid strong{font-size:13px;line-height:1.35;font-weight:500;color:#f1f3f7}
+.workstation-brand-row{display:flex;align-items:center;gap:19px;margin-top:24px;padding-top:19px;border-top:1px solid rgba(255,255,255,.1)}
+.workstation-brand-row img{display:block;width:auto;height:20px;max-width:58px;object-fit:contain;opacity:.76;filter:grayscale(1) brightness(2.2)}
+.workstation-brand-row img[alt="Windows 11"]{filter:none;opacity:.88}
+.workstation-brand-caption{margin-left:auto;color:rgba(222,227,238,.4);font:8px ui-monospace,monospace;letter-spacing:.12em;text-align:right}
 @media(max-width:760px){
- .workstation-section{margin-top:54px}
- .workstation-frame{height:clamp(390px,112vw,520px);border-radius:21px}
- .workstation-explore{right:14px;top:14px;padding:11px 14px;font-size:9px}
+ .workstation-section{margin-top:56px}
+ .workstation-frame{height:clamp(390px,112vw,500px);border-radius:22px}
+ .workstation-explore{right:13px;top:13px;padding:11px 14px;font-size:9px}
  .workstation-caption{left:15px;right:15px;bottom:14px;display:grid;gap:4px;font-size:9px}
- .workstation-specs{inset:10px;grid-template-columns:1fr;grid-template-rows:minmax(190px,34vh) minmax(0,1fr);border-radius:23px;max-height:calc(100dvh - 20px)}
- .workstation-modal-visual{min-height:0;border-right:0;border-bottom:1px solid rgba(255,255,255,.09)}
- .workstation-modal-visual:after{left:17px;bottom:13px;font-size:8px}
- .workstation-spec-content{padding:24px 18px 22px;justify-content:flex-start}
- .workstation-specs-close{right:14px;top:14px;width:36px;height:36px}
- .workstation-specs-kicker{margin:0 48px 13px 0;font-size:9px}
- .workstation-specs h3{font-size:clamp(27px,7vw,36px);margin-bottom:10px}
- .workstation-specs p{font-size:13px;line-height:1.55;margin-bottom:18px}
- .workstation-spec-grid{gap:8px}
- .workstation-spec-grid>div{min-height:72px;padding:12px;border-radius:13px}
- .workstation-spec-grid small{font-size:8px;margin-bottom:8px}
- .workstation-spec-grid strong{font-size:12px}
+ .workstation-specs{padding:10px}
+ .workstation-glass{height:min(790px,calc(100dvh - 20px));grid-template-columns:1fr;grid-template-rows:minmax(190px,34dvh) minmax(0,1fr);border-radius:27px}
+ .workstation-modal-visual{min-height:0;border-right:0;border-bottom:1px solid rgba(255,255,255,.1)}
+ .workstation-modal-visual:before{inset:7px;border-radius:20px}
+ .workstation-modal-visual:after{left:16px;bottom:12px;font-size:7px}
+ .workstation-spec-content{padding:22px 17px 18px;justify-content:flex-start}
+ .workstation-specs-close{right:15px;top:14px;width:35px;height:35px}
+ .workstation-specs-kicker{margin:0 48px 11px 0;font-size:8px}
+ .workstation-specs h3{font-size:clamp(27px,7vw,35px);margin-bottom:9px;max-width:80%}
+ .workstation-specs p{font-size:12px;line-height:1.5;margin-bottom:15px}
+ .workstation-spec-grid{gap:7px}
+ .workstation-spec-grid>div{min-height:65px;padding:10px 11px;border-radius:13px}
+ .workstation-spec-grid small{font-size:7px;margin-bottom:7px}
+ .workstation-spec-grid strong{font-size:11px}
+ .workstation-brand-row{gap:13px;margin-top:15px;padding-top:13px}
+ .workstation-brand-row img{height:16px;max-width:45px}
+ .workstation-brand-caption{font-size:7px}
 }
 @media(max-width:390px){
- .workstation-specs{grid-template-rows:minmax(165px,29vh) minmax(0,1fr)}
- .workstation-spec-content{padding:19px 14px}
+ .workstation-glass{grid-template-rows:minmax(166px,28dvh) minmax(0,1fr)}
+ .workstation-spec-content{padding:18px 13px 15px}
+ .workstation-specs h3{font-size:26px}
+ .workstation-specs p{font-size:11px;margin-bottom:12px}
  .workstation-spec-grid{gap:6px}
- .workstation-spec-grid>div{min-height:66px;padding:10px}
- .workstation-spec-grid strong{font-size:11px}
+ .workstation-spec-grid>div{min-height:61px;padding:9px}
+ .workstation-spec-grid strong{font-size:10px}
 }
-@media(prefers-reduced-motion:reduce){.workstation-specs{animation:none}.workstation-explore,.workstation-spec-grid>div,.workstation-specs-close{transition:none}}
+@media(prefers-reduced-motion:reduce){.workstation-glass,.workstation-specs{animation:none}.workstation-explore,.workstation-spec-grid>div,.workstation-specs-close{transition:none}}
 </style>
 </head>
 <body>
@@ -567,21 +584,35 @@ footer{margin-top:52px;padding-top:14px;border-color:var(--line);font-size:11px;
 <section class="section workstation-section" id="workstation">
 <div class="section-head"><h2 class="section-title">What I work with</h2><span class="section-link">My setup ↗</span></div>
 <div class="workstation-frame" id="workstation-frame">
-<canvas id="pavilion-webgl" aria-label="Interactive 3D model of a silver HP Pavilion laptop"></canvas>
-<div class="workstation-fallback" id="workstation-fallback">Interactive 3D preview requires WebGL.</div>
-<button class="workstation-explore" id="workstation-explore" type="button">EXPLORE MY SETUP <span>↗</span></button>
-<div class="workstation-specs" id="workstation-specs" role="dialog" aria-modal="true" aria-label="HP Pavilion workstation specifications" hidden>
+<canvas id="pavilion-webgl" aria-label="Interactive silver HP Pavilion laptop model"></canvas>
+<div class="workstation-fallback" id="workstation-fallback">3D preview unavailable on this browser.</div>
+<button class="workstation-explore" id="workstation-explore" type="button">Explore my setup <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+<div class="workstation-specs" id="workstation-specs" role="dialog" aria-modal="true" aria-label="HP Pavilion workstation details" hidden>
+<div class="workstation-glass">
 <div class="workstation-modal-visual" id="workstation-modal-visual"></div>
 <div class="workstation-spec-content">
 <button class="workstation-specs-close" id="workstation-specs-close" type="button" aria-label="Close specifications">×</button>
-<div class="workstation-specs-kicker">WORKSTATION / 01</div><h3>HP Pavilion.<br>Built for my workflow.</h3>
-<p>A modified everyday machine for building software, experimenting and creating.</p>
+<div class="workstation-specs-kicker">My workstation &nbsp; / &nbsp; 01</div>
+<h3>HP Pavilion.<br>Made to build.</h3>
+<p>My everyday development machine, upgraded with more memory and fast NVMe storage.</p>
 <div class="workstation-spec-grid">
-<div><small>PROCESSOR</small><strong>Intel Core i3-10110U</strong></div><div><small>MEMORY</small><strong>20 GB DDR4</strong></div>
-<div><small>STORAGE</small><strong>1 TB NVMe SSD</strong></div><div><small>OPERATING SYSTEM</small><strong>Windows 11</strong></div>
-<div><small>GRAPHICS</small><strong>Intel UHD Graphics</strong></div><div><small>DEVICE</small><strong>HP Pavilion</strong></div>
-</div></div></div>
-<div class="workstation-caption"><span>HP Pavilion · Modified workstation</span><span>Drag to rotate · Tap to explore</span></div>
+<div><small>PROCESSOR</small><strong>Intel Core i3-10110U</strong></div>
+<div><small>MEMORY</small><strong>20 GB DDR4</strong></div>
+<div><small>STORAGE</small><strong>1 TB NVMe SSD</strong></div>
+<div><small>OPERATING SYSTEM</small><strong>Windows 11</strong></div>
+<div><small>GRAPHICS</small><strong>Intel UHD Graphics</strong></div>
+<div><small>DEVICE</small><strong>HP Pavilion</strong></div>
+</div>
+<div class="workstation-brand-row">
+<img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/hp.svg" alt="HP" loading="lazy">
+<img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/intel.svg" alt="Intel" loading="lazy">
+<img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/windows11.svg" alt="Windows 11" loading="lazy">
+<span class="workstation-brand-caption">HARDWARE / SOFTWARE</span>
+</div>
+</div>
+</div>
+</div>
+<div class="workstation-caption"><span>HP Pavilion · Modified workstation</span><span>Drag to rotate · Explore specs</span></div>
 </div>
 </section>
 <section class="section" id="projects">
@@ -855,84 +886,137 @@ document.addEventListener("keydown",function(event){
  if(event.key==="Escape"){lyricScreen.hidden=true;musicPanel.hidden=true;musicIsland.setAttribute("aria-expanded","false");if(lyricSyncTimer)clearInterval(lyricSyncTimer)}
 });
 
-// Self-contained WebGL laptop renderer. No iframe, Spline runtime or external 3D library.
+// Native WebGL laptop model with rounded aluminium edges and a detailed Windows desktop.
 (function(){
  const canvas=document.getElementById("pavilion-webgl");
  if(!canvas)return;
  const fallback=document.getElementById("workstation-fallback");
  let gl;
- try{gl=canvas.getContext("webgl",{alpha:true,antialias:true,powerPreference:"low-power"})}catch(error){gl=null}
- if(!gl){fallback.style.display="grid";fallback.textContent="3D preview unavailable on this browser.";return}
- const vs="attribute vec3 aPosition;attribute vec3 aNormal;uniform mat4 uMvp;uniform mat4 uModel;varying vec3 vNormal;varying vec3 vPos;void main(){vec4 p=uModel*vec4(aPosition,1.0);vPos=p.xyz;vNormal=normalize(mat3(uModel)*aNormal);gl_Position=uMvp*vec4(aPosition,1.0);}";
- const fs="precision mediump float;uniform vec3 uColor;varying vec3 vNormal;varying vec3 vPos;void main(){vec3 n=normalize(vNormal);vec3 l=normalize(vec3(-0.4,0.8,0.65));float d=max(dot(n,l),0.0);float rim=pow(1.0-max(dot(n,normalize(vec3(0.0,0.0,1.0))),0.0),2.0);vec3 c=uColor*(0.42+0.58*d)+vec3(0.12,0.16,0.23)*rim*0.45;gl_FragColor=vec4(c,1.0);}";
- function shader(type,src){const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh}
+ try{gl=canvas.getContext("webgl",{alpha:true,antialias:true,powerPreference:"high-performance"})}catch(error){gl=null}
+ if(!gl){fallback.style.display="grid";return}
+ const vertexSource="attribute vec3 aPosition;attribute vec3 aNormal;attribute vec3 aColor;uniform mat4 uViewProjection;varying vec3 vNormal;varying vec3 vColor;varying vec3 vWorld;void main(){vNormal=aNormal;vColor=aColor;vWorld=aPosition;gl_Position=uViewProjection*vec4(aPosition,1.0);}";
+ const fragmentSource="precision mediump float;varying vec3 vNormal;varying vec3 vColor;varying vec3 vWorld;void main(){vec3 n=normalize(vNormal);vec3 lightA=normalize(vec3(-0.45,0.85,0.58));vec3 lightB=normalize(vec3(0.7,0.2,0.5));float diffuse=max(dot(n,lightA),0.0);float fill=max(dot(n,lightB),0.0);vec3 viewDir=normalize(vec3(0.0,0.35,1.0));vec3 halfDir=normalize(lightA+viewDir);float spec=pow(max(dot(n,halfDir),0.0),34.0);float rim=pow(1.0-max(dot(n,viewDir),0.0),2.6);vec3 color=vColor*(0.38+0.52*diffuse+0.13*fill)+vec3(0.42,0.48,0.62)*spec*0.32+vec3(0.13,0.18,0.29)*rim*0.22;gl_FragColor=vec4(color,1.0);}";
+ function compile(type,source){const shader=gl.createShader(type);gl.shaderSource(shader,source);gl.compileShader(shader);if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(shader));return shader}
  let program;
- try{program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))}catch(e){fallback.style.display="grid";return}
+ try{program=gl.createProgram();gl.attachShader(program,compile(gl.VERTEX_SHADER,vertexSource));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fragmentSource));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program))}catch(error){fallback.style.display="grid";return}
  gl.useProgram(program);
- const verts=[];
- const faces=[
- [[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1],[0,0,1]],
- [[1,-1,-1],[-1,-1,-1],[-1,1,-1],[1,1,-1],[0,0,-1]],
- [[-1,1,1],[1,1,1],[1,1,-1],[-1,1,-1],[0,1,0]],
- [[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1],[0,-1,0]],
- [[1,-1,1],[1,-1,-1],[1,1,-1],[1,1,1],[1,0,0]],
- [[-1,-1,-1],[-1,-1,1],[-1,1,1],[-1,1,-1],[-1,0,0]]
- ];
- faces.forEach(f=>{[0,1,2,0,2,3].forEach(i=>verts.push(...f[i],...f[4]))});
- const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);
- const stride=24,pos=gl.getAttribLocation(program,"aPosition"),nor=gl.getAttribLocation(program,"aNormal");
- gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,3,gl.FLOAT,false,stride,0);
- gl.enableVertexAttribArray(nor);gl.vertexAttribPointer(nor,3,gl.FLOAT,false,stride,12);
- const uMvp=gl.getUniformLocation(program,"uMvp"),uModel=gl.getUniformLocation(program,"uModel"),uColor=gl.getUniformLocation(program,"uColor");
- const I=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
- function mul(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o}
- function perspective(f,asp,n,far){const t=1/Math.tan(f/2),nf=1/(n-far);return[t/asp,0,0,0,0,t,0,0,0,0,(far+n)*nf,-1,0,0,2*far*n*nf,0]}
- function look(eye,center,up){let z=norm(sub(eye,center)),x=norm(cross(up,z)),y=cross(z,x);return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1]}
- const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((v,x,i)=>v+x*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)};
- function transform(x,y,z,sx,sy,sz,rx=0,ry=0,rz=0){let m=I(),cx=Math.cos(rx),sxv=Math.sin(rx),cy=Math.cos(ry),syv=Math.sin(ry),cz=Math.cos(rz),szv=Math.sin(rz);m=mul(m,[1,0,0,0,0,cx,sxv,0,0,-sxv,cx,0,0,0,0,1]);m=mul(m,[cy,0,-syv,0,0,1,0,0,syv,0,cy,0,0,0,0,1]);m=mul(m,[cz,szv,0,0,-szv,cz,0,0,0,0,1,0,0,0,0,1]);m[0]*=sx;m[1]*=sx;m[2]*=sx;m[4]*=sy;m[5]*=sy;m[6]*=sy;m[8]*=sz;m[9]*=sz;m[10]*=sz;m[12]=x;m[13]=y;m[14]=z;return m}
- const laptopParts=[];
- function part(x,y,z,sx,sy,sz,color,rx=0,ry=0,rz=0){laptopParts.push({m:transform(x,y,z,sx,sy,sz,rx,ry,rz),c:color})}
- // Base and raised display, with a restrained metallic silver finish.
- part(0,-.12,0,2.45,.12,1.55,[.64,.68,.74]);
- part(0,-.005,.06,2.32,.025,1.42,[.76,.79,.84]);
- part(0,1.12,-1.36,2.42,1.52,.075,[.58,.62,.69],-.12,0,0);
- part(0,1.12,-1.275,2.27,1.36,.018,[.025,.045,.08],-.12,0,0);
- part(0,1.12,-1.245,2.14,1.22,.012,[.045,.105,.19],-.12,0,0);
- // Display logo accent and hinge barrels.
- part(0,1.12,-1.225,.36,.055,.012,[.56,.68,.86],-.12,0,0);
- part(-1.42,.08,-1.22,.52,.075,.075,[.36,.4,.46],0,0,0);
- part(1.42,.08,-1.22,.52,.075,.075,[.36,.4,.46],0,0,0);
- // Keyboard bed and individually modeled keycaps.
- part(0,.045,-.47,1.98,.025,.55,[.25,.28,.33]);
- for(let r=0;r<5;r++)for(let c=0;c<14;c++){const x=-1.82+c*.28,z=-.91+r*.205;part(x,.085,z,.105,.035,.073,[.12,.14,.18])}
- part(0,.085,.57,.65,.025,.39,[.68,.71,.76]);
- part(0,.096,.57,.59,.012,.33,[.56,.6,.66]);
- // Trackpad detail, front lip, and feet.
- part(0,.025,1.48,.44,.025,.035,[.45,.49,.55]);
- part(0,-.19,1.38,1.8,.035,.045,[.34,.37,.42]);
- const camera={yaw:-.55,pitch:.28,drag:false,lastX:0,lastY:0};
- let raf=0;
- function resize(){const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.6),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}}
- function draw(){resize();const w=canvas.width,h=canvas.height;gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
- const radius=7.6,eye=[Math.sin(camera.yaw)*radius,2.7+Math.sin(camera.pitch)*1.5,Math.cos(camera.yaw)*radius],view=look(eye,[0,.3,0],[0,1,0]),proj=perspective(Math.PI/4,w/h,.1,40),vp=mul(proj,view);
- laptopParts.forEach(p=>{gl.uniformMatrix4fv(uModel,false,new Float32Array(p.m));gl.uniformMatrix4fv(uMvp,false,new Float32Array(mul(vp,p.m)));gl.uniform3fv(uColor,new Float32Array(p.c));gl.drawArrays(gl.TRIANGLES,0,36)});
+ const data=[];
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const normalize=v=>{const length=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/length,v[1]/length,v[2]/length]};
+ function rotateX(v,angle){const c=Math.cos(angle),s=Math.sin(angle);return[v[0],v[1]*c-v[2]*s,v[1]*s+v[2]*c]}
+ function roundedBox(cx,cy,cz,width,height,depth,radius,color,rx=0,segments=4){
+  const half=[width/2,height/2,depth/2],round=clamp(radius,.001,Math.min(...half)*.45);
+  const faces=[
+   {axis:0,sign:1,u:1,v:2},{axis:0,sign:-1,u:1,v:2},
+   {axis:1,sign:1,u:0,v:2},{axis:1,sign:-1,u:0,v:2},
+   {axis:2,sign:1,u:0,v:1},{axis:2,sign:-1,u:0,v:1}
+  ];
+  function vertex(face,u,v){
+   const raw=[0,0,0];raw[face.axis]=face.sign*half[face.axis];raw[face.u]=(u*2-1)*half[face.u];raw[face.v]=(v*2-1)*half[face.v];
+   const core=raw.map((value,index)=>clamp(value,-half[index]+round,half[index]-round));
+   const normal=normalize(raw.map((value,index)=>value-core[index]));
+   const point=core.map((value,index)=>value+normal[index]*round);
+   const p=rotateX(point,rx),n=rotateX(normal,rx);
+   return[[p[0]+cx,p[1]+cy,p[2]+cz],n];
+  }
+  function push(v){data.push(v[0][0],v[0][1],v[0][2],v[1][0],v[1][1],v[1][2],color[0],color[1],color[2])}
+  for(const face of faces){
+   for(let y=0;y<segments;y++)for(let x=0;x<segments;x++){
+    const u0=x/segments,u1=(x+1)/segments,v0=y/segments,v1=(y+1)/segments;
+    const p00=vertex(face,u0,v0),p10=vertex(face,u1,v0),p11=vertex(face,u1,v1),p01=vertex(face,u0,v1);
+    [p00,p10,p11,p00,p11,p01].forEach(push);
+   }
+  }
  }
- function loop(){draw();raf=requestAnimationFrame(loop)}
- canvas.addEventListener("pointerdown",e=>{camera.drag=true;camera.lastX=e.clientX;camera.lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
- canvas.addEventListener("pointermove",e=>{if(!camera.drag)return;camera.yaw-=(e.clientX-camera.lastX)*.009;camera.pitch=Math.max(-.15,Math.min(.8,camera.pitch+(e.clientY-camera.lastY)*.006));camera.lastX=e.clientX;camera.lastY=e.clientY});
+ const silver=[.63,.68,.75],silverLight=[.76,.8,.87],edge=[.38,.43,.51],black=[.035,.045,.065],key=[.105,.12,.15],keyTop=[.16,.18,.22],screen=[.018,.035,.065],blue=[.075,.32,.96];
+ function box(x,y,z,w,h,d,c,r=.06,rx=0,segments=4){roundedBox(x,y,z,w,h,d,r,c,rx,segments)}
+ // Thin lower shell, upper deck and polished rim.
+ box(0,0,0,5.22,.24,3.42,silver,.16);
+ box(0,.125,.025,5.08,.025,3.29,silverLight,.09);
+ box(0,-.128,0,5.05,.045,3.25,edge,.06);
+ // Keyboard inset and individual rounded keycaps.
+ box(0,.156,-.68,4.42,.035,1.34,[.23,.26,.31],.12);
+ for(let row=0;row<5;row++){
+  for(let col=0;col<14;col++){
+   if(row===4&&col>=4&&col<=9)continue;
+   const x=-1.98+col*.305,z=-1.18+row*.235;
+   const wide=(col===0||col===13)? .25:.245;
+   box(x,.205,z,wide,.075,.17,key,.035,0,3);
+   box(x,.244,z,wide-.035,.012,.132,keyTop,.018,0,2);
+  }
+ }
+ // Wide modifier keys and spacebar.
+ box(0,.205,-.24,1.62,.075,.17,key,.035,0,3);
+ box(0,.244,-.24,1.55,.012,.13,keyTop,.018,0,2);
+ // Trackpad, precision bevel and shallow inner surface.
+ box(0,.16,.96,1.36,.035,.78,edge,.12);
+ box(0,.183,.96,1.31,.018,.73,silverLight,.105);
+ box(0,.197,.96,1.1,.008,.59,[.69,.73,.8],.08);
+ // Speaker perforations on both sides of the keyboard well.
+ for(let side of [-1,1])for(let i=0;i<16;i++){
+  const z=-1.18+i*.061;
+  box(side*2.34,.158,z,.032,.012,.023,[.3,.34,.4],.01,0,2);
+ }
+ // Front lip, hinge mounts and two metal hinge barrels.
+ box(0,-.015,1.69,4.45,.075,.12,[.48,.53,.6],.035);
+ for(const x of [-1.55,1.55]){
+  box(x,.19,-1.59,.92,.17,.2,[.43,.48,.56],.07);
+  box(x,.23,-1.61,.72,.13,.15,[.65,.69,.76],.06);
+ }
+ // Display lid: thin aluminium back, dark bezel and glass screen surface.
+ const lidAngle=-.12,lidY=1.79,lidZ=-1.58;
+ box(0,lidY,lidZ,5.18,3.42,.16,[.61,.66,.74],.16,lidAngle);
+ box(0,lidY,lidZ+.095,5.02,3.26,.045,[.045,.052,.067],.085,lidAngle);
+ box(0,lidY,lidZ+.124,4.83,3.06,.018,screen,.05,lidAngle);
+ // Windows 11-style display details, drawn as actual geometry.
+ box(0,lidY-.97,lidZ+.143,4.62,.12,.012,[.045,.063,.095],.035,lidAngle,3);
+ box(-1.63,lidY-.97,lidZ+.154,.62,.075,.014,[.09,.12,.18],.025,lidAngle,3);
+ for(let row=0;row<2;row++)for(let col=0;col<2;col++)
+  box(.02+col*.13,lidY+.12+row*.13,lidZ+.153,.105,.105,.018,blue,.018,lidAngle,3);
+ for(let i=0;i<5;i++){
+  const y=lidY+.94-i*.28;
+  box(2.12,y,lidZ+.153,.12,.12,.018,[.11+i*.025,.28+i*.02,.62+i*.025],.02,lidAngle,3);
+  box(1.88,y,lidZ+.153,.13,.025,.018,[.35,.4,.5],.012,lidAngle,2);
+ }
+ box(0,lidY-1.48,lidZ+.153,.11,.035,.016,[.45,.49,.56],.015,lidAngle,3);
+ // Camera and tiny status LED at the upper bezel.
+ box(0,lidY+1.56,lidZ+.15,.075,.045,.014,[.018,.022,.03],.02,lidAngle,3);
+ box(.13,lidY+1.56,lidZ+.15,.025,.025,.014,[.22,.3,.42],.012,lidAngle,3);
+ // Create one compact vertex buffer, keeping draw calls low for mobile GPUs.
+ const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
+ const stride=36,position=gl.getAttribLocation(program,"aPosition"),normal=gl.getAttribLocation(program,"aNormal"),color=gl.getAttribLocation(program,"aColor");
+ gl.enableVertexAttribArray(position);gl.vertexAttribPointer(position,3,gl.FLOAT,false,stride,0);
+ gl.enableVertexAttribArray(normal);gl.vertexAttribPointer(normal,3,gl.FLOAT,false,stride,12);
+ gl.enableVertexAttribArray(color);gl.vertexAttribPointer(color,3,gl.FLOAT,false,stride,24);
+ const uVP=gl.getUniformLocation(program,"uViewProjection");
+ function multiply(a,b){const out=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)out[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return out}
+ function perspective(fov,aspect,near,far){const t=1/Math.tan(fov/2),nf=1/(near-far);return[t/aspect,0,0,0,0,t,0,0,0,0,(far+near)*nf,-1,0,0,2*far*near*nf,0]}
+ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ function lookAt(eye,target,up){const z=normalize([eye[0]-target[0],eye[1]-target[1],eye[2]-target[2]]),x=normalize(cross(up,z)),y=cross(z,x);return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1]}
+ const camera={yaw:-.58,pitch:.25,drag:false,lastX:0,lastY:0};
+ let raf=0,paused=false,lastFrame=0;
+ function resize(){const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.45),width=Math.max(1,Math.round(rect.width*dpr)),height=Math.max(1,Math.round(rect.height*dpr));if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;gl.viewport(0,0,width,height)}}
+ function draw(time){resize();const width=canvas.width,height=canvas.height,aspect=width/height;gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const radius=aspect<.82?9.8:8.25,target=[0,1.53,0],eye=[Math.sin(camera.yaw)*radius,target[1]+Math.sin(camera.pitch)*radius,Math.cos(camera.yaw)*radius];
+  const vp=multiply(perspective(42*Math.PI/180,aspect,.1,50),lookAt(eye,target,[0,1,0]));
+  gl.uniformMatrix4fv(uVP,false,new Float32Array(vp));gl.drawArrays(gl.TRIANGLES,0,data.length/9);
+ }
+ function loop(time){if(paused)return;if(!camera.drag)camera.yaw+=.000018*(time-(lastFrame||time));lastFrame=time;draw(time);raf=requestAnimationFrame(loop)}
+ function start(){if(raf)cancelAnimationFrame(raf);paused=false;lastFrame=0;raf=requestAnimationFrame(loop)}
+ function stop(){paused=true;cancelAnimationFrame(raf);raf=0}
+ canvas.addEventListener("pointerdown",event=>{camera.drag=true;camera.lastX=event.clientX;camera.lastY=event.clientY;try{canvas.setPointerCapture(event.pointerId)}catch(error){}});
+ canvas.addEventListener("pointermove",event=>{if(!camera.drag)return;camera.yaw-=(event.clientX-camera.lastX)*.008;camera.pitch=clamp(camera.pitch+(event.clientY-camera.lastY)*.006,-.12,.72);camera.lastX=event.clientX;camera.lastY=event.clientY});
  canvas.addEventListener("pointerup",()=>camera.drag=false);canvas.addEventListener("pointercancel",()=>camera.drag=false);
- const specs=document.getElementById("workstation-specs");
- const modalVisual=document.getElementById("workstation-modal-visual");
- const frame=document.getElementById("workstation-frame");
- const openSpecs=()=>{document.body.appendChild(specs);modalVisual.appendChild(canvas);specs.hidden=false;document.body.style.overflow="hidden";resize()};
- const closeSpecs=()=>{frame.insertBefore(canvas,document.getElementById("workstation-fallback"));specs.hidden=true;frame.appendChild(specs);document.body.style.overflow="";resize()};
+ const specs=document.getElementById("workstation-specs"),modalVisual=document.getElementById("workstation-modal-visual"),frame=document.getElementById("workstation-frame");
+ const openSpecs=()=>{document.body.appendChild(specs);modalVisual.appendChild(canvas);specs.hidden=false;document.body.style.overflow="hidden";resize();start()};
+ const closeSpecs=()=>{frame.insertBefore(canvas,document.getElementById("workstation-fallback"));specs.hidden=true;frame.appendChild(specs);document.body.style.overflow="";resize();start()};
  document.getElementById("workstation-explore").addEventListener("click",openSpecs);
  document.getElementById("workstation-specs-close").addEventListener("click",closeSpecs);
- specs.addEventListener("click",e=>{if(e.target===specs)closeSpecs()});
- document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!specs.hidden)closeSpecs()});
- document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(raf)}else{cancelAnimationFrame(raf);loop()}});
+ specs.addEventListener("click",event=>{if(event.target===specs)closeSpecs()});
+ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!specs.hidden)closeSpecs()});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start()});
  if("ResizeObserver"in window)new ResizeObserver(resize).observe(canvas);
- loop();
+ start();
 })();
 
 renderModes();renderMusicTrack();
