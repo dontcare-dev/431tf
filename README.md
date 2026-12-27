@@ -24,13 +24,16 @@ Do not commit secrets. The site fails closed if `AETHER_WAF_SECRET` is missing o
 
 These counters are keyed by client IP. Shared networks can therefore share a quota; the asset budget is deliberately higher to reduce false positives from normal page loads.
 
-## Vercel edge protection — dashboard action still required
+## Vercel edge protection
 
-In Vercel, open project **431tf → Firewall**:
+`vercel.json` now includes two edge WAF rules before the Rust rewrite:
 
-- Start Bot Protection in **Log** mode and inspect false positives before enabling **Challenge**.
-- Add edge rate-limit rules for `/`, `/api/*`, `/assets/*` and `/_gate/verify`; keep verification most restrictive and assets more generous.
-- Enable available managed rules and DDoS mitigation, then review and publish.
+- Deny direct probes for common private/configuration paths such as `.git`, `.env`, `.aws`, WordPress admin, phpMyAdmin and actuator endpoints.
+- Challenge obvious command-line/scraper User-Agent strings (`curl`, `wget`, `python-requests`, `scrapy`, `httpx`, `aiohttp`) rather than rejecting them outright. Normal browser traffic does not match this rule.
+
+Vercel's `vercel.json` WAF route configuration supports `challenge` and `deny`; dashboard-only actions such as `log`, `bypass` and `redirect` are not supported in that file. Review the deployment's Firewall traffic after publishing and tune any false positives. See [Vercel WAF custom rules](https://vercel.com/docs/security/vercel-waf/custom-rules).
+
+Still configure Vercel Firewall in the project dashboard for managed rules, platform DDoS controls, bot visibility and route-specific edge rate limits. Start custom dashboard rules in **Log** mode, observe traffic, then move suitable rules to **Challenge** or **Deny**. Keep asset budgets more generous than API and verification limits.
 
 Connect Upstash Redis to the Vercel project and add both Redis REST variables to the Production environment (and Preview/Development if used). Redeploy after configuring them. Until then, distributed counters and globally shared replay prevention are not active.
 
