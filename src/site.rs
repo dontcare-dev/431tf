@@ -82,7 +82,7 @@ header{display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,auto) minmax
 .music-panel-track{min-width:0;display:flex;flex-direction:column;gap:3px;font:600 12px Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .music-panel-artist{font:11px Arial,sans-serif;color:rgba(255,255,255,.5)}
 .youtube-frame{width:100%;height:200px;overflow:hidden;border-radius:13px;background:#050505;box-shadow:0 8px 25px rgba(0,0,0,.35)}
-.youtube-frame iframe,#youtube-player{width:100%;height:200px;border:0;display:block}
+.youtube-frame iframe,#youtube-player{width:100%!important;max-width:100%;height:200px;border:0;display:block}
 .music-controls{display:flex;align-items:center;justify-content:center;gap:12px;padding:13px 0 11px}
 .music-btn{width:38px;height:38px;display:grid;place-items:center;flex:0 0 38px;border-radius:50%;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.065);color:#f7f7fa;cursor:pointer;transition:background .16s,border-color .16s,transform .16s;position:relative}
 .music-btn svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -221,7 +221,7 @@ header{display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,auto) minmax
 <a class="lyrics-provider-link" id="lyrics-provider-link" href="https://www.musixmatch.com/" target="_blank" rel="noopener noreferrer">Find lyrics <svg viewBox="0 0 24 24"><path d="M14 3h7v7M10 14 21 3M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg></a>
 </div>
 </div>
-<div class="lyrics-bottom"><span class="lyrics-note">Lyrics open in a separate tab.</span><span class="lyrics-note">Playback stays synced.</span></div>
+<div class="lyrics-bottom"><span class="lyrics-note">Lyrics open in a separate tab.</span><span class="lyrics-note">Playback pauses in this view.</span></div>
 </div>
 
 <script>
@@ -371,11 +371,11 @@ document.getElementById("music-previous").addEventListener("click",function(){
 document.getElementById("music-repeat").addEventListener("click",function(){repeatMode=(repeatMode+1)%3;renderModes()});
 document.getElementById("music-shuffle").addEventListener("click",function(){shuffleEnabled=!shuffleEnabled;renderModes()});
 document.getElementById("lyrics-open").addEventListener("click",function(event){
- event.preventDefault();lyricScreen.hidden=false;musicPanel.hidden=true;musicIsland.setAttribute("aria-expanded","false");
+ event.preventDefault();if(musicPlaying)pauseCurrent();lyricScreen.hidden=false;musicPanel.hidden=true;musicIsland.setAttribute("aria-expanded","false");
 });
 document.getElementById("lyrics-close").addEventListener("click",function(){lyricScreen.hidden=true});
 document.addEventListener("keydown",function(event){
- if(event.key==="Escape"){lyricScreen.hidden=true;musicPanel.hidden=true;musicIsland.setAttribute("aria-expanded","false")}
+ if(event.key==="Escape"){if(musicPlaying)pauseCurrent();lyricScreen.hidden=true;musicPanel.hidden=true;musicIsland.setAttribute("aria-expanded","false")}
 });
 renderModes();renderMusicTrack();
 
