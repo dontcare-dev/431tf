@@ -10,6 +10,7 @@ use axum::{
     Json, Router,
 };
 use serde::Deserialize;
+use sha2::{Digest, Sha256};
 use std::time::Duration;
 use tower::ServiceBuilder;
 use vercel_runtime::{axum::VercelLayer, Error};
@@ -52,6 +53,10 @@ async fn challenge_verify(headers: HeaderMap, Json(payload): Json<VerifyPayload>
         return (StatusCode::FORBIDDEN, "Challenge failed").into_response();
     }
 
+    if !consume_challenge_once(&payload.token).await {
+        return (StatusCode::FORBIDDEN, "Challenge expired or already used").into_response();
+    }
+
     let secure = headers.get("x-forwarded-proto").and_then(|v| v.to_str().ok())
         .map(|v| v.eq_ignore_ascii_case("https")).unwrap_or(true);
     let mut response = StatusCode::NO_CONTENT.into_response();
@@ -65,6 +70,37 @@ async fn challenge_verify(headers: HeaderMap, Json(payload): Json<VerifyPayload>
     response
 }
 
+async fn redis_command(command: serde_json::Value) -> Result<serde_json::Value, ()> {
+    let url = std::env::var("UPSTASH_REDIS_REST_URL").map_err(|_| ())?;
+    let token = std::env::var("UPSTASH_REDIS_REST_TOKEN").map_err(|_| ())?;
+    if url.trim().is_empty() || token.trim().is_empty() { return Err(()); }
+    let response = reqwest::Client::new().post(url.trim_end_matches('/')).bearer_auth(token)
+        .json(&command).timeout(Duration::from_secs(2)).send().await.map_err(|_| ())?;
+    if !response.status().is_success() { return Err(()); }
+    response.json::<serde_json::Value>().await.map_err(|_| ())
+}
+
+async fn consume_challenge_once(token: &str) -> bool {
+    let digest = Sha256::digest(token.as_bytes());
+    let key = format!("aether:waf:replay:{:x}", digest);
+    match redis_command(serde_json::json!(["SET", key, "1", "NX", "EX", 300])).await {
+        Ok(value) => value.get("result").and_then(|v| v.as_str()) == Some("OK"),
+        Err(_) => false,
+    }
+}
+
+async fn distributed_rate_limit(ip: std::net::IpAddr, path: &str) -> Result<bool, ()> {
+    let (group, limit, window) = if path == "/_gate/verify" { ("verify", 5u32, 60u32) }
+        else if path.starts_with("/api/") { ("api", 20, 60) }
+        else if path.starts_with("/assets/") { ("assets", 120, 60) }
+        else { ("page", 30, 60) };
+    let ip_digest = Sha256::digest(ip.to_string().as_bytes());
+    let key = format!("aether:waf:rate:{:x}:{}", ip_digest, group);
+    let script = "local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],ARGV[1]) end; return n";
+    let result = redis_command(serde_json::json!(["EVAL", script, "1", key, window.to_string()])).await?;
+    let count = result.get("result").and_then(|v| v.as_u64()).ok_or(())?;
+    Ok(count <= limit as u64)
+}
 async fn lastfm() -> Response {
     let api_key = match std::env::var("LASTFM_API_KEY") {
         Ok(value) if !value.trim().is_empty() => value,
@@ -238,9 +274,14 @@ async fn waf_middleware(State(state): State<AppState>, req: Request<Body>, next:
     } else if req.headers().get(header::CONTENT_LENGTH).and_then(|v| v.to_str().ok())
         .and_then(|v| v.parse::<u64>().ok()).is_some_and(|length| length > 2048) {
         Some((StatusCode::PAYLOAD_TOO_LARGE, "Request too large", None))
-    } else if !state.waf.allow_request(ip, path) {
-        Some((StatusCode::TOO_MANY_REQUESTS, "Too many requests", None))
-    } else { None };
+    } else {
+        let rate_allowed = match (std::env::var("UPSTASH_REDIS_REST_URL"), std::env::var("UPSTASH_REDIS_REST_TOKEN")) {
+            (Ok(url), Ok(token)) if !url.trim().is_empty() && !token.trim().is_empty() =>
+                distributed_rate_limit(ip, path).await.unwrap_or(false),
+            _ => state.waf.allow_request(ip, path),
+        };
+        if rate_allowed { None } else { Some((StatusCode::TOO_MANY_REQUESTS, "Too many requests", None)) }
+    };
 
     if let Some((status, message, allow)) = rejection {
         let mut response = (status, message).into_response();
