@@ -470,6 +470,28 @@ footer{margin-top:52px;padding-top:14px;border-color:var(--line);font-size:11px;
 .lyrics-stage.loading .lyrics-lines,.lyrics-stage.empty .lyrics-lines{display:none}
 @media(max-width:600px){.lyrics-lines{gap:20px;padding:17vh 0}.lyric-line{font-size:clamp(24px,7vw,36px)}.lyrics-stage{padding-top:14px;padding-bottom:14px}}
 
+
+/* Clean workstation details: brand color, no editorial labels */
+.workstation-specs-kicker,.workstation-brand-row,.workstation-brand-caption{display:none!important}
+.workstation-spec-content{justify-content:center}
+.workstation-specs h3{margin-bottom:10px;font-size:clamp(34px,4vw,48px);letter-spacing:-.065em}
+.workstation-specs p{margin-bottom:22px;font-size:14px;color:rgba(232,237,247,.72)}
+.workstation-spec-grid{gap:10px}
+.workstation-spec-grid>.spec-item{display:flex;align-items:center;gap:12px;min-height:82px;padding:13px;border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px rgba(255,255,255,.1),0 8px 24px rgba(0,0,0,.12)}
+.spec-item>div{min-width:0}
+.workstation-spec-grid .spec-item small{margin:0 0 7px;font-size:8px;letter-spacing:.14em;color:rgba(225,232,244,.52)}
+.workstation-spec-grid .spec-item strong{font-size:13px;line-height:1.35}
+.spec-icon{width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;border-radius:11px;font:700 16px/1 Arial,sans-serif}
+.spec-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.intel-mark{background:#0877c9;color:#fff;font-style:italic;border-radius:50%;font-size:20px;letter-spacing:-.1em;padding-right:3px}
+.ram-mark{background:rgba(155,116,255,.18);color:#b89aff;border:1px solid rgba(176,145,255,.28)}
+.drive-mark{background:rgba(38,190,151,.15);color:#42d6ad;border:1px solid rgba(64,220,176,.25)}
+.windows-mark{background:#087de1;color:white}
+.hp-mark{background:#e8edf5;color:#0877bd;font-size:17px;font-weight:800;letter-spacing:-.08em}
+.workstation-modal-visual:after{content:"HP PAVILION";letter-spacing:.2em}
+.workstation-caption{font-size:10px;letter-spacing:.13em}
+@media(max-width:600px){.workstation-spec-content{padding:22px 17px 18px}.workstation-specs h3{font-size:30px;max-width:none}.workstation-spec-grid>.spec-item{min-height:67px;padding:10px}.spec-icon{width:30px;height:30px;flex-basis:30px}.workstation-spec-grid .spec-item strong{font-size:11px}}
+
 /* Refined workstation showcase — proper layered liquid glass */
 .workstation-section{margin-top:76px}
 .workstation-frame{position:relative;isolation:isolate;width:100%;height:clamp(430px,54vw,610px);overflow:hidden;border:1px solid rgba(255,255,255,.115);border-radius:28px;background:radial-gradient(ellipse at 50% 42%,rgba(63,76,101,.22) 0%,rgba(19,23,32,.75) 38%,#090b10 78%);box-shadow:0 26px 90px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.06);contain:layout paint}
@@ -586,33 +608,27 @@ footer{margin-top:52px;padding-top:14px;border-color:var(--line);font-size:11px;
 <div class="workstation-frame" id="workstation-frame">
 <canvas id="pavilion-webgl" aria-label="Interactive silver HP Pavilion laptop model"></canvas>
 <div class="workstation-fallback" id="workstation-fallback">3D preview unavailable on this browser.</div>
-<button class="workstation-explore" id="workstation-explore" type="button">Explore my setup <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+<button class="workstation-explore" id="workstation-explore" type="button">View specs <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
 <div class="workstation-specs" id="workstation-specs" role="dialog" aria-modal="true" aria-label="HP Pavilion workstation details" hidden>
 <div class="workstation-glass">
 <div class="workstation-modal-visual" id="workstation-modal-visual"></div>
 <div class="workstation-spec-content">
 <button class="workstation-specs-close" id="workstation-specs-close" type="button" aria-label="Close specifications">×</button>
-<div class="workstation-specs-kicker">My workstation &nbsp; / &nbsp; 01</div>
-<h3>HP Pavilion.<br>Made to build.</h3>
-<p>My everyday development machine, upgraded with more memory and fast NVMe storage.</p>
+<h3>HP Pavilion</h3>
+<p>My everyday laptop for development.</p>
 <div class="workstation-spec-grid">
-<div><small>PROCESSOR</small><strong>Intel Core i3-10110U</strong></div>
-<div><small>MEMORY</small><strong>20 GB DDR4</strong></div>
-<div><small>STORAGE</small><strong>1 TB NVMe SSD</strong></div>
-<div><small>OPERATING SYSTEM</small><strong>Windows 11</strong></div>
-<div><small>GRAPHICS</small><strong>Intel UHD Graphics</strong></div>
-<div><small>DEVICE</small><strong>HP Pavilion</strong></div>
+<div class="spec-item"><span class="spec-icon intel-mark">i</span><div><small>PROCESSOR</small><strong>Intel Core i3-10110U</strong></div></div>
+<div class="spec-item"><span class="spec-icon ram-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="11" rx="2"/><path d="M7 9h2v4H7zm4 0h2v4h-2zm4 0h2v4h-2zM6 17v2m4-2v2m4-2v2m4-2v2"/></svg></span><div><small>MEMORY</small><strong>20 GB DDR4</strong></div></div>
+<div class="spec-item"><span class="spec-icon drive-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 8h10M7 12h6m4 4h.01"/></svg></span><div><small>SSD</small><strong>1 TB SSD</strong></div></div>
+<div class="spec-item"><span class="spec-icon windows-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.1 10.7 4v7.8H2zm9.7-1.2L22 2.5v9.3h-10.3zM2 12.8h8.7v7.8L2 19.4zm9.7 0H22v9.3l-10.3-1.4z"/></svg></span><div><small>OS</small><strong>Windows 11</strong></div></div>
+<div class="spec-item"><span class="spec-icon intel-mark">i</span><div><small>GRAPHICS</small><strong>Intel UHD Graphics</strong></div></div>
+<div class="spec-item"><span class="spec-icon hp-mark">hp</span><div><small>LAPTOP</small><strong>HP Pavilion</strong></div></div>
 </div>
-<div class="workstation-brand-row">
-<img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/hp.svg" alt="HP" loading="lazy">
-<img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/intel.svg" alt="Intel" loading="lazy">
-<img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/windows11.svg" alt="Windows 11" loading="lazy">
-<span class="workstation-brand-caption">HARDWARE / SOFTWARE</span>
+
 </div>
 </div>
 </div>
-</div>
-<div class="workstation-caption"><span>HP Pavilion · Modified workstation</span><span>Drag to rotate · Explore specs</span></div>
+<div class="workstation-caption"><span>HP Pavilion</span><span>Drag to rotate</span></div>
 </div>
 </section>
 <section class="section" id="projects">
@@ -997,7 +1013,7 @@ document.addEventListener("keydown",function(event){
  let raf=0,paused=false,lastFrame=0;
  function resize(){const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.45),width=Math.max(1,Math.round(rect.width*dpr)),height=Math.max(1,Math.round(rect.height*dpr));if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;gl.viewport(0,0,width,height)}}
  function draw(time){resize();const width=canvas.width,height=canvas.height,aspect=width/height;gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  const radius=aspect<.82?9.8:8.25,target=[0,1.53,0],eye=[Math.sin(camera.yaw)*radius,target[1]+Math.sin(camera.pitch)*radius,Math.cos(camera.yaw)*radius];
+  const radius=aspect<.82?8.2:6.8,target=[0,1.48,0],eye=[Math.sin(camera.yaw)*radius,target[1]+Math.sin(camera.pitch)*radius,Math.cos(camera.yaw)*radius];
   const vp=multiply(perspective(42*Math.PI/180,aspect,.1,50),lookAt(eye,target,[0,1,0]));
   gl.uniformMatrix4fv(uVP,false,new Float32Array(vp));gl.drawArrays(gl.TRIANGLES,0,data.length/9);
  }
