@@ -911,7 +911,7 @@ document.addEventListener("keydown",function(event){
  try{gl=canvas.getContext("webgl",{alpha:true,antialias:true,powerPreference:"high-performance"})}catch(error){gl=null}
  if(!gl){fallback.style.display="grid";return}
  const vertexSource="attribute vec3 aPosition;attribute vec3 aNormal;attribute vec3 aColor;uniform mat4 uViewProjection;varying vec3 vNormal;varying vec3 vColor;varying vec3 vWorld;void main(){vNormal=aNormal;vColor=aColor;vWorld=aPosition;gl_Position=uViewProjection*vec4(aPosition,1.0);}";
- const fragmentSource="precision mediump float;varying vec3 vNormal;varying vec3 vColor;varying vec3 vWorld;void main(){vec3 n=normalize(vNormal);vec3 lightA=normalize(vec3(-0.45,0.85,0.58));vec3 lightB=normalize(vec3(0.7,0.2,0.5));float diffuse=max(dot(n,lightA),0.0);float fill=max(dot(n,lightB),0.0);vec3 viewDir=normalize(vec3(0.0,0.35,1.0));vec3 halfDir=normalize(lightA+viewDir);float spec=pow(max(dot(n,halfDir),0.0),34.0);float rim=pow(1.0-max(dot(n,viewDir),0.0),2.6);vec3 color=vColor*(0.38+0.52*diffuse+0.13*fill)+vec3(0.42,0.48,0.62)*spec*0.32+vec3(0.13,0.18,0.29)*rim*0.22;gl_FragColor=vec4(color,1.0);}";
+ const fragmentSource="precision mediump float;varying vec3 vNormal;varying vec3 vColor;varying vec3 vWorld;void main(){vec3 n=normalize(vNormal);vec3 viewDir=normalize(vec3(0.0,0.32,1.0));vec3 key=normalize(vec3(-0.48,0.82,0.56));vec3 fill=normalize(vec3(0.72,0.24,0.42));vec3 rimLight=normalize(vec3(0.12,0.36,-0.92));float ndl=max(dot(n,key),0.0);float fillLight=max(dot(n,fill),0.0);float rim=pow(1.0-max(dot(n,viewDir),0.0),2.4);vec3 halfA=normalize(key+viewDir);vec3 halfB=normalize(rimLight+viewDir);float rough=.28;float spec=pow(max(dot(n,halfA),0.0),mix(72.0,18.0,rough));float studio=pow(max(dot(n,halfB),0.0),24.0);float brush=sin(vWorld.z*420.0+vWorld.x*18.0)*.012;float ambientOcclusion=mix(.78,1.0,smoothstep(-.18,.9,vWorld.y));vec3 base=vColor+vec3(brush);vec3 color=base*(.27+.62*ndl+.22*fillLight)*ambientOcclusion+vec3(.72,.79,.94)*spec*.42+vec3(.52,.65,.88)*studio*.19+vec3(.22,.3,.48)*rim*.2;float glass=step(.045,vColor.b-vColor.r)*step(.04,vColor.b-vColor.g);float reflection=pow(max(dot(reflect(-key,n),viewDir),0.0),7.0);color=mix(color,color+vec3(.38,.48,.68)*reflection*.24,glass);gl_FragColor=vec4(color,1.0);}";
  function compile(type,source){const shader=gl.createShader(type);gl.shaderSource(shader,source);gl.compileShader(shader);if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(shader));return shader}
  let program;
  try{program=gl.createProgram();gl.attachShader(program,compile(gl.VERTEX_SHADER,vertexSource));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fragmentSource));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program))}catch(error){fallback.style.display="grid";return}
@@ -968,22 +968,58 @@ document.addEventListener("keydown",function(event){
  box(0,.16,.96,1.36,.035,.78,edge,.12);
  box(0,.183,.96,1.31,.018,.73,silverLight,.105);
  box(0,.197,.96,1.1,.008,.59,[.69,.73,.8],.08);
+ // Glass trackpad topcoat and fine perimeter glint.
+ box(0,.204,.96,1.04,.004,.55,[.79,.82,.88],.07);
+ box(0,.207,.665,1.0,.003,.008,[.91,.94,.99],.004,0,2);
+
  // Speaker perforations on both sides of the keyboard well.
  for(let side of [-1,1])for(let i=0;i<16;i++){
   const z=-1.18+i*.061;
   box(side*2.34,.158,z,.032,.012,.023,[.3,.34,.4],.01,0,2);
  }
+ // Keyboard perimeter light-guide and restrained per-key backlight.
+ box(0,.177,-.68,4.48,.012,1.38,[.10,.17,.30],.13);
+ for(let row=0;row<5;row++)for(let col=0;col<14;col++){
+  if(row===4&&col>=4&&col<=9)continue;
+  const x=-1.98+col*.305,z=-1.18+row*.235;
+  box(x,.252,z,.12,.006,.012,[.18,.34,.62],.006,0,2);
+ }
+ // Precision-cut side I/O: recessed dark apertures with metallic inner lips.
+ for(let side of [-1,1]){
+  box(side*2.615,-.005,-.92,.018,.105,.34,[.12,.15,.2],.018);
+  box(side*2.615,-.005,-.36,.018,.075,.2,[.10,.13,.18],.018);
+  box(side*2.615,-.005,.12,.018,.085,.26,[.12,.15,.2],.018);
+  box(side*2.615,-.005,.72,.018,.065,.14,[.10,.13,.18],.015);
+  // Fine speaker grille perforations near the hinge.
+  for(let i=0;i<18;i++)box(side*2.39,.158,-1.26+i*.055,.022,.01,.012,[.22,.27,.35],.005,0,2);
+ }
+ // Bottom intake slots, rubber isolation feet and recessed service seams.
+ for(let row=0;row<3;row++)for(let col=0;col<17;col++)
+  box(-1.75+col*.218,-.153,.15+row*.095,.13,.012,.026,[.22,.26,.32],.012,0,2);
+ for(let x of [-2.12,2.12])for(let z of [-1.35,1.34])
+  box(x,-.17,z,.48,.055,.34,[.075,.085,.105],.12);
+ box(0,-.17,-.02,2.4,.012,.035,[.31,.35,.42],.015);
  // Front lip, hinge mounts and two metal hinge barrels.
  box(0,-.015,1.69,4.45,.075,.12,[.48,.53,.6],.035);
  for(const x of [-1.55,1.55]){
   box(x,.19,-1.59,.92,.17,.2,[.43,.48,.56],.07);
   box(x,.23,-1.61,.72,.13,.15,[.65,.69,.76],.06);
  }
+ // Articulated clutch hinge: layered knuckles, end caps and dark pivot line.
+ for(const x of [-1.62,1.62]){
+  box(x,.34,-1.57,.76,.22,.25,[.55,.60,.69],.105);
+  box(x,.35,-1.70,.58,.12,.09,[.28,.33,.42],.04);
+  box(x,.35,-1.75,.42,.055,.045,[.74,.78,.85],.02);
+ }
  // Display lid: thin aluminium back, dark bezel and glass screen surface.
  const lidAngle=-.12,lidY=1.79,lidZ=-1.58;
  box(0,lidY,lidZ,5.18,3.42,.16,[.61,.66,.74],.16,lidAngle);
  box(0,lidY,lidZ+.095,5.02,3.26,.045,[.045,.052,.067],.085,lidAngle);
  box(0,lidY,lidZ+.124,4.83,3.06,.018,screen,.05,lidAngle);
+ // Glossy glass cover catches the studio strip lights.
+ box(0,lidY+.72,lidZ+.137,3.95,.035,.008,[.12,.17,.25],.014,lidAngle,3);
+ box(-1.45,lidY+.88,lidZ+.138,.62,.018,.008,[.19,.24,.34],.008,lidAngle,3);
+
  // Windows 11-style display details, drawn as actual geometry.
  box(0,lidY-.97,lidZ+.143,4.62,.12,.012,[.045,.063,.095],.035,lidAngle,3);
  box(-1.63,lidY-.97,lidZ+.154,.62,.075,.014,[.09,.12,.18],.025,lidAngle,3);
