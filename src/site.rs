@@ -471,97 +471,44 @@ footer{margin-top:52px;padding-top:14px;border-color:var(--line);font-size:11px;
 @media(max-width:600px){.lyrics-lines{gap:20px;padding:17vh 0}.lyric-line{font-size:clamp(24px,7vw,36px)}.lyrics-stage{padding-top:14px;padding-bottom:14px}}
 
 
-/* Clean workstation details: brand color, no editorial labels */
-.workstation-specs-kicker,.workstation-brand-row,.workstation-brand-caption{display:none!important}
-.workstation-spec-content{justify-content:center}
-.workstation-specs h3{margin-bottom:10px;font-size:clamp(34px,4vw,48px);letter-spacing:-.065em}
-.workstation-specs p{margin-bottom:22px;font-size:14px;color:rgba(232,237,247,.72)}
-.workstation-spec-grid{gap:10px}
-.workstation-spec-grid>.spec-item{display:flex;align-items:center;gap:12px;min-height:82px;padding:13px;border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px rgba(255,255,255,.1),0 8px 24px rgba(0,0,0,.12)}
-.spec-item>div{min-width:0}
-.workstation-spec-grid .spec-item small{margin:0 0 7px;font-size:8px;letter-spacing:.14em;color:rgba(225,232,244,.52)}
-.workstation-spec-grid .spec-item strong{font-size:13px;line-height:1.35}
-.spec-icon{width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;border-radius:11px;font:700 16px/1 Arial,sans-serif}
-.spec-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.spec-icon img{display:block;width:21px;height:21px;object-fit:contain;filter:brightness(0) invert(1)}
-.intel-mark{background:#0071c5;color:#fff;border-radius:10px}
-.ram-mark{background:rgba(155,116,255,.18);color:#b89aff;border:1px solid rgba(176,145,255,.28)}
-.drive-mark{background:rgba(38,190,151,.15);color:#42d6ad;border:1px solid rgba(64,220,176,.25)}
-.windows-mark{background:#087de1;color:white;border-radius:9px}
-.hp-mark{background:#e8edf5;color:#0877bd;border-radius:50%}.hp-mark img{filter:none}
-.workstation-modal-visual:after{content:none!important;display:none!important}
-.workstation-caption{font-size:10px;letter-spacing:.13em}
-@media(max-width:600px){.workstation-spec-content{padding:22px 17px 18px}.workstation-specs h3{font-size:30px;max-width:none}.workstation-spec-grid>.spec-item{min-height:67px;padding:10px}.spec-icon{width:30px;height:30px;flex-basis:30px}.workstation-spec-grid .spec-item strong{font-size:11px}}
-
-/* Refined workstation showcase — proper layered liquid glass */
-.workstation-section{margin-top:76px}
-.workstation-frame{position:relative;isolation:isolate;width:100%;height:clamp(430px,54vw,610px);overflow:hidden;border:1px solid rgba(255,255,255,.115);border-radius:28px;background:radial-gradient(ellipse at 50% 42%,rgba(63,76,101,.22) 0%,rgba(19,23,32,.75) 38%,#090b10 78%);box-shadow:0 26px 90px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.06);contain:layout paint}
-.workstation-frame:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 105%,rgba(133,116,255,.12),transparent 55%),linear-gradient(115deg,rgba(255,255,255,.035),transparent 30%,rgba(255,255,255,.018) 68%,transparent)}
+/* Laptop model and specifications */
+.workstation-section{margin-top:68px}
+.workstation-section .section-head{margin-bottom:17px}
+.workstation-frame{position:relative;isolation:isolate;width:100%;height:clamp(360px,48vw,540px);overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:24px;background:radial-gradient(ellipse at 50% 45%,#151923 0%,#0b0d12 56%,#08090b 100%);box-shadow:inset 0 1px rgba(255,255,255,.05),0 24px 65px rgba(0,0,0,.25)}
+.workstation-frame:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,rgba(125,111,210,.1),transparent 58%)}
 #pavilion-webgl{position:relative;z-index:1;display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline:0}
 #pavilion-webgl:active{cursor:grabbing}
 .workstation-fallback{display:none;position:absolute;z-index:2;inset:0;place-items:center;color:#aeb4c0;font:12px ui-monospace,monospace}
-.workstation-explore{position:absolute;right:22px;top:22px;z-index:4;display:inline-flex;align-items:center;gap:11px;padding:12px 17px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035));box-shadow:inset 0 1px rgba(255,255,255,.18),0 8px 28px rgba(0,0,0,.22);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);color:#f3f4f8;font:10px ui-monospace,monospace;letter-spacing:.13em;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
-.workstation-explore:hover{background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(170,155,255,.08));border-color:rgba(198,188,255,.48);transform:translateY(-2px)}
-.workstation-explore svg{width:14px;height:14px;stroke:#c6bbff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.workstation-caption{position:absolute;z-index:2;left:22px;right:22px;bottom:18px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;font:10px/1.5 ui-monospace,monospace;letter-spacing:.06em;color:rgba(229,233,244,.62);text-shadow:0 1px 12px #000}
-.workstation-specs{position:fixed;z-index:2000;inset:0;display:grid;place-items:center;padding:clamp(12px,3vw,42px);overflow:hidden;background:rgba(4,6,11,.55);backdrop-filter:blur(26px) saturate(125%);-webkit-backdrop-filter:blur(26px) saturate(125%);color:#f1f3f8;animation:workstationBackdrop .34s ease both}
-.workstation-specs[hidden]{display:none!important}
-@keyframes workstationBackdrop{from{opacity:0}to{opacity:1}}
-.workstation-specs:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 16% 18%,rgba(160,149,255,.14),transparent 38%),radial-gradient(ellipse at 85% 80%,rgba(111,167,255,.1),transparent 40%)}
-.workstation-glass{position:relative;z-index:1;width:min(1240px,100%);height:min(780px,calc(100dvh - 2 * clamp(12px,3vw,42px)));min-height:0;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);overflow:hidden;border:1px solid rgba(255,255,255,.2);border-radius:32px;background:linear-gradient(135deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.055) 22%,rgba(23,27,37,.68) 50%,rgba(12,15,22,.82) 100%);box-shadow:0 40px 130px rgba(0,0,0,.66),inset 0 1px rgba(255,255,255,.24),inset 0 -1px rgba(255,255,255,.035);backdrop-filter:blur(44px) saturate(165%);-webkit-backdrop-filter:blur(44px) saturate(165%);animation:workstationGlassIn .48s cubic-bezier(.2,.8,.2,1) both}
-.workstation-glass:before{content:"";position:absolute;inset:1px 1px auto;height:42%;border-radius:31px 31px 50% 50%;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.095),transparent);opacity:.58}
-@keyframes workstationGlassIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-.workstation-modal-visual{position:relative;min-width:0;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 48% 48%,rgba(100,115,150,.18),transparent 53%),linear-gradient(145deg,rgba(255,255,255,.045),rgba(6,8,13,.06));border-right:1px solid rgba(255,255,255,.1)}
-.workstation-modal-visual:before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.055);border-radius:25px;pointer-events:none;z-index:1}
-.workstation-modal-visual:after{content:"HP PAVILION  /  MODIFIED WORKSTATION";position:absolute;left:28px;bottom:25px;color:rgba(232,236,246,.42);font:9px ui-monospace,monospace;letter-spacing:.18em;pointer-events:none;z-index:2}
-.workstation-modal-visual #pavilion-webgl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
-.workstation-spec-content{position:relative;z-index:2;min-width:0;min-height:0;overflow:auto;padding:clamp(30px,4vw,56px);display:flex;flex-direction:column;justify-content:center}
-.workstation-specs-close{position:absolute;right:24px;top:23px;width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.045));box-shadow:inset 0 1px rgba(255,255,255,.2),0 8px 24px rgba(0,0,0,.2);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:white;font:23px/1 Arial,sans-serif;cursor:pointer;transition:background .2s,transform .25s}
-.workstation-specs-close:hover{background:rgba(255,255,255,.2);transform:rotate(90deg)}
-.workstation-specs-kicker{margin:0 58px 22px 0;color:#beb2ff;font:9px ui-monospace,monospace;letter-spacing:.21em;text-transform:uppercase}
-.workstation-specs h3{margin:0 0 16px;font-size:clamp(32px,4vw,52px);line-height:.99;letter-spacing:-.07em;font-weight:500}
-.workstation-specs p{max-width:430px;margin:0 0 28px;color:rgba(225,230,240,.68);font-size:14px;line-height:1.7}
-.workstation-spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.workstation-spec-grid>div{min-height:88px;padding:15px 15px 14px;border:1px solid rgba(255,255,255,.115);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.095),rgba(255,255,255,.025));box-shadow:inset 0 1px rgba(255,255,255,.09),0 7px 22px rgba(0,0,0,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:background .22s,border-color .22s,transform .22s}
-.workstation-spec-grid>div:hover{background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.045));border-color:rgba(195,184,255,.3);transform:translateY(-2px)}
-.workstation-spec-grid small{display:block;margin-bottom:10px;color:rgba(210,216,230,.48);font:8px ui-monospace,monospace;letter-spacing:.16em}
-.workstation-spec-grid strong{font-size:13px;line-height:1.35;font-weight:500;color:#f1f3f7}
-.workstation-brand-row{display:flex;align-items:center;gap:19px;margin-top:24px;padding-top:19px;border-top:1px solid rgba(255,255,255,.1)}
-.workstation-brand-row img{display:block;width:auto;height:20px;max-width:58px;object-fit:contain;opacity:.76;filter:grayscale(1) brightness(2.2)}
-.workstation-brand-row img[alt="Windows 11"]{filter:none;opacity:.88}
-.workstation-brand-caption{margin-left:auto;color:rgba(222,227,238,.4);font:8px ui-monospace,monospace;letter-spacing:.12em;text-align:right}
-@media(max-width:760px){
- .workstation-section{margin-top:56px}
- .workstation-frame{height:clamp(390px,112vw,500px);border-radius:22px}
- .workstation-explore{right:13px;top:13px;padding:11px 14px;font-size:9px}
- .workstation-caption{left:15px;right:15px;bottom:14px;display:grid;gap:4px;font-size:9px}
- .workstation-specs{padding:10px}
- .workstation-glass{height:min(790px,calc(100dvh - 20px));grid-template-columns:1fr;grid-template-rows:minmax(190px,34dvh) minmax(0,1fr);border-radius:27px}
- .workstation-modal-visual{min-height:0;border-right:0;border-bottom:1px solid rgba(255,255,255,.1)}
- .workstation-modal-visual:before{inset:7px;border-radius:20px}
- .workstation-modal-visual:after{left:16px;bottom:12px;font-size:7px}
- .workstation-spec-content{padding:22px 17px 18px;justify-content:flex-start}
- .workstation-specs-close{right:15px;top:14px;width:35px;height:35px}
- .workstation-specs-kicker{margin:0 48px 11px 0;font-size:8px}
- .workstation-specs h3{font-size:clamp(27px,7vw,35px);margin-bottom:9px;max-width:80%}
- .workstation-specs p{font-size:12px;line-height:1.5;margin-bottom:15px}
- .workstation-spec-grid{gap:7px}
- .workstation-spec-grid>div{min-height:65px;padding:10px 11px;border-radius:13px}
- .workstation-spec-grid small{font-size:7px;margin-bottom:7px}
- .workstation-spec-grid strong{font-size:11px}
- .workstation-brand-row{gap:13px;margin-top:15px;padding-top:13px}
- .workstation-brand-row img{height:16px;max-width:45px}
- .workstation-brand-caption{font-size:7px}
+.workstation-specs-inline{padding:28px 0 4px}
+.workstation-specs-inline h3{margin:0 0 18px;color:#e9ebf0;font-size:clamp(23px,3vw,29px);line-height:1.1;letter-spacing:-.055em;font-weight:500}
+.workstation-spec-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.workstation-spec-grid>.spec-item{display:flex;align-items:center;gap:13px;min-width:0;min-height:78px;padding:13px 2px;border-bottom:1px solid rgba(255,255,255,.09);background:transparent}
+.spec-item>div{min-width:0}
+.workstation-spec-grid .spec-item small{display:block;margin:0 0 6px;color:#808793;font:9px ui-monospace,monospace;letter-spacing:.14em}
+.workstation-spec-grid .spec-item strong{display:block;color:#e8eaf0;font-size:14px;line-height:1.35;font-weight:500;overflow-wrap:anywhere}
+.spec-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:11px}
+.spec-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.spec-icon img{display:block;width:22px;height:22px;object-fit:contain}
+.intel-mark{background:rgba(0,113,197,.14);color:#168bdf}
+.ram-mark{background:rgba(156,120,255,.13);color:#b59bff;border:1px solid rgba(177,146,255,.18)}
+.drive-mark{background:rgba(27,181,143,.12);color:#37cba5;border:1px solid rgba(64,220,176,.16)}
+.windows-mark{background:rgba(0,120,215,.16);color:#24a0f4}
+.hp-mark{background:rgba(255,255,255,.9);border-radius:50%}
+.hp-mark img{width:23px;height:23px}
+@media(max-width:600px){
+ .workstation-section{margin-top:48px}
+ .workstation-frame{height:clamp(340px,96vw,440px);border-radius:19px}
+ .workstation-specs-inline{padding:22px 0 0}
+ .workstation-specs-inline h3{font-size:23px;margin-bottom:8px}
+ .workstation-spec-grid{column-gap:16px}
+ .workstation-spec-grid>.spec-item{gap:10px;min-height:68px;padding:10px 0}
+ .spec-icon{width:31px;height:31px;flex-basis:31px;border-radius:9px}
+ .spec-icon img,.spec-icon svg{width:19px;height:19px}
+ .workstation-spec-grid .spec-item small{font-size:8px;margin-bottom:5px}
+ .workstation-spec-grid .spec-item strong{font-size:12px}
 }
-@media(max-width:390px){
- .workstation-glass{grid-template-rows:minmax(166px,28dvh) minmax(0,1fr)}
- .workstation-spec-content{padding:18px 13px 15px}
- .workstation-specs h3{font-size:26px}
- .workstation-specs p{font-size:11px;margin-bottom:12px}
- .workstation-spec-grid{gap:6px}
- .workstation-spec-grid>div{min-height:61px;padding:9px}
- .workstation-spec-grid strong{font-size:10px}
-}
-@media(prefers-reduced-motion:reduce){.workstation-glass,.workstation-specs{animation:none}.workstation-explore,.workstation-spec-grid>div,.workstation-specs-close{transition:none}}
+@media(max-width:370px){.workstation-spec-grid{grid-template-columns:1fr}.workstation-spec-grid>.spec-item{min-height:60px}}
+@media(prefers-reduced-motion:reduce){#pavilion-webgl{cursor:default}}
 </style>
 </head>
 <body>
@@ -604,31 +551,21 @@ footer{margin-top:52px;padding-top:14px;border-color:var(--line);font-size:11px;
 </section>
 <p class="intro">I build software, tools and systems — from desktop applications to the small details that make everyday technology work better. This is where I keep the things I make.</p>
 <section class="section workstation-section" id="workstation">
-<div class="section-head"><h2 class="section-title">What I work with</h2><span class="section-link">My setup ↗</span></div>
+<div class="section-head"><h2 class="section-title">What I work with</h2></div>
 <div class="workstation-frame" id="workstation-frame">
-<canvas id="pavilion-webgl" aria-label="Interactive silver HP Pavilion laptop model"></canvas>
+<canvas id="pavilion-webgl" aria-label="Interactive 3D HP Pavilion laptop model"></canvas>
 <div class="workstation-fallback" id="workstation-fallback">3D preview unavailable on this browser.</div>
-<button class="workstation-explore" id="workstation-explore" type="button">View specs <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
-<div class="workstation-specs" id="workstation-specs" role="dialog" aria-modal="true" aria-label="HP Pavilion workstation details" hidden>
-<div class="workstation-glass">
-<div class="workstation-modal-visual" id="workstation-modal-visual"></div>
-<div class="workstation-spec-content">
-<button class="workstation-specs-close" id="workstation-specs-close" type="button" aria-label="Close specifications">×</button>
+</div>
+<div class="workstation-specs-inline">
 <h3>HP Pavilion</h3>
-<p>My everyday laptop for development.</p>
 <div class="workstation-spec-grid">
-<div class="spec-item"><span class="spec-icon intel-mark"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/intel.svg" alt="Intel" loading="lazy"></span><div><small>PROCESSOR</small><strong>Intel Core i3-10110U</strong></div></div>
-<div class="spec-item"><span class="spec-icon ram-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="11" rx="2"/><path d="M7 9h2v4H7zm4 0h2v4h-2zm4 0h2v4h-2zM6 17v2m4-2v2m4-2v2m4-2v2"/></svg></span><div><small>MEMORY</small><strong>20 GB DDR4</strong></div></div>
-<div class="spec-item"><span class="spec-icon drive-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 8h10M7 12h6m4 4h.01"/></svg></span><div><small>SSD</small><strong>1 TB SSD</strong></div></div>
+<div class="spec-item"><span class="spec-icon intel-mark"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/intel.svg" alt="Intel" loading="lazy"></span><div><small>CPU</small><strong>Intel Core i3-10110U</strong></div></div>
+<div class="spec-item"><span class="spec-icon ram-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="11" rx="2"/><path d="M7 9h2v4H7zm4 0h2v4h-2zm4 0h2v4h-2zM6 17v2m4-2v2m4-2v2m4-2v2"/></svg></span><div><small>RAM</small><strong>20 GB DDR4</strong></div></div>
+<div class="spec-item"><span class="spec-icon drive-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 8h10M7 12h6m4 4h.01"/></svg></span><div><small>SSD</small><strong>1 TB</strong></div></div>
 <div class="spec-item"><span class="spec-icon windows-mark"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/windows11.svg" alt="Windows 11" loading="lazy"></span><div><small>OS</small><strong>Windows 11</strong></div></div>
-<div class="spec-item"><span class="spec-icon intel-mark">i</span><div><small>GRAPHICS</small><strong>Intel UHD Graphics</strong></div></div>
-<div class="spec-item"><span class="spec-icon hp-mark"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/hp.svg" alt="HP" loading="lazy"></span><div><small>LAPTOP</small><strong>HP Pavilion</strong></div></div>
+<div class="spec-item"><span class="spec-icon intel-mark"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/intel.svg" alt="Intel" loading="lazy"></span><div><small>GPU</small><strong>Intel UHD Graphics</strong></div></div>
+<div class="spec-item"><span class="spec-icon hp-mark"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/hp.svg" alt="HP" loading="lazy"></span><div><small>MODEL</small><strong>HP Pavilion</strong></div></div>
 </div>
-
-</div>
-</div>
-</div>
-<div class="workstation-caption"><span>HP Pavilion</span><span>Drag to rotate</span></div>
 </div>
 </section>
 <section class="section" id="projects">
@@ -1059,13 +996,6 @@ document.addEventListener("keydown",function(event){
  canvas.addEventListener("pointerdown",event=>{camera.drag=true;camera.lastX=event.clientX;camera.lastY=event.clientY;try{canvas.setPointerCapture(event.pointerId)}catch(error){}});
  canvas.addEventListener("pointermove",event=>{if(!camera.drag)return;camera.yaw-=(event.clientX-camera.lastX)*.008;camera.pitch=clamp(camera.pitch+(event.clientY-camera.lastY)*.006,-.12,.72);camera.lastX=event.clientX;camera.lastY=event.clientY});
  canvas.addEventListener("pointerup",()=>camera.drag=false);canvas.addEventListener("pointercancel",()=>camera.drag=false);
- const specs=document.getElementById("workstation-specs"),modalVisual=document.getElementById("workstation-modal-visual"),frame=document.getElementById("workstation-frame");
- const openSpecs=()=>{document.body.appendChild(specs);modalVisual.appendChild(canvas);specs.hidden=false;document.body.style.overflow="hidden";resize();start()};
- const closeSpecs=()=>{frame.insertBefore(canvas,document.getElementById("workstation-fallback"));specs.hidden=true;frame.appendChild(specs);document.body.style.overflow="";resize();start()};
- document.getElementById("workstation-explore").addEventListener("click",openSpecs);
- document.getElementById("workstation-specs-close").addEventListener("click",closeSpecs);
- specs.addEventListener("click",event=>{if(event.target===specs)closeSpecs()});
- document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!specs.hidden)closeSpecs()});
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start()});
  if("ResizeObserver"in window)new ResizeObserver(resize).observe(canvas);
  start();
