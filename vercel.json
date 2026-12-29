@@ -13,5 +13,10 @@
       "source": "/(.*)",
       "destination": "/api/main"
     }
-  ]
+  ],
+  "functions": {
+    "api/main.rs": {
+      "includeFiles": "static/hp_pavilion.glb"
+    }
+  }
 }
