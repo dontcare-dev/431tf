@@ -17,7 +17,7 @@ body{margin:0;background:var(--bg);color:var(--text);-webkit-font-smoothing:anti
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:2px solid #aaa;outline-offset:4px}
 .page{width:min(100% - 48px,760px);margin:auto;padding:42px 0 65px}
-header{display:flex;align-items:center;justify-content:space-between;padding-bottom:20px;border-bottom:1px solid var(--line)}
+header{display:flex;align-items:center;justify-content:space-between;padding-bottom:20px;border:0}
 .brand{display:inline-flex;align-items:center;gap:11px;min-height:38px}
 .brand img{display:block;width:36px;height:36px;object-fit:contain;flex:0 0 36px;border-radius:9px}
 .brand span{font-size:22px;letter-spacing:.1px}
@@ -50,7 +50,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding-bot
 .work-main{display:flex;align-items:center;gap:13px}
 .work-icon{display:block;width:42px;height:42px;object-fit:contain;border-radius:10px}
 .work-title{font-size:20px}.work-sub{font-size:15px;color:#888;margin-top:3px}.work-date{color:#888;font-size:14px}
-footer{margin-top:75px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:flex-start;color:#777;font-size:13px}
+footer{margin-top:75px;padding-top:0;border:0;display:flex;justify-content:flex-start;color:#777;font-size:13px}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 
 
@@ -221,7 +221,7 @@ header{
  align-items:center;gap:14px;margin:0;padding:15px 0;
  border-top:1px solid var(--line);
 }
-.project:last-child{border-bottom:1px solid var(--line)}
+
 .project-image{
  width:34px;height:34px;flex-basis:34px;padding:3px;
  border:1px solid var(--line);border-radius:9px;background:#101216;
@@ -473,49 +473,7 @@ footer{margin-top:52px;padding-top:0;border:0;font-size:11px;color:#666d78}
 @media(max-width:600px){.lyrics-lines{gap:20px;padding:17vh 0}.lyric-line{font-size:clamp(24px,7vw,36px)}.lyrics-stage{padding-top:14px;padding-bottom:14px}}
 
 
-/* Laptop model and specifications */
-.workstation-section{margin-top:68px}
-.workstation-section .section-head{margin-bottom:17px}
-.workstation-frame{position:relative;isolation:isolate;width:100%;height:clamp(360px,48vw,540px);overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:24px;background:radial-gradient(ellipse at 50% 45%,#151923 0%,#0b0d12 56%,#08090b 100%);box-shadow:inset 0 1px rgba(255,255,255,.05),0 24px 65px rgba(0,0,0,.25)}
-.workstation-frame:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,rgba(125,111,210,.1),transparent 58%)}
-model-viewer#pavilion-model{position:relative;z-index:1;display:block;width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:rgba(210,210,225,.72);--progress-bar-height:2px;touch-action:pan-y;outline:0;cursor:grab}
-model-viewer#pavilion-model:active{cursor:grabbing}
-.model-credit{margin:12px 2px 0;color:#737985;font:10px/1.5 ui-monospace,monospace;letter-spacing:.015em;text-align:center}
-.model-credit a{color:#a4aab5;text-decoration:underline;text-decoration-color:rgba(255,255,255,.24);text-underline-offset:3px}
-.model-credit a:hover{color:#fff}
-.workstation-fallback{display:none;position:absolute;z-index:2;inset:0;place-items:center;color:#aeb4c0;font:12px ui-monospace,monospace}
-.workstation-specs-inline{padding:28px 0 4px}
-.workstation-specs-inline h3{margin:0 0 18px;color:#e9ebf0;font-size:clamp(23px,3vw,29px);line-height:1.1;letter-spacing:-.055em;font-weight:500}
-.workstation-spec-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
-.workstation-spec-grid>.spec-item{display:flex;align-items:center;gap:13px;min-width:0;min-height:78px;padding:13px 2px;border-bottom:1px solid rgba(255,255,255,.09);background:transparent}
-.spec-item>div{min-width:0}
-.workstation-spec-grid .spec-item small{display:block;margin:0 0 6px;color:#808793;font:9px ui-monospace,monospace;letter-spacing:.14em}
-.workstation-spec-grid .spec-item strong{display:block;color:#e8eaf0;font-size:14px;line-height:1.35;font-weight:500;overflow-wrap:anywhere}
-.spec-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:11px}
-.spec-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
-.spec-icon img{display:block;width:22px;height:22px;object-fit:contain}
-.intel-mark{background:rgba(0,113,197,.14);color:#168bdf}
-.ram-mark{background:rgba(156,120,255,.13);color:#b59bff;border:1px solid rgba(177,146,255,.18)}
-.drive-mark{background:rgba(27,181,143,.12);color:#37cba5;border:1px solid rgba(64,220,176,.16)}
-.windows-mark{background:rgba(0,120,215,.16);color:#24a0f4}
-.hp-mark{background:rgba(255,255,255,.9);border-radius:50%}
-.hp-mark img{width:23px;height:23px}
-@media(max-width:600px){
- .workstation-section{margin-top:48px}
- .workstation-frame{height:clamp(340px,96vw,440px);border-radius:19px}
- .workstation-specs-inline{padding:22px 0 0}
- .workstation-specs-inline h3{font-size:23px;margin-bottom:8px}
- .workstation-spec-grid{column-gap:16px}
- .workstation-spec-grid>.spec-item{gap:10px;min-height:68px;padding:10px 0}
- .spec-icon{width:31px;height:31px;flex-basis:31px;border-radius:9px}
- .spec-icon img,.spec-icon svg{width:19px;height:19px}
- .workstation-spec-grid .spec-item small{font-size:8px;margin-bottom:5px}
- .workstation-spec-grid .spec-item strong{font-size:12px}
-}
-@media(max-width:370px){.workstation-spec-grid{grid-template-columns:1fr}.workstation-spec-grid>.spec-item{min-height:60px}}
-@media(prefers-reduced-motion:reduce){#pavilion-model{cursor:default}}
 </style>
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -826,16 +784,6 @@ document.getElementById("lyrics-close").addEventListener("click",function(){lyri
 document.addEventListener("keydown",function(event){
  if(event.key==="Escape"){lyricScreen.hidden=true;musicPanel.hidden=true;musicIsland.setAttribute("aria-expanded","false");if(lyricSyncTimer)clearInterval(lyricSyncTimer)}
 });
-
-const pavilionModel=document.getElementById("pavilion-model");
-const workstationFallback=document.getElementById("workstation-fallback");
-if(pavilionModel&&workstationFallback){
- pavilionModel.addEventListener("load",()=>{workstationFallback.style.display="none"});
- pavilionModel.addEventListener("error",()=>{
-  workstationFallback.textContent="Model file missing: /assets/hp_pavilion.glb";
-  workstationFallback.style.display="grid";
- });
-}
 
 renderModes();renderMusicTrack();
 
