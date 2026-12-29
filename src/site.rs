@@ -476,8 +476,11 @@ footer{margin-top:52px;padding-top:14px;border-color:var(--line);font-size:11px;
 .workstation-section .section-head{margin-bottom:17px}
 .workstation-frame{position:relative;isolation:isolate;width:100%;height:clamp(360px,48vw,540px);overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:24px;background:radial-gradient(ellipse at 50% 45%,#151923 0%,#0b0d12 56%,#08090b 100%);box-shadow:inset 0 1px rgba(255,255,255,.05),0 24px 65px rgba(0,0,0,.25)}
 .workstation-frame:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,rgba(125,111,210,.1),transparent 58%)}
-#pavilion-webgl{position:relative;z-index:1;display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline:0}
-#pavilion-webgl:active{cursor:grabbing}
+model-viewer#pavilion-model{position:relative;z-index:1;display:block;width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:rgba(210,210,225,.72);--progress-bar-height:2px;touch-action:pan-y;outline:0;cursor:grab}
+model-viewer#pavilion-model:active{cursor:grabbing}
+.model-credit{margin:12px 2px 0;color:#737985;font:10px/1.5 ui-monospace,monospace;letter-spacing:.015em;text-align:center}
+.model-credit a{color:#a4aab5;text-decoration:underline;text-decoration-color:rgba(255,255,255,.24);text-underline-offset:3px}
+.model-credit a:hover{color:#fff}
 .workstation-fallback{display:none;position:absolute;z-index:2;inset:0;place-items:center;color:#aeb4c0;font:12px ui-monospace,monospace}
 .workstation-specs-inline{padding:28px 0 4px}
 .workstation-specs-inline h3{margin:0 0 18px;color:#e9ebf0;font-size:clamp(23px,3vw,29px);line-height:1.1;letter-spacing:-.055em;font-weight:500}
@@ -508,8 +511,9 @@ footer{margin-top:52px;padding-top:14px;border-color:var(--line);font-size:11px;
  .workstation-spec-grid .spec-item strong{font-size:12px}
 }
 @media(max-width:370px){.workstation-spec-grid{grid-template-columns:1fr}.workstation-spec-grid>.spec-item{min-height:60px}}
-@media(prefers-reduced-motion:reduce){#pavilion-webgl{cursor:default}}
+@media(prefers-reduced-motion:reduce){#pavilion-model{cursor:default}}
 </style>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -553,9 +557,10 @@ footer{margin-top:52px;padding-top:14px;border-color:var(--line);font-size:11px;
 <section class="section workstation-section" id="workstation">
 <div class="section-head"><h2 class="section-title">What I work with</h2></div>
 <div class="workstation-frame" id="workstation-frame">
-<canvas id="pavilion-webgl" aria-label="Interactive 3D HP Pavilion laptop model"></canvas>
-<div class="workstation-fallback" id="workstation-fallback">3D preview unavailable on this browser.</div>
+<model-viewer id="pavilion-model" src="/assets/hp_pavilion.glb" alt="HP Pavilion laptop in an interactive 3D view" camera-controls auto-rotate rotation-per-second="10deg" auto-rotate-delay="1600" interaction-prompt="none" environment-image="neutral" exposure="1.05" shadow-intensity="0.65" shadow-softness="0.9" camera-orbit="28deg 70deg auto" camera-target="auto auto auto" loading="eager" reveal="auto"></model-viewer>
+<div class="workstation-fallback" id="workstation-fallback">The HP Pavilion model could not be loaded.</div>
 </div>
+<div class="model-credit">3D model by <a href="https://www.blendswap.com/blend/21384" target="_blank" rel="noopener noreferrer">palkansh</a> · CC BY-NC 3.0</div>
 <div class="workstation-specs-inline">
 <h3>HP Pavilion</h3>
 <div class="workstation-spec-grid">
@@ -839,167 +844,15 @@ document.addEventListener("keydown",function(event){
  if(event.key==="Escape"){lyricScreen.hidden=true;musicPanel.hidden=true;musicIsland.setAttribute("aria-expanded","false");if(lyricSyncTimer)clearInterval(lyricSyncTimer)}
 });
 
-// Native WebGL laptop model with rounded aluminium edges and a detailed Windows desktop.
-(function(){
- const canvas=document.getElementById("pavilion-webgl");
- if(!canvas)return;
- const fallback=document.getElementById("workstation-fallback");
- let gl;
- try{gl=canvas.getContext("webgl",{alpha:true,antialias:true,powerPreference:"high-performance"})}catch(error){gl=null}
- if(!gl){fallback.style.display="grid";return}
- const vertexSource="attribute vec3 aPosition;attribute vec3 aNormal;attribute vec3 aColor;uniform mat4 uViewProjection;varying vec3 vNormal;varying vec3 vColor;varying vec3 vWorld;void main(){vNormal=aNormal;vColor=aColor;vWorld=aPosition;gl_Position=uViewProjection*vec4(aPosition,1.0);}";
- const fragmentSource="precision mediump float;varying vec3 vNormal;varying vec3 vColor;varying vec3 vWorld;void main(){vec3 n=normalize(vNormal);vec3 viewDir=normalize(vec3(0.0,0.32,1.0));vec3 key=normalize(vec3(-0.48,0.82,0.56));vec3 fill=normalize(vec3(0.72,0.24,0.42));vec3 rimLight=normalize(vec3(0.12,0.36,-0.92));float ndl=max(dot(n,key),0.0);float fillLight=max(dot(n,fill),0.0);float rim=pow(1.0-max(dot(n,viewDir),0.0),2.4);vec3 halfA=normalize(key+viewDir);vec3 halfB=normalize(rimLight+viewDir);float rough=.28;float spec=pow(max(dot(n,halfA),0.0),mix(72.0,18.0,rough));float studio=pow(max(dot(n,halfB),0.0),24.0);float brush=sin(vWorld.z*420.0+vWorld.x*18.0)*.012;float ambientOcclusion=mix(.78,1.0,smoothstep(-.18,.9,vWorld.y));vec3 base=vColor+vec3(brush);vec3 color=base*(.27+.62*ndl+.22*fillLight)*ambientOcclusion+vec3(.72,.79,.94)*spec*.42+vec3(.52,.65,.88)*studio*.19+vec3(.22,.3,.48)*rim*.2;float glass=step(.045,vColor.b-vColor.r)*step(.04,vColor.b-vColor.g);float reflection=pow(max(dot(reflect(-key,n),viewDir),0.0),7.0);color=mix(color,color+vec3(.38,.48,.68)*reflection*.24,glass);gl_FragColor=vec4(color,1.0);}";
- function compile(type,source){const shader=gl.createShader(type);gl.shaderSource(shader,source);gl.compileShader(shader);if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(shader));return shader}
- let program;
- try{program=gl.createProgram();gl.attachShader(program,compile(gl.VERTEX_SHADER,vertexSource));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fragmentSource));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program))}catch(error){fallback.style.display="grid";return}
- gl.useProgram(program);
- const data=[];
- const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
- const normalize=v=>{const length=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/length,v[1]/length,v[2]/length]};
- function rotateX(v,angle){const c=Math.cos(angle),s=Math.sin(angle);return[v[0],v[1]*c-v[2]*s,v[1]*s+v[2]*c]}
- function roundedBox(cx,cy,cz,width,height,depth,radius,color,rx=0,segments=4){
-  const half=[width/2,height/2,depth/2],round=clamp(radius,.001,Math.min(...half)*.45);
-  const faces=[
-   {axis:0,sign:1,u:1,v:2},{axis:0,sign:-1,u:1,v:2},
-   {axis:1,sign:1,u:0,v:2},{axis:1,sign:-1,u:0,v:2},
-   {axis:2,sign:1,u:0,v:1},{axis:2,sign:-1,u:0,v:1}
-  ];
-  function vertex(face,u,v){
-   const raw=[0,0,0];raw[face.axis]=face.sign*half[face.axis];raw[face.u]=(u*2-1)*half[face.u];raw[face.v]=(v*2-1)*half[face.v];
-   const core=raw.map((value,index)=>clamp(value,-half[index]+round,half[index]-round));
-   const normal=normalize(raw.map((value,index)=>value-core[index]));
-   const point=core.map((value,index)=>value+normal[index]*round);
-   const p=rotateX(point,rx),n=rotateX(normal,rx);
-   return[[p[0]+cx,p[1]+cy,p[2]+cz],n];
-  }
-  function push(v){data.push(v[0][0],v[0][1],v[0][2],v[1][0],v[1][1],v[1][2],color[0],color[1],color[2])}
-  for(const face of faces){
-   for(let y=0;y<segments;y++)for(let x=0;x<segments;x++){
-    const u0=x/segments,u1=(x+1)/segments,v0=y/segments,v1=(y+1)/segments;
-    const p00=vertex(face,u0,v0),p10=vertex(face,u1,v0),p11=vertex(face,u1,v1),p01=vertex(face,u0,v1);
-    [p00,p10,p11,p00,p11,p01].forEach(push);
-   }
-  }
- }
- const silver=[.63,.68,.75],silverLight=[.76,.8,.87],edge=[.38,.43,.51],black=[.035,.045,.065],key=[.105,.12,.15],keyTop=[.16,.18,.22],screen=[.018,.035,.065],blue=[.075,.32,.96];
- function box(x,y,z,w,h,d,c,r=.06,rx=0,segments=4){roundedBox(x,y,z,w,h,d,r,c,rx,segments)}
- // Thin lower shell, upper deck and polished rim.
- box(0,0,0,5.22,.24,3.42,silver,.16);
- box(0,.125,.025,5.08,.025,3.29,silverLight,.09);
- box(0,-.128,0,5.05,.045,3.25,edge,.06);
- // Keyboard inset and individual rounded keycaps.
- box(0,.156,-.68,4.42,.035,1.34,[.23,.26,.31],.12);
- for(let row=0;row<5;row++){
-  for(let col=0;col<14;col++){
-   if(row===4&&col>=4&&col<=9)continue;
-   const x=-1.98+col*.305,z=-1.18+row*.235;
-   const wide=(col===0||col===13)? .25:.245;
-   box(x,.205,z,wide,.075,.17,key,.035,0,3);
-   box(x,.244,z,wide-.035,.012,.132,keyTop,.018,0,2);
-  }
- }
- // Wide modifier keys and spacebar.
- box(0,.205,-.24,1.62,.075,.17,key,.035,0,3);
- box(0,.244,-.24,1.55,.012,.13,keyTop,.018,0,2);
- // Trackpad, precision bevel and shallow inner surface.
- box(0,.16,.96,1.36,.035,.78,edge,.12);
- box(0,.183,.96,1.31,.018,.73,silverLight,.105);
- box(0,.197,.96,1.1,.008,.59,[.69,.73,.8],.08);
- // Glass trackpad topcoat and fine perimeter glint.
- box(0,.204,.96,1.04,.004,.55,[.79,.82,.88],.07);
- box(0,.207,.665,1.0,.003,.008,[.91,.94,.99],.004,0,2);
-
- // Speaker perforations on both sides of the keyboard well.
- for(let side of [-1,1])for(let i=0;i<16;i++){
-  const z=-1.18+i*.061;
-  box(side*2.34,.158,z,.032,.012,.023,[.3,.34,.4],.01,0,2);
- }
- // Keyboard perimeter light-guide and restrained per-key backlight.
- box(0,.177,-.68,4.48,.012,1.38,[.10,.17,.30],.13);
- for(let row=0;row<5;row++)for(let col=0;col<14;col++){
-  if(row===4&&col>=4&&col<=9)continue;
-  const x=-1.98+col*.305,z=-1.18+row*.235;
-  box(x,.252,z,.12,.006,.012,[.18,.34,.62],.006,0,2);
- }
- // Precision-cut side I/O: recessed dark apertures with metallic inner lips.
- for(let side of [-1,1]){
-  box(side*2.615,-.005,-.92,.018,.105,.34,[.12,.15,.2],.018);
-  box(side*2.615,-.005,-.36,.018,.075,.2,[.10,.13,.18],.018);
-  box(side*2.615,-.005,.12,.018,.085,.26,[.12,.15,.2],.018);
-  box(side*2.615,-.005,.72,.018,.065,.14,[.10,.13,.18],.015);
-  // Fine speaker grille perforations near the hinge.
-  for(let i=0;i<18;i++)box(side*2.39,.158,-1.26+i*.055,.022,.01,.012,[.22,.27,.35],.005,0,2);
- }
- // Bottom intake slots, rubber isolation feet and recessed service seams.
- for(let row=0;row<3;row++)for(let col=0;col<17;col++)
-  box(-1.75+col*.218,-.153,.15+row*.095,.13,.012,.026,[.22,.26,.32],.012,0,2);
- for(let x of [-2.12,2.12])for(let z of [-1.35,1.34])
-  box(x,-.17,z,.48,.055,.34,[.075,.085,.105],.12);
- box(0,-.17,-.02,2.4,.012,.035,[.31,.35,.42],.015);
- // Front lip, hinge mounts and two metal hinge barrels.
- box(0,-.015,1.69,4.45,.075,.12,[.48,.53,.6],.035);
- for(const x of [-1.55,1.55]){
-  box(x,.19,-1.59,.92,.17,.2,[.43,.48,.56],.07);
-  box(x,.23,-1.61,.72,.13,.15,[.65,.69,.76],.06);
- }
- // Articulated clutch hinge: layered knuckles, end caps and dark pivot line.
- for(const x of [-1.62,1.62]){
-  box(x,.34,-1.57,.76,.22,.25,[.55,.60,.69],.105);
-  box(x,.35,-1.70,.58,.12,.09,[.28,.33,.42],.04);
-  box(x,.35,-1.75,.42,.055,.045,[.74,.78,.85],.02);
- }
- // Display lid: thin aluminium back, dark bezel and glass screen surface.
- const lidAngle=-.12,lidY=1.79,lidZ=-1.58;
- box(0,lidY,lidZ,5.18,3.42,.16,[.61,.66,.74],.16,lidAngle);
- box(0,lidY,lidZ+.095,5.02,3.26,.045,[.045,.052,.067],.085,lidAngle);
- box(0,lidY,lidZ+.124,4.83,3.06,.018,screen,.05,lidAngle);
- // Glossy glass cover catches the studio strip lights.
- box(0,lidY+.72,lidZ+.137,3.95,.035,.008,[.12,.17,.25],.014,lidAngle,3);
- box(-1.45,lidY+.88,lidZ+.138,.62,.018,.008,[.19,.24,.34],.008,lidAngle,3);
-
- // Windows 11-style display details, drawn as actual geometry.
- box(0,lidY-.97,lidZ+.143,4.62,.12,.012,[.045,.063,.095],.035,lidAngle,3);
- box(-1.63,lidY-.97,lidZ+.154,.62,.075,.014,[.09,.12,.18],.025,lidAngle,3);
- for(let row=0;row<2;row++)for(let col=0;col<2;col++)
-  box(.02+col*.13,lidY+.12+row*.13,lidZ+.153,.105,.105,.018,blue,.018,lidAngle,3);
- for(let i=0;i<5;i++){
-  const y=lidY+.94-i*.28;
-  box(2.12,y,lidZ+.153,.12,.12,.018,[.11+i*.025,.28+i*.02,.62+i*.025],.02,lidAngle,3);
-  box(1.88,y,lidZ+.153,.13,.025,.018,[.35,.4,.5],.012,lidAngle,2);
- }
- box(0,lidY-1.48,lidZ+.153,.11,.035,.016,[.45,.49,.56],.015,lidAngle,3);
- // Camera and tiny status LED at the upper bezel.
- box(0,lidY+1.56,lidZ+.15,.075,.045,.014,[.018,.022,.03],.02,lidAngle,3);
- box(.13,lidY+1.56,lidZ+.15,.025,.025,.014,[.22,.3,.42],.012,lidAngle,3);
- // Create one compact vertex buffer, keeping draw calls low for mobile GPUs.
- const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
- const stride=36,position=gl.getAttribLocation(program,"aPosition"),normal=gl.getAttribLocation(program,"aNormal"),color=gl.getAttribLocation(program,"aColor");
- gl.enableVertexAttribArray(position);gl.vertexAttribPointer(position,3,gl.FLOAT,false,stride,0);
- gl.enableVertexAttribArray(normal);gl.vertexAttribPointer(normal,3,gl.FLOAT,false,stride,12);
- gl.enableVertexAttribArray(color);gl.vertexAttribPointer(color,3,gl.FLOAT,false,stride,24);
- const uVP=gl.getUniformLocation(program,"uViewProjection");
- function multiply(a,b){const out=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)out[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return out}
- function perspective(fov,aspect,near,far){const t=1/Math.tan(fov/2),nf=1/(near-far);return[t/aspect,0,0,0,0,t,0,0,0,0,(far+near)*nf,-1,0,0,2*far*near*nf,0]}
- const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
- function lookAt(eye,target,up){const z=normalize([eye[0]-target[0],eye[1]-target[1],eye[2]-target[2]]),x=normalize(cross(up,z)),y=cross(z,x);return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1]}
- const camera={yaw:-.58,pitch:.25,drag:false,lastX:0,lastY:0};
- let raf=0,paused=false,lastFrame=0;
- function resize(){const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.45),width=Math.max(1,Math.round(rect.width*dpr)),height=Math.max(1,Math.round(rect.height*dpr));if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;gl.viewport(0,0,width,height)}}
- function draw(time){resize();const width=canvas.width,height=canvas.height,aspect=width/height;gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  const radius=aspect<.82?8.2:6.8,target=[0,1.48,0],eye=[Math.sin(camera.yaw)*radius,target[1]+Math.sin(camera.pitch)*radius,Math.cos(camera.yaw)*radius];
-  const vp=multiply(perspective(42*Math.PI/180,aspect,.1,50),lookAt(eye,target,[0,1,0]));
-  gl.uniformMatrix4fv(uVP,false,new Float32Array(vp));gl.drawArrays(gl.TRIANGLES,0,data.length/9);
- }
- function loop(time){if(paused)return;if(!camera.drag)camera.yaw+=.000018*(time-(lastFrame||time));lastFrame=time;draw(time);raf=requestAnimationFrame(loop)}
- function start(){if(raf)cancelAnimationFrame(raf);paused=false;lastFrame=0;raf=requestAnimationFrame(loop)}
- function stop(){paused=true;cancelAnimationFrame(raf);raf=0}
- canvas.addEventListener("pointerdown",event=>{camera.drag=true;camera.lastX=event.clientX;camera.lastY=event.clientY;try{canvas.setPointerCapture(event.pointerId)}catch(error){}});
- canvas.addEventListener("pointermove",event=>{if(!camera.drag)return;camera.yaw-=(event.clientX-camera.lastX)*.008;camera.pitch=clamp(camera.pitch+(event.clientY-camera.lastY)*.006,-.12,.72);camera.lastX=event.clientX;camera.lastY=event.clientY});
- canvas.addEventListener("pointerup",()=>camera.drag=false);canvas.addEventListener("pointercancel",()=>camera.drag=false);
- document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start()});
- if("ResizeObserver"in window)new ResizeObserver(resize).observe(canvas);
- start();
-})();
+const pavilionModel=document.getElementById("pavilion-model");
+const workstationFallback=document.getElementById("workstation-fallback");
+if(pavilionModel&&workstationFallback){
+ pavilionModel.addEventListener("load",()=>{workstationFallback.style.display="none"});
+ pavilionModel.addEventListener("error",()=>{
+  workstationFallback.textContent="Model file missing: /assets/hp_pavilion.glb";
+  workstationFallback.style.display="grid";
+ });
+}
 
 renderModes();renderMusicTrack();
 
