@@ -54,6 +54,8 @@ footer{margin-top:75px;padding-top:18px;border-top:1px solid var(--line);display
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 
 
+.scramble-word{display:inline;transition:color .16s ease}
+.scramble-word:hover{color:#fff}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.social{transition:none}}
 
 
@@ -232,13 +234,13 @@ header{
 }
 .project-copy a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 .project-copy a img{width:15px;height:15px}
-.work{padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.work{padding:13px 0;border:0}
 .work-main{gap:12px}
 .work-icon{width:34px;height:34px;border-radius:8px}
 .work-title{font-size:14px;font-weight:600}
 .work-sub{font-size:12px;color:var(--muted);margin-top:2px}
 .work-date{font-size:11px;color:#737985}
-footer{margin-top:52px;padding-top:14px;border-color:var(--line);font-size:11px;color:#666d78}
+footer{margin-top:52px;padding-top:0;border:0;font-size:11px;color:#666d78}
 #snow{opacity:.48}
 .music-panel{box-shadow:0 18px 55px rgba(0,0,0,.55);border-color:rgba(255,255,255,.12)}
 @media(max-width:600px){
@@ -554,27 +556,8 @@ model-viewer#pavilion-model:active{cursor:grabbing}
 </nav>
 </section>
 <p class="intro">I build software, tools and systems — from desktop applications to the small details that make everyday technology work better. This is where I keep the things I make.</p>
-<section class="section workstation-section" id="workstation">
-<div class="section-head"><h2 class="section-title">What I work with</h2></div>
-<div class="workstation-frame" id="workstation-frame">
-<model-viewer id="pavilion-model" src="/assets/hp_pavilion.glb" alt="HP Pavilion laptop in an interactive 3D view" camera-controls auto-rotate rotation-per-second="10deg" auto-rotate-delay="1600" interaction-prompt="none" environment-image="neutral" exposure="1.05" shadow-intensity="0.65" shadow-softness="0.9" camera-orbit="28deg 70deg auto" camera-target="auto auto auto" loading="eager" reveal="auto"></model-viewer>
-<div class="workstation-fallback" id="workstation-fallback">The HP Pavilion model could not be loaded.</div>
-</div>
-<div class="model-credit">3D model by <a href="https://www.blendswap.com/blend/21384" target="_blank" rel="noopener noreferrer">palkansh</a> · CC BY-NC 3.0</div>
-<div class="workstation-specs-inline">
-<h3>HP Pavilion</h3>
-<div class="workstation-spec-grid">
-<div class="spec-item"><span class="spec-icon intel-mark"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/intel.svg" alt="Intel" loading="lazy"></span><div><small>CPU</small><strong>Intel Core i3-10110U</strong></div></div>
-<div class="spec-item"><span class="spec-icon ram-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="11" rx="2"/><path d="M7 9h2v4H7zm4 0h2v4h-2zm4 0h2v4h-2zM6 17v2m4-2v2m4-2v2m4-2v2"/></svg></span><div><small>RAM</small><strong>20 GB DDR4</strong></div></div>
-<div class="spec-item"><span class="spec-icon drive-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 8h10M7 12h6m4 4h.01"/></svg></span><div><small>SSD</small><strong>1 TB</strong></div></div>
-<div class="spec-item"><span class="spec-icon windows-mark"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/windows11.svg" alt="Windows 11" loading="lazy"></span><div><small>OS</small><strong>Windows 11</strong></div></div>
-<div class="spec-item"><span class="spec-icon intel-mark"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/intel.svg" alt="Intel" loading="lazy"></span><div><small>GPU</small><strong>Intel UHD Graphics</strong></div></div>
-<div class="spec-item"><span class="spec-icon hp-mark"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/hp.svg" alt="HP" loading="lazy"></span><div><small>MODEL</small><strong>HP Pavilion</strong></div></div>
-</div>
-</div>
-</section>
 <section class="section" id="projects">
-<div class="section-head"><h2 class="section-title">Things I’ve made</h2><a class="section-link" href="https://github.com/dontcare-dev?tab=repositories">All projects ↗</a></div>
+<div class="section-head"><h2 class="section-title">Projects</h2><a class="section-link" href="https://github.com/dontcare-dev?tab=repositories">All projects ↗</a></div>
 <div class="project"><img class="project-image" src="/assets/enhanced.webp" alt="Enhanced app icon" width="38" height="38"><div class="project-copy">I wanted one place for my development tools, so I built <a href="https://github.com/dontcare-dev/Enhanced"><img src="/assets/enhanced.webp" alt="">Enhanced</a> — a developer workstation for coding and media tools.</div></div>
 <div class="project"><img class="project-image" src="/assets/study.webp" alt="Study app icon" width="38" height="38"><div class="project-copy">I’m working on <a href="#"><img src="/assets/study.webp" alt="">Study</a>, a revision app that turns learning material into interactive practice.</div></div>
 </section>
@@ -856,5 +839,56 @@ if(pavilionModel&&workstationFallback){
 
 renderModes();renderMusicTrack();
 
+
+const scrambleSymbols="!<>/\\\\{}[]#%&@$*+=:;?";
+const scrambleTargets=new WeakSet();
+function wrapScrambleWords(root){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
+  acceptNode(node){
+   const parent=node.parentElement;
+   if(!parent||!node.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+   if(parent.closest("script,style,svg,canvas,textarea,input,button,select,option,.scramble-word,[aria-hidden='true']"))return NodeFilter.FILTER_REJECT;
+   return NodeFilter.FILTER_ACCEPT;
+  }
+ });
+ const nodes=[];
+ while(walker.nextNode())nodes.push(walker.currentNode);
+ for(const node of nodes){
+  const fragment=document.createDocumentFragment();
+  node.nodeValue.split(/(\\s+)/).forEach(part=>{
+   if(!part)return;
+   if(/^\\s+$/.test(part)){fragment.appendChild(document.createTextNode(part));return}
+   const word=document.createElement("span");
+   word.className="scramble-word";
+   word.textContent=part;
+   word.dataset.original=part;
+   fragment.appendChild(word);
+  });
+  node.parentNode.replaceChild(fragment,node);
+ }
+}
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ wrapScrambleWords(document.body);
+ let scrambleFrame=0;
+ document.addEventListener("pointerover",event=>{
+  const word=event.target.closest?.(".scramble-word");
+  if(!word||word.contains(event.relatedTarget))return;
+  const original=word.dataset.original||word.textContent;
+  let step=0;
+  cancelAnimationFrame(Number(word.dataset.scrambleFrame||0));
+  const started=performance.now();
+  const animate=now=>{
+   const progress=Math.min(1,(now-started)/460);
+   const reveal=Math.floor(progress*original.length);
+   word.textContent=[...original].map((char,index)=>{
+    if(char===" "||index<reveal)return char;
+    return scrambleSymbols[Math.floor(Math.random()*scrambleSymbols.length)];
+   }).join("");
+   if(progress<1)word.dataset.scrambleFrame=String(requestAnimationFrame(animate));
+   else{word.textContent=original;delete word.dataset.scrambleFrame}
+  };
+  word.dataset.scrambleFrame=String(requestAnimationFrame(animate));
+ });
+}
 </script>
 </body></html>"###;
