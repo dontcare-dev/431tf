@@ -191,6 +191,18 @@ async fn header_art_image() -> Response { image_response(include_bytes!("../stat
 async fn aether_icon_image() -> Response { image_response(include_bytes!("../static/aether-icon.webp")) }
 async fn enhanced_image() -> Response { image_response(include_bytes!("../static/enhanced.webp")) }
 
+async fn pavilion_model() -> Response {
+    let bytes = match tokio::fs::read("static/hp_pavilion.glb").await {
+        Ok(bytes) if !bytes.is_empty() => bytes,
+        _ => return (StatusCode::NOT_FOUND, "HP Pavilion GLB asset is missing from static/hp_pavilion.glb").into_response(),
+    };
+    let mut response = Response::new(Body::from(bytes));
+    response.headers_mut().insert(header::CONTENT_TYPE, HeaderValue::from_static("model/gltf-binary"));
+    response.headers_mut().insert(header::CACHE_CONTROL,
+        HeaderValue::from_static("public, max-age=86400"));
+    response
+}
+
 fn image_response(bytes: &'static [u8]) -> Response {
     let mut response = Response::new(Body::from(bytes.to_vec()));
     response.headers_mut().insert(header::CONTENT_TYPE, HeaderValue::from_static("image/webp"));
@@ -393,6 +405,7 @@ async fn main() -> Result<(), Error> {
         .route("/assets/header-art.webp", get(header_art_image))
         .route("/assets/aether-icon.webp", get(aether_icon_image))
         .route("/assets/enhanced.webp", get(enhanced_image))
+        .route("/assets/hp_pavilion.glb", get(pavilion_model))
         .route("/healthz", get(health))
         .route("/robots.txt", get(robots))
         .fallback(not_found)
