@@ -192,11 +192,7 @@ async fn aether_icon_image() -> Response { image_response(include_bytes!("../sta
 async fn enhanced_image() -> Response { image_response(include_bytes!("../static/enhanced.webp")) }
 
 async fn pavilion_model() -> Response {
-    let bytes = match tokio::fs::read("static/hp_pavilion.glb").await {
-        Ok(bytes) if !bytes.is_empty() => bytes,
-        _ => return (StatusCode::NOT_FOUND, "HP Pavilion GLB asset is missing from static/hp_pavilion.glb").into_response(),
-    };
-    let mut response = Response::new(Body::from(bytes));
+    let mut response = Response::new(Body::from(include_bytes!("../static/hp_pavilion.glb").to_vec()));
     response.headers_mut().insert(header::CONTENT_TYPE, HeaderValue::from_static("model/gltf-binary"));
     response.headers_mut().insert(header::CACHE_CONTROL,
         HeaderValue::from_static("public, max-age=86400"));
