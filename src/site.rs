@@ -7,7 +7,7 @@ pub const PAGE: &str = r###"<!doctype html>
 <title>Aether</title>
 <link rel="icon" type="image/webp" href="/assets/aether-icon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet">
 <style>
 
 :root{color-scheme:dark;--bg:#090909;--text:#e8e8e8;--muted:#929292;--line:#252525;--font:'Chewy',cursive}
@@ -67,19 +67,19 @@ header{display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,auto) minmax
 .brand img{width:34px;height:34px;flex-basis:34px}
 .brand span{font-size:21px;white-space:nowrap}
 .header-art{justify-self:end;width:104px;height:50px;max-width:100%;object-fit:cover}
-.music-shell{position:relative;z-index:25;justify-self:center;min-width:0;max-width:100%;font-family:Arial,Helvetica,sans-serif}
+.music-shell{position:relative;z-index:25;justify-self:center;min-width:0;max-width:100%;font-family:'Chewy',cursive}
 .music-island{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:clamp(142px,20vw,190px);max-width:100%;min-width:0;padding:6px 10px;border:1px solid rgba(255,255,255,.13);border-radius:999px;background:rgba(255,255,255,.055);box-shadow:inset 0 1px 0 rgba(255,255,255,.09);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);color:#e9e9ec;cursor:pointer;text-align:left;transition:background .18s,border-color .18s;overflow:hidden}
 .music-island:hover,.music-island[aria-expanded=true]{background:rgba(255,255,255,.105);border-color:rgba(255,255,255,.24)}
 .music-island-art{width:32px;height:32px;flex:0 0 32px;display:block;object-fit:cover;border-radius:8px;background:#242126}
 .music-island-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
-.music-island-title{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:650 11px/1.1 Arial,sans-serif;color:#f4f4f5}
-.music-island-artist{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:10px/1.1 Arial,sans-serif;color:rgba(255,255,255,.53)}
+.music-island-title{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:650 11px/1.1 'Chewy',cursive;color:#f4f4f5}
+.music-island-artist{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:10px/1.1 'Chewy',cursive;color:rgba(255,255,255,.53)}
 .music-island:focus-visible,.music-btn:focus-visible,.lyrics-action:focus-visible,.lyrics-close:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.music-panel{position:absolute;left:50%;top:calc(100% + 12px);transform:translateX(-50%);width:min(310px,calc(100vw - 26px));padding:13px;border:1px solid rgba(255,255,255,.16);border-radius:19px;background:linear-gradient(145deg,rgba(40,40,45,.96),rgba(13,13,16,.97));box-shadow:0 22px 65px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);color:#f5f5f6;font-family:Arial,Helvetica,sans-serif}
+.music-panel{position:absolute;left:50%;top:calc(100% + 12px);transform:translateX(-50%);width:min(310px,calc(100vw - 26px));padding:13px;border:1px solid rgba(255,255,255,.16);border-radius:19px;background:linear-gradient(145deg,rgba(40,40,45,.96),rgba(13,13,16,.97));box-shadow:0 22px 65px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);color:#f5f5f6;font-family:'Chewy',cursive}
 .music-panel[hidden]{display:none!important}
 .music-panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:1px 2px 11px}
-.music-panel-track{min-width:0;display:flex;flex-direction:column;gap:3px;font:600 12px Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.music-panel-artist{font:11px Arial,sans-serif;color:rgba(255,255,255,.5)}
+.music-panel-track{min-width:0;display:flex;flex-direction:column;gap:3px;font:600 12px 'Chewy',cursive;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-panel-artist{font:11px 'Chewy',cursive;color:rgba(255,255,255,.5)}
 .youtube-frame{width:100%;height:200px;overflow:hidden;border-radius:13px;background:#050505;box-shadow:0 8px 25px rgba(0,0,0,.35)}
 .youtube-frame iframe,#youtube-player{width:100%!important;max-width:100%;height:200px;border:0;display:block}
 .music-controls{display:flex;align-items:center;justify-content:center;gap:12px;padding:13px 0 11px}
@@ -90,13 +90,13 @@ header{display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,auto) minmax
 .music-btn:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}
 .music-btn.primary:hover{background:#fff}
 .music-btn.active{color:#fff;background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.4)}
-.music-btn .repeat-one{position:absolute;right:6px;top:6px;font:700 8px Arial,sans-serif}
+.music-btn .repeat-one{position:absolute;right:6px;top:6px;font:700 8px 'Chewy',cursive}
 .music-panel-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.09)}
-.music-track-state{font:10px Arial,sans-serif;color:rgba(255,255,255,.46);min-width:0}
-.music-link,.lyrics-option{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 11px Arial,sans-serif;color:rgba(255,255,255,.82);text-decoration:none;white-space:nowrap}
+.music-track-state{font:10px 'Chewy',cursive;color:rgba(255,255,255,.46);min-width:0}
+.music-link,.lyrics-option{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 11px 'Chewy',cursive;color:rgba(255,255,255,.82);text-decoration:none;white-space:nowrap}
 .music-link:hover,.lyrics-option:hover{color:#fff}
 .lyrics-option svg,.music-link svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.lyrics-screen{position:fixed;inset:0;z-index:1000;overflow:hidden;display:flex;flex-direction:column;min-height:100dvh;padding:clamp(18px,4vw,42px);padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom));background:#160d13;color:#f7f4f7;font-family:Arial,Helvetica,sans-serif}
+.lyrics-screen{position:fixed;inset:0;z-index:1000;overflow:hidden;display:flex;flex-direction:column;min-height:100dvh;padding:clamp(18px,4vw,42px);padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom));background:#160d13;color:#f7f4f7;font-family:'Chewy',cursive}
 .lyrics-screen[hidden]{display:none!important}
 .lyrics-backdrop{position:absolute;inset:-35px;width:calc(100% + 70px);height:calc(100% + 70px);object-fit:cover;filter:blur(36px) brightness(.36) saturate(1.5);transform:scale(1.08);opacity:.75}
 .lyrics-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,12,.52),rgba(32,9,20,.3) 45%,rgba(8,8,12,.7))}
@@ -104,19 +104,19 @@ header{display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,auto) minmax
 .lyrics-top{display:flex;align-items:center;justify-content:space-between;gap:15px}
 .lyrics-track{display:flex;align-items:center;gap:13px;min-width:0}
 .lyrics-cover{width:54px;height:54px;flex:0 0 54px;border-radius:13px;object-fit:cover;box-shadow:0 8px 28px rgba(0,0,0,.3)}
-.lyrics-track-copy{min-width:0;font-family:Arial,Helvetica,sans-serif}
+.lyrics-track-copy{min-width:0;font-family:'Chewy',cursive}
 .lyrics-track-title{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lyrics-track-artist{font-size:13px;color:rgba(255,255,255,.65);margin-top:4px}
-.lyrics-close{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:rgba(255,255,255,.09);color:#fff;font:22px Arial,sans-serif;cursor:pointer;backdrop-filter:blur(15px)}
+.lyrics-close{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:rgba(255,255,255,.09);color:#fff;font:22px 'Chewy',cursive;cursor:pointer;backdrop-filter:blur(15px)}
 .lyrics-stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:25px 0;overflow:auto}
 .lyrics-provider-card{width:min(420px,100%);margin:auto;text-align:center;padding:24px 20px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:rgba(8,8,12,.16);backdrop-filter:blur(12px)}
-.lyrics-provider-title{font:700 clamp(20px,5vw,29px)/1.2 Arial,sans-serif;color:#fff;letter-spacing:-.03em;margin:0 0 10px}
-.lyrics-provider-copy{font:13px/1.65 Arial,sans-serif;color:rgba(255,255,255,.68);margin:0 auto 18px;max-width:340px}
-.lyrics-provider-link{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.13);font:600 12px Arial,sans-serif;color:#fff;text-decoration:none}
+.lyrics-provider-title{font:700 clamp(20px,5vw,29px)/1.2 'Chewy',cursive;color:#fff;letter-spacing:-.03em;margin:0 0 10px}
+.lyrics-provider-copy{font:13px/1.65 'Chewy',cursive;color:rgba(255,255,255,.68);margin:0 auto 18px;max-width:340px}
+.lyrics-provider-link{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.13);font:600 12px 'Chewy',cursive;color:#fff;text-decoration:none}
 .lyrics-provider-link:hover{background:rgba(255,255,255,.2)}
 .lyrics-provider-link svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .lyrics-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.lyrics-note{font:10px/1.5 Arial,sans-serif;color:rgba(255,255,255,.45)}
+.lyrics-note{font:10px/1.5 'Chewy',cursive;color:rgba(255,255,255,.45)}
 
 
 
@@ -182,7 +182,7 @@ header{display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,auto) minmax
  --text:#eceef2;
  --muted:#858b96;
  --line:rgba(255,255,255,.085);
- --font:'Space Grotesk',sans-serif;
+ --font:'Chewy',cursive;
 }
 *{font-family:var(--font);font-weight:400}
 html,body{background:var(--bg);color:var(--text)}
@@ -463,12 +463,12 @@ footer{margin-top:52px;padding-top:0;border:0;font-size:11px;color:#666d78}
 .lyrics-stage{display:block;position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:clamp(34px,8vh,90px) 0}
 .lyrics-stage::-webkit-scrollbar{display:none}
 .lyrics-lines{width:min(850px,100%);margin:0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:22px;padding:20vh 0;}
-.lyric-line{width:100%;border:0;background:none;padding:0;text-align:left;color:rgba(255,255,255,.3);font:600 clamp(23px,4.8vw,48px)/1.22 Arial,sans-serif;letter-spacing:-.045em;transition:color .22s,opacity .22s,transform .22s;opacity:.7;transform:scale(.985);transform-origin:left center;}
+.lyric-line{width:100%;border:0;background:none;padding:0;text-align:left;color:rgba(255,255,255,.3);font:600 clamp(23px,4.8vw,48px)/1.22 'Chewy',cursive;letter-spacing:-.045em;transition:color .22s,opacity .22s,transform .22s;opacity:.7;transform:scale(.985);transform-origin:left center;}
 .lyric-line.active{color:#fff;opacity:1;transform:scale(1)}
-.lyrics-loading,.lyrics-empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,100%);text-align:center;font:13px/1.6 Arial,sans-serif;color:rgba(255,255,255,.7)}
-.lyrics-empty-title{font:700 21px Arial,sans-serif;color:#fff;margin-bottom:10px}
-.lyrics-empty-copy{font:13px/1.6 Arial,sans-serif;color:rgba(255,255,255,.65);margin-bottom:18px}
-.lyrics-retry{padding:10px 15px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font:600 12px Arial,sans-serif;cursor:pointer}
+.lyrics-loading,.lyrics-empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,100%);text-align:center;font:13px/1.6 'Chewy',cursive;color:rgba(255,255,255,.7)}
+.lyrics-empty-title{font:700 21px 'Chewy',cursive;color:#fff;margin-bottom:10px}
+.lyrics-empty-copy{font:13px/1.6 'Chewy',cursive;color:rgba(255,255,255,.65);margin-bottom:18px}
+.lyrics-retry{padding:10px 15px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font:600 12px 'Chewy',cursive;cursor:pointer}
 .lyrics-stage.loading .lyrics-lines,.lyrics-stage.empty .lyrics-lines{display:none}
 @media(max-width:600px){.lyrics-lines{gap:20px;padding:17vh 0}.lyric-line{font-size:clamp(24px,7vw,36px)}.lyrics-stage{padding-top:14px;padding-bottom:14px}}
 
