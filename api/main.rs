@@ -93,7 +93,7 @@ async fn index(
         .get(header::USER_AGENT)
         .and_then(|value| value.to_str().ok())
         .unwrap_or("");
-    let owner = if is_preview_crawler(user_agent) {
+    let owner = if is_preview_crawler(&user_agent) {
         owner_display_name().await
     } else {
         "Nyxieepieee".to_owned()
@@ -468,12 +468,14 @@ async fn waf_middleware(
     next: Next,
 ) -> Response {
     let ip = client_ip(&req, local_remote_ip(), state.waf.trust_proxy_headers);
-    let path = req.uri().path();
-    let user_agent = req.headers().get(header::USER_AGENT).and_then(|v| v.to_str().ok()).unwrap_or("");
+    let path = req.uri().path().to_owned();
+    let query = req.uri().query().map(str::to_owned);
+    let user_agent = req.headers().get(header::USER_AGENT)
+        .and_then(|v| v.to_str().ok()).unwrap_or("").to_owned();
     let nonce = create_csp_nonce(WAF_SECRET);
     req.extensions_mut().insert(CspNonce(nonce.clone()));
 
-    let method_allowed = match (req.method().as_str(), path) {
+    let method_allowed = match (req.method().as_str(), path.as_str()) {
         ("GET" | "HEAD", _) => true,
         ("POST", "/_gate/verify") => true,
         _ => false,
@@ -484,7 +486,7 @@ async fn waf_middleware(
         .any(|value| value.to_str().ok().and_then(|text| text.parse::<u64>().ok()).is_none());
     let too_many_failures = path == "/_gate/verify" && state.waf.challenge_is_blocked(ip);
 
-    let rejection = if is_suspicious_request(path, req.uri().query(), req.headers()) {
+    let rejection = if is_suspicious_request(&path, query.as_deref(), req.headers()) {
         Some((StatusCode::NOT_FOUND, "Not found", None))
     } else if !method_allowed {
         Some((StatusCode::METHOD_NOT_ALLOWED, "Method not allowed", Some("GET, HEAD, POST")))
@@ -495,7 +497,7 @@ async fn waf_middleware(
         Some((StatusCode::PAYLOAD_TOO_LARGE, "Request too large", None))
     } else if too_many_failures {
         Some((StatusCode::TOO_MANY_REQUESTS, "Verification temporarily blocked", None))
-    } else if state.waf.allow_request(ip, path) {
+    } else if state.waf.allow_request(ip, &path) {
         None
     } else {
         Some((StatusCode::TOO_MANY_REQUESTS, "Too many requests", None))
@@ -506,7 +508,7 @@ async fn waf_middleware(
             if status == StatusCode::TOO_MANY_REQUESTS { "rate_limited" }
             else if status == StatusCode::NOT_FOUND { "suspicious_path" }
             else { "request_rejected" },
-            ip, path, status.as_u16(),
+            ip, &path, status.as_u16(),
         );
         let mut response = (status, message).into_response();
         if let Some(methods) = allow {
@@ -530,10 +532,10 @@ async fn waf_middleware(
         (path == "/" && is_preview_crawler(user_agent))
             || path == "/assets/share-guitar.webp";
 
-    if is_protected_path(path) && !public_preview_request {
-        let valid_cookie = has_valid_gate_cookie(req.headers(), WAF_SECRET, ip, user_agent);
+    if is_protected_path(&path) && !public_preview_request {
+        let valid_cookie = has_valid_gate_cookie(req.headers(), WAF_SECRET, ip, &user_agent);
         if !valid_cookie {
-            let token = match create_challenge_token(WAF_SECRET, ip, user_agent) {
+            let token = match create_challenge_token(WAF_SECRET, ip, &user_agent) {
                 Some(token) => token,
                 None => {
                     let mut response = StatusCode::SERVICE_UNAVAILABLE.into_response();

@@ -120,11 +120,12 @@ async fn waf_middleware(
         .map(|info| info.0.ip())
         .unwrap_or(IpAddr::V4(Ipv4Addr::LOCALHOST));
     let ip = client_ip(&req, remote_ip, state.waf.trust_proxy_headers);
-    let path = req.uri().path();
+    let path = req.uri().path().to_owned();
+    let query = req.uri().query().map(str::to_owned);
     let nonce = create_csp_nonce(WAF_SECRET);
     req.extensions_mut().insert(CspNonce(nonce.clone()));
 
-    let rejection = if is_suspicious_request(path, req.uri().query(), req.headers()) {
+    let rejection = if is_suspicious_request(&path, query.as_deref(), req.headers()) {
         Some((StatusCode::NOT_FOUND, "Not found", None))
     } else if !matches!(req.method().as_str(), "GET" | "HEAD") {
         Some((StatusCode::METHOD_NOT_ALLOWED, "Method not allowed", Some("GET, HEAD")))
@@ -135,7 +136,7 @@ async fn waf_middleware(
         .is_some_and(|length| length > 16_384)
     {
         Some((StatusCode::PAYLOAD_TOO_LARGE, "Request too large", None))
-    } else if !state.waf.allow_request(ip, path) {
+    } else if !state.waf.allow_request(ip, &path) {
         Some((StatusCode::TOO_MANY_REQUESTS, "Too many requests", None))
     } else {
         None

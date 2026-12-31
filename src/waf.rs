@@ -294,7 +294,7 @@ pub fn is_suspicious_request(path: &str, query: Option<&str>, headers: &HeaderMa
     };
     if user_agent.is_empty()
         || user_agent.len() > 512
-        || user_agent.bytes().any(|byte| byte < 0x20 && byte != b'\\t')
+        || user_agent.bytes().any(|byte| byte < 0x20 && byte != b'\t')
     {
         return true;
     }
