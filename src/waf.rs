@@ -591,7 +591,7 @@ mod tests {
     fn separates_route_limits() {
         let state = WafState::new(false);
         let ip = IpAddr::V4(Ipv4Addr::LOCALHOST);
-        for _ in 0..3 { assert!(state.allow_request(ip, "/api/lastfm")); }
+        for _ in 0..4 { assert!(state.allow_request(ip, "/api/lastfm")); }
         assert!(!state.allow_request(ip, "/api/lastfm"));
         assert!(state.allow_request(ip, "/"));
     }
