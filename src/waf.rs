@@ -56,17 +56,17 @@ impl WafState {
 
     pub fn allow_request(&self, ip: IpAddr, path: &str) -> bool {
         let (group, capacity, refill_per_second) = if path == "/_gate/verify" {
-            ("verify", 3.0, 0.075)
+            ("verify", 2.0, 0.05)
         } else if path == "/api/lyrics" {
-            ("lyrics", 2.0, 0.10)
+            ("lyrics", 1.0, 0.05)
         } else if path == "/api/lastfm" {
-            ("lastfm", 4.0, 0.20)
+            ("lastfm", 3.0, 0.12)
         } else if path.starts_with("/api/") {
-            ("api", 4.0, 0.20)
+            ("api", 3.0, 0.12)
         } else if path.starts_with("/assets/") {
-            ("assets", 24.0, 3.0)
+            ("assets", 16.0, 1.5)
         } else {
-            ("page", 6.0, 0.50)
+            ("page", 4.0, 0.20)
         };
 
         let now = Instant::now();
@@ -304,8 +304,21 @@ pub fn is_suspicious_request(path: &str, query: Option<&str>, headers: &HeaderMa
         "sqlmap", "nikto", "masscan", "zgrab", "nmap", "nessus", "acunetix",
         "dirbuster", "gobuster", "ffuf", "nuclei", "wpscan", "whatweb", "arachni",
         "dirsearch", "feroxbuster", "burpsuite", "zaproxy", "httpx",
+        "python-requests", "python-urllib", "aiohttp", "scrapy", "curl/", "wget/",
+        "go-http-client", "libwww-perl", "httpclient", "okhttp", "java/",
+        "node-fetch", "undici", "axios/", "postmanruntime", "insomnia/",
+        "headlesschrome", "phantomjs", "selenium", "playwright", "puppeteer",
+        "mechanize", "powershell/",
     ];
-    SCANNERS.iter().any(|scanner| ua.contains(scanner))
+    if SCANNERS.iter().any(|scanner| ua.contains(scanner)) {
+        return true;
+    }
+
+    const AUTOMATION_HEADERS: &[&str] = &[
+        "x-puppeteer", "x-playwright", "x-selenium", "x-automation",
+        "x-scraper", "x-crawler", "x-bot",
+    ];
+    AUTOMATION_HEADERS.iter().any(|name| headers.contains_key(*name))
 }
 pub fn is_suspicious_path(path: &str) -> bool {
     let mut normalized = path.to_owned();
@@ -328,8 +341,11 @@ pub fn is_suspicious_path(path: &str) -> bool {
         "/backup", "/dump.sql", "/database.sql", "/web.config", "/id_rsa",
         "/graphql", "/swagger", "/openapi.json", "/jenkins", "/solr",
         "/console", "/debug", "/telescope", "/.idea", "/.vscode",
-        "/config.json", "/config.yml", "/secrets.yml", "/composer.lock",
-        "/package-lock.json", "/pnpm-lock.yaml", "/yarn.lock", "/.gitignore",
+        "/.npmrc", "/.pypirc", "/.netrc", "/.htpasswd", "/.htaccess",
+        "/actuator/env", "/actuator/heapdump", "/debug/pprof", "/metrics",
+        "/__waf", "/.well-known/ai-plugin.json", "/config.json", "/config.yml",
+        "/secrets.yml", "/composer.lock", "/package-lock.json", "/pnpm-lock.yaml",
+        "/yarn.lock", "/.gitignore",
     ];
     BLOCKED.iter().any(|pattern| normalized.contains(pattern))
 }
@@ -531,6 +547,11 @@ mod tests {
         assert!(!is_suspicious_request("/", None, &headers));
         assert!(is_suspicious_request("/", Some("q=%3Cscript%3E"), &headers));
         headers.insert("user-agent", HeaderValue::from_static("sqlmap/1.8"));
+        assert!(is_suspicious_request("/", None, &headers));
+        headers.insert("user-agent", HeaderValue::from_static("python-requests/2.32"));
+        assert!(is_suspicious_request("/", None, &headers));
+        headers.insert("user-agent", HeaderValue::from_static("Mozilla/5.0"));
+        headers.insert("x-puppeteer", HeaderValue::from_static("1"));
         assert!(is_suspicious_request("/", None, &headers));
     }
 

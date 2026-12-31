@@ -103,6 +103,12 @@ async fn index(
         "Personal website, projects and software by {}.",
         owner
     ));
+    if is_preview_crawler(&user_agent) {
+        let preview = format!(
+            "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>{title}</title><meta name=\"description\" content=\"{description}\"><meta property=\"og:type\" content=\"website\"><meta property=\"og:site_name\" content=\"431TF\"><meta property=\"og:title\" content=\"{title}\"><meta property=\"og:description\" content=\"{description}\"><meta property=\"og:image\" content=\"https://431tf.vercel.app/assets/share-guitar.webp\"><meta property=\"og:image:width\" content=\"1024\"><meta property=\"og:image:height\" content=\"1536\"><meta name=\"twitter:card\" content=\"summary_large_image\"><meta name=\"twitter:title\" content=\"{title}\"><meta name=\"twitter:description\" content=\"{description}\"><meta name=\"twitter:image\" content=\"https://431tf.vercel.app/assets/share-guitar.webp\"></head><body></body></html>"
+        );
+        return Html(preview).into_response();
+    }
     let page = PAGE
         .replace("__SOCIAL_TITLE__", &title)
         .replace("__SOCIAL_DESCRIPTION__", &description)
