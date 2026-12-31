@@ -68,6 +68,8 @@ header{display:flex;align-items:center;justify-content:space-between;padding-bot
 .work-icon{display:block;width:42px;height:42px;object-fit:contain;border-radius:10px}
 .work-title{font-size:20px}.work-sub{font-size:15px;color:#888;margin-top:3px}.work-date{color:#888;font-size:14px}
 footer{margin-top:75px;padding-top:0;border:0;display:flex;justify-content:flex-start;color:#777;font-size:13px}
+.terms-link{margin-left:14px;color:#777;text-decoration:none;transition:color .18s ease}
+.terms-link:hover{color:#eee}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 
 
@@ -537,7 +539,7 @@ footer{margin-top:52px;padding-top:0;border:0;font-size:11px;color:#666d78}
 <div class="project"><img class="project-image" src="/assets/study.webp" alt="Study app icon" width="38" height="38"><div class="project-copy">I’m working on <a href="#"><img src="/assets/study.webp" alt="">Study</a>, a revision app that turns learning material into interactive practice.</div></div>
 </section>
 <section class="section" id="work"><div class="section-head"><h2 class="section-title">Work</h2></div><div class="work"><div class="work-main"><img class="work-icon" src="/assets/aether-icon.webp" alt="Aether icon" width="42" height="42"><div><div class="work-title">Aether</div><div class="work-sub">Building software and technology</div></div></div><div class="work-date">Ongoing</div></div></section>
-<footer>© 2026 431tf</footer>
+<footer><span>© 2026 431tf</span><a class="terms-link" href="/terms" rel="nofollow">Terms</a></footer>
 </main>
 
 

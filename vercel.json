@@ -2,6 +2,24 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "routes": [
     {
+      "src": "^/(?:src|target|node_modules|static|\\.github|\\.vercel|tests|vendor|coverage|\\.cargo)(?:/|$)",
+      "mitigate": {
+        "action": "deny"
+      }
+    },
+    {
+      "src": "^/(?:Cargo\\.(?:toml|lock)|build\\.rs|Dockerfile|README(?:\\.md)?|vercel\\.json|\\.gitignore|\\.dockerignore|rust-toolchain(?:\\.toml)?)$",
+      "mitigate": {
+        "action": "deny"
+      }
+    },
+    {
+      "src": "^/(?:[^/]+/)*[^/]+\\.(?:rs|toml|lock|md|map|ts|tsx|jsx|mjs|cjs|sql|sqlite|db|log|ini|conf|pem|key|p12|pfx|b64|bin|bak|backup|old|orig|ya?ml)$",
+      "mitigate": {
+        "action": "deny"
+      }
+    },
+    {
       "src": "^/(?:\\.git|\\.env(?:\\.[^/]+)?|\\.svn|\\.hg|\\.aws|\\.ssh|\\.docker|\\.kube|wp-admin|wp-login\\.php|phpmyadmin|xmlrpc\\.php|vendor/phpunit|phpunit|cgi-bin|actuator|server-status|backup|dump\\.sql|database\\.sql|web\\.config|id_rsa|jenkins|solr|swagger|openapi\\.json|console|debug|telescope)(?:/|$)",
       "mitigate": {
         "action": "deny"

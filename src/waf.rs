@@ -175,7 +175,11 @@ pub fn client_ip_from_headers(headers: &HeaderMap, remote_ip: IpAddr, trust_prox
 }
 
 pub fn is_protected_path(path: &str) -> bool {
-    path == "/" || path.starts_with("/api/") || path.starts_with("/assets/")
+    path == "/" || path == "/terms" || path.starts_with("/api/") || path.starts_with("/assets/")
+}
+
+pub fn is_honeypot_path(path: &str) -> bool {
+    path.to_ascii_lowercase().starts_with("/__waf/canary/")
 }
 
 pub fn is_preview_crawler(user_agent: &str) -> bool {
@@ -300,6 +304,57 @@ pub fn is_suspicious_request(path: &str, query: Option<&str>, headers: &HeaderMa
     }
 
     let ua = user_agent.to_ascii_lowercase();
+
+    if let Some(value) = headers.get("sec-fetch-site").and_then(|value| value.to_str().ok()) {
+        if !matches!(value, "same-origin" | "same-site" | "cross-site" | "none") {
+            return true;
+        }
+    }
+    if let Some(value) = headers.get("sec-fetch-mode").and_then(|value| value.to_str().ok()) {
+        if !matches!(value, "navigate" | "cors" | "no-cors" | "same-origin" | "websocket") {
+            return true;
+        }
+    }
+    if let Some(value) = headers.get("sec-fetch-dest").and_then(|value| value.to_str().ok()) {
+        const FETCH_DESTINATIONS: &[&str] = &[
+            "document", "empty", "image", "script", "style", "font", "audio",
+            "video", "track", "worker", "sharedworker", "serviceworker", "embed",
+            "object", "manifest", "report", "iframe",
+        ];
+        if !FETCH_DESTINATIONS.contains(&value) {
+            return true;
+        }
+    }
+
+    if (path == "/" || path == "/terms")
+        && matches!(
+            (
+                headers.get("sec-fetch-mode").and_then(|value| value.to_str().ok()),
+                headers.get("sec-fetch-dest").and_then(|value| value.to_str().ok()),
+            ),
+            (Some(mode), Some(destination)) if mode != "navigate" || destination != "document"
+        )
+    {
+        return true;
+    }
+
+    if let Some(brands) = headers.get("sec-ch-ua").and_then(|value| value.to_str().ok()) {
+        let brands = brands.to_ascii_lowercase();
+        let claims_chromium = ua.contains("chrome/")
+            || ua.contains("chromium/")
+            || ua.contains("edg/");
+        let claims_firefox = ua.contains("firefox/");
+        let brands_chromium = brands.contains("chromium")
+            || brands.contains("google chrome")
+            || brands.contains("microsoft edge");
+        if (claims_chromium && !brands_chromium)
+            || (claims_firefox && brands_chromium)
+            || (ua.contains("safari/") && !claims_chromium && brands_chromium)
+        {
+            return true;
+        }
+    }
+
     const SCANNERS: &[&str] = &[
         "sqlmap", "nikto", "masscan", "zgrab", "nmap", "nessus", "acunetix",
         "dirbuster", "gobuster", "ffuf", "nuclei", "wpscan", "whatweb", "arachni",
@@ -333,6 +388,39 @@ pub fn is_suspicious_path(path: &str) -> bool {
         return true;
     }
     if normalized.split('/').any(|part| part == ".." || part == ".") { return true; }
+
+    const SOURCE_TREES: &[&str] = &[
+        "/src/", "/target/", "/node_modules/", "/.github/", "/.vercel/",
+        "/static/", "/tests/", "/vendor/", "/coverage/", "/.cargo/",
+    ];
+    if SOURCE_TREES.iter().any(|prefix| normalized.starts_with(prefix))
+        || ["/src", "/target", "/node_modules", "/.github", "/.vercel", "/static", "/tests", "/vendor"]
+            .contains(&normalized.as_str())
+    {
+        return true;
+    }
+
+    let filename = normalized.rsplit('/').next().unwrap_or("");
+    const SOURCE_EXTENSIONS: &[&str] = &[
+        "rs", "toml", "lock", "md", "map", "ts", "tsx", "jsx", "mjs", "cjs",
+        "sql", "sqlite", "db", "log", "ini", "conf", "pem", "key", "p12",
+        "pfx", "b64", "bin", "bak", "backup", "old", "orig", "yaml", "yml",
+    ];
+    if filename.rsplit_once('.')
+        .is_some_and(|(_, extension)| SOURCE_EXTENSIONS.contains(&extension))
+    {
+        return true;
+    }
+
+    const SENSITIVE_ROOT_FILES: &[&str] = &[
+        "cargo.toml", "cargo.lock", "build.rs", "dockerfile", "readme.md",
+        "readme", "vercel.json", ".gitignore", ".dockerignore",
+        "rust-toolchain", "rust-toolchain.toml",
+    ];
+    if SENSITIVE_ROOT_FILES.contains(&filename) {
+        return true;
+    }
+
     const BLOCKED: &[&str] = &[
         "/.git", "/.env", "/.svn", "/.hg", "/.aws", "/.ssh", "/.docker", "/.kube",
         "/.ds_store", "/.well-known/security.txt", "/wp-admin", "/wp-login.php",
@@ -574,6 +662,48 @@ mod tests {
         assert!(!is_suspicious_request("/", None, &headers));
         headers.insert("host", HeaderValue::from_static("attacker@431tf.vercel.app"));
         assert!(is_suspicious_request("/", None, &headers));
+    }
+
+    #[test]
+    fn recognizes_honeypot_requests_and_protects_terms() {
+        assert!(is_honeypot_path("/__waf/canary/abc123"));
+        assert!(!is_honeypot_path("/"));
+        assert!(is_protected_path("/terms"));
+    }
+
+    #[test]
+    fn blocks_source_tree_and_source_file_probes() {
+        for path in [
+            "/src/main.rs",
+            "/Cargo.toml",
+            "/Cargo.lock",
+            "/build.rs",
+            "/.github/workflows/rust-checks.yml",
+            "/target/release/aether-site",
+            "/node_modules/package/index.js",
+            "/static/share-guitar-01.b64",
+        ] {
+            assert!(is_suspicious_path(path), "expected source probe to be blocked: {path}");
+        }
+        assert!(!is_suspicious_path("/assets/share-guitar.webp"));
+    }
+
+    #[test]
+    fn rejects_inconsistent_fetch_metadata_and_client_hints() {
+        let mut headers = HeaderMap::new();
+        headers.insert("host", HeaderValue::from_static("431tf.vercel.app"));
+        headers.insert("user-agent", HeaderValue::from_static("Mozilla/5.0 Chrome/131.0"));
+        headers.insert("sec-fetch-mode", HeaderValue::from_static("cors"));
+        headers.insert("sec-fetch-dest", HeaderValue::from_static("empty"));
+        assert!(is_suspicious_request("/", None, &headers));
+
+        headers.insert("sec-fetch-mode", HeaderValue::from_static("navigate"));
+        headers.insert("sec-fetch-dest", HeaderValue::from_static("document"));
+        headers.insert("sec-ch-ua", HeaderValue::from_static("\"Not A Brand\";v=\"99\", \"Firefox\";v=\"130\""));
+        assert!(is_suspicious_request("/", None, &headers));
+
+        headers.remove("sec-ch-ua");
+        assert!(!is_suspicious_request("/", None, &headers));
     }
 
     #[test]

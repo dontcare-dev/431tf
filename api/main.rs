@@ -21,7 +21,7 @@ mod waf;
 use waf::{
     add_security_headers_with_nonce, client_ip, client_ip_from_headers,
     create_challenge_token, create_csp_nonce, gate_cookie, has_valid_gate_cookie,
-    is_protected_path, is_suspicious_request, is_preview_crawler, local_remote_ip,
+    is_protected_path, is_suspicious_request, is_preview_crawler, is_honeypot_path, local_remote_ip,
     verify_challenge, WafState,
 };
 
@@ -113,6 +113,11 @@ async fn index(
         .replace("__SOCIAL_TITLE__", &title)
         .replace("__SOCIAL_DESCRIPTION__", &description)
         .replace("__CSP_NONCE__", &nonce);
+    let canary = format!(
+        "<a hidden aria-hidden=\"true\" tabindex=\"-1\" rel=\"nofollow\" href=\"/__waf/canary/{}\">.</a>",
+        nonce
+    );
+    let page = page.replace("</body>", &format!("{canary}</body>"));
     Html(page).into_response()
 }
 
@@ -359,8 +364,58 @@ fn image_response(bytes: &'static [u8]) -> Response {
 
 async fn health() -> &'static str { "ok" }
 async fn robots() -> &'static str {
-    "User-agent: *\nDisallow: /\n\nUser-agent: OpenGraph.io\nAllow: /\n\nUser-agent: Discordbot\nAllow: /\n\nUser-agent: Twitterbot\nAllow: /\n\nUser-agent: facebookexternalhit\nAllow: /\n\nUser-agent: Facebot\nAllow: /\n\nUser-agent: LinkedInBot\nAllow: /\n\nUser-agent: Slackbot\nAllow: /\n\nUser-agent: TelegramBot\nAllow: /\n\nUser-agent: WhatsApp\nAllow: /\n\nUser-agent: Pinterest\nAllow: /\n"
+    "User-agent: *\nDisallow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: OAI-SearchBot\nDisallow: /\n\nUser-agent: ChatGPT-User\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: Claude-Web\nDisallow: /\n\nUser-agent: anthropic-ai\nDisallow: /\n\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: Bytespider\nDisallow: /\n\nUser-agent: Amazonbot\nDisallow: /\n\nUser-agent: Applebot-Extended\nDisallow: /\n\nUser-agent: PerplexityBot\nDisallow: /\n\nUser-agent: Meta-ExternalAgent\nDisallow: /\n\nUser-agent: Meta-ExternalFetcher\nDisallow: /\n\nUser-agent: cohere-ai\nDisallow: /\n\nUser-agent: Diffbot\nDisallow: /\n\nUser-agent: YouBot\nDisallow: /\n\nUser-agent: OpenGraph.io\nAllow: /\n\nUser-agent: Discordbot\nAllow: /\n\nUser-agent: Twitterbot\nAllow: /\n\nUser-agent: facebookexternalhit\nAllow: /\n\nUser-agent: Facebot\nAllow: /\n\nUser-agent: LinkedInBot\nAllow: /\n\nUser-agent: Slackbot\nAllow: /\n\nUser-agent: TelegramBot\nAllow: /\n\nUser-agent: WhatsApp\nAllow: /\n\nUser-agent: Pinterest\nAllow: /\n"
 }
+async fn terms() -> Response {
+    let page = r#"<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#090909">
+<title>Terms of Use · 431TF</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#090909;color:#eee;font:16px/1.7 system-ui,sans-serif}
+main{width:min(720px,calc(100% - 40px));margin:0 auto;padding:64px 0}
+a{color:#b8b8ff;text-decoration:none}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.1;margin:0 0 12px}
+h2{font-size:19px;margin:30px 0 8px}
+p{color:#aaa;margin:8px 0}
+small{color:#777}
+</style>
+</head>
+<body>
+<main>
+<a href="/">← 431TF</a>
+<h1>Terms of Use</h1>
+<small>Effective January 1, 2027</small>
+<p>431TF is a personal website and portfolio. By accessing it, you agree to use it lawfully and without interfering with the service or other visitors.</p>
+<h2>Automated access and extraction</h2>
+<p>Unless you have prior written permission, you may not use bots, scripts, crawlers, browser automation, scraping tools, or other automated systems to copy, harvest, index, mirror, bulk-download, or extract the site's content or data.</p>
+<p>This restriction does not grant permission to bypass access controls, rate limits, verification checks, or other technical protections. Social link-preview services may retrieve the limited metadata and preview image provided for that purpose.</p>
+<h2>Content and ownership</h2>
+<p>Site content is provided for personal viewing. No licence to reproduce, redistribute, train datasets on, or commercially exploit content is granted by access to the site.</p>
+<h2>Availability and contact</h2>
+<p>The site may limit, challenge, or deny requests to protect availability and security. Permission requests can be directed through the site's published contact channels.</p>
+<p><a href="/">Return to 431TF</a></p>
+</main>
+</body>
+</html>"#;
+    let mut response = Html(page).into_response();
+    response.headers_mut().insert(
+        header::CACHE_CONTROL,
+        HeaderValue::from_static("private, no-store, max-age=0"),
+    );
+    response.headers_mut().insert(
+        header::HeaderName::from_static("x-robots-tag"),
+        HeaderValue::from_static("noindex, nofollow, noarchive"),
+    );
+    response
+}
+
 async fn not_found() -> impl IntoResponse { (StatusCode::NOT_FOUND, "Not found") }
 
 fn challenge_page(token: &str, nonce: &str) -> Response {
@@ -440,6 +495,11 @@ function showResult(status,message){
 }
 async function run(){
  try{
+  if(navigator.webdriver===true)throw new Error("Automated browser sessions are not accepted.");
+  const brands=navigator.userAgentData&&Array.isArray(navigator.userAgentData.brands)?navigator.userAgentData.brands.map(item=>String(item.brand).toLowerCase()):[];
+  const ua=navigator.userAgent.toLowerCase();
+  const claimsChromium=ua.includes("chrome/")||ua.includes("chromium/")||ua.includes("edg/");
+  if(brands.length&&claimsChromium&&!brands.some(brand=>brand.includes("chromium")||brand.includes("google chrome")||brand.includes("microsoft edge")))throw new Error("Browser identity checks did not match.");
   if(!window.crypto||!crypto.subtle)throw new Error("Secure browser verification is unavailable.");
   let counter=0,found=false;
   const encoder=new TextEncoder();
@@ -512,7 +572,8 @@ async fn waf_middleware(
 
     if let Some((status, message, allow)) = rejection {
         waf_log(
-            if status == StatusCode::TOO_MANY_REQUESTS { "rate_limited" }
+            if is_honeypot_path(&path) { "honeypot_trigger" }
+            else if status == StatusCode::TOO_MANY_REQUESTS { "rate_limited" }
             else if status == StatusCode::NOT_FOUND { "suspicious_path" }
             else { "request_rejected" },
             ip, &path, status.as_u16(),
@@ -570,6 +631,7 @@ async fn main() -> Result<(), Error> {
     let state = AppState { waf: WafState::new(true) };
     let router = Router::new()
         .route("/", get(index))
+        .route("/terms", get(terms))
         .route("/_gate/verify", post(challenge_verify).layer(DefaultBodyLimit::max(1024)))
         .route("/api/lastfm", get(lastfm))
         .route("/api/lyrics", get(lyrics))

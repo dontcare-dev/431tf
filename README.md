@@ -41,3 +41,32 @@ cargo check --bin main
 cargo check --bin aether-site
 cargo test --bin aether-site
 ```
+
+## Source-delivery and crawler controls
+
+- Vercel edge routes deny requests for repository/build directories and common source/configuration file extensions before the Rust function is invoked.
+- The Rust router exposes only explicit application routes; it does not serve repository files or directory listings.
+- Browser request metadata and Client Hints are checked for inconsistent combinations when those headers are present. The browser challenge also checks for the standard WebDriver automation flag.
+- A per-response hidden canary URL is added to the rendered page. Following it emits a `honeypot_trigger` event and receives a small generic 404 response.
+- `/terms` publishes the site's automated-access and content-extraction restrictions. `robots.txt` requests that known AI crawlers do not fetch the site; neither is an access-control mechanism.
+- Structured WAF events are emitted to function logs. Edge Firewall Observability is required for network-level live visibility.
+
+### Vercel edge setup
+
+The application cannot inspect the original TLS ClientHello or HTTP/2/HTTP/3 frames after traffic has reached a Vercel Function. Use Vercel's managed Bot Protection at the edge for browser/request fingerprinting and its AI Bots ruleset for known crawler identities.
+
+Start in log mode, inspect matches in Firewall Observability, then publish stricter actions:
+
+```sh
+vercel firewall managed-rulesets update bot-protection --action log --yes
+vercel firewall managed-rulesets update ai-bots --group ai-crawlers --action log --yes
+vercel firewall publish
+```
+
+After checking legitimate traffic, use `challenge` for Bot Protection and `deny` for AI Crawlers. AI Assistants can remain allowed if you want assistants to retrieve pages on behalf of users; use the AI Bots managed ruleset to deny that category too if you do not.
+
+The public GitHub repository is a separate source-disclosure path. These website rules cannot stop someone from downloading a public repository. Make the repository private to protect the Rust source, and confirm the Vercel Git integration still has access before removing public access.
+
+## Security scope and limits
+
+The site deliberately does not use audio/canvas fingerprinting, keystroke capture, poisoned content, prompt injection, recursive link mazes, or resource-exhaustion tarpits. Those approaches are invasive, unreliable, or can harm legitimate visitors and your hosting budget. Browser-delivered HTML, CSS, images, and client-side JavaScript remain inspectable by design; only server-side code and secrets can be kept off the client.
