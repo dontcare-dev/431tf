@@ -367,7 +367,7 @@ async fn robots() -> &'static str {
     "User-agent: *\nDisallow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: OAI-SearchBot\nDisallow: /\n\nUser-agent: ChatGPT-User\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: Claude-Web\nDisallow: /\n\nUser-agent: anthropic-ai\nDisallow: /\n\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: Bytespider\nDisallow: /\n\nUser-agent: Amazonbot\nDisallow: /\n\nUser-agent: Applebot-Extended\nDisallow: /\n\nUser-agent: PerplexityBot\nDisallow: /\n\nUser-agent: Meta-ExternalAgent\nDisallow: /\n\nUser-agent: Meta-ExternalFetcher\nDisallow: /\n\nUser-agent: cohere-ai\nDisallow: /\n\nUser-agent: Diffbot\nDisallow: /\n\nUser-agent: YouBot\nDisallow: /\n\nUser-agent: OpenGraph.io\nAllow: /\n\nUser-agent: Discordbot\nAllow: /\n\nUser-agent: Twitterbot\nAllow: /\n\nUser-agent: facebookexternalhit\nAllow: /\n\nUser-agent: Facebot\nAllow: /\n\nUser-agent: LinkedInBot\nAllow: /\n\nUser-agent: Slackbot\nAllow: /\n\nUser-agent: TelegramBot\nAllow: /\n\nUser-agent: WhatsApp\nAllow: /\n\nUser-agent: Pinterest\nAllow: /\n"
 }
 async fn terms() -> Response {
-    let page = r#"<!doctype html>
+    let page = r##"<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -403,7 +403,7 @@ small{color:#777}
 <p><a href="/">Return to 431TF</a></p>
 </main>
 </body>
-</html>"#;
+</html>"##;
     let mut response = Html(page).into_response();
     response.headers_mut().insert(
         header::CACHE_CONTROL,

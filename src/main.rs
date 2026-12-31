@@ -112,7 +112,7 @@ async fn robots() -> &'static str {
 }
 
 async fn terms() -> Response {
-    let page = r#"<!doctype html>
+    let page = r##"<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -148,7 +148,7 @@ small{color:#777}
 <p><a href="/">Return to 431TF</a></p>
 </main>
 </body>
-</html>"#;
+</html>"##;
     let mut response = Html(page).into_response();
     response.headers_mut().insert(
         header::CACHE_CONTROL,
