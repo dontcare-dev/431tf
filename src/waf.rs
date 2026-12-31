@@ -409,7 +409,7 @@ pub fn proof_is_valid(token: &str, counter: u64) -> bool {
     hash.update(b":");
     hash.update(counter.to_string().as_bytes());
     let digest = hash.finalize();
-    digest[0] == 0 && (digest[1] & 15) == 0
+    digest[0] == 0 && (digest[1] & 31) == 0
 }
 
 pub fn verify_challenge(secret: &str, token: &str, counter: u64, ip: IpAddr, ua: &str) -> bool {

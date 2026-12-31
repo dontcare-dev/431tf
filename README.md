@@ -9,7 +9,10 @@ The Rust WAF requires **no API keys, Redis, Upstash account, or manual secret se
 ## Built-in Rust WAF
 
 - Build-generated 256-bit secret for HMAC-SHA256 challenge signing.
-- Browser verification challenge with IP and User-Agent binding, five-minute expiry, nonce, and proof-of-work.
+- Browser verification challenge with IP and User-Agent binding, five-minute expiry, nonce, and a stronger proof-of-work target (one valid result per 8,192 attempts on average).
+- Explicit rejection of common command-line HTTP clients, headless browsers, automation frameworks, scraping libraries, and automation-marked request headers.
+- Tighter page/API request budgets and expanded secret, framework, diagnostics, and repository probe detection.
+- Social preview bots receive only a small Open Graph metadata document and the chosen preview image, not the full website source.
 - HttpOnly, SameSite=Strict session cookie; Secure on HTTPS.
 - One-time challenge replay cache with bounded memory and expiry.
 - Sharded, per-client token-bucket limits with separate budgets for page views, assets, API routes, lyrics lookups, Last.fm requests, and challenge verification.

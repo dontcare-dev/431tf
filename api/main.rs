@@ -439,7 +439,7 @@ async function run(){
   while(counter<2000000){
    const bytes=await crypto.subtle.digest("SHA-256",encoder.encode(token+":"+counter));
    const hash=new Uint8Array(bytes);
-   if(hash[0]===0&&(hash[1]&15)===0){found=true;break;}
+   if(hash[0]===0&&(hash[1]&31)===0){found=true;break;}
    counter++;
    if(counter%512===0)await new Promise(resolve=>setTimeout(resolve,0));
   }
