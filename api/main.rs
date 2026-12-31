@@ -2,7 +2,7 @@ use base64::Engine as _;
 use axum::{
     body::Body,
     extract::{DefaultBodyLimit, Extension, State},
-    http::{header, HeaderMap, HeaderValue, Request, StatusCode},
+    http::{header, HeaderMap, HeaderName, HeaderValue, Request, StatusCode},
     middleware::{self, Next},
     response::{Html, IntoResponse, Response},
     routing::{get, post},
@@ -328,7 +328,7 @@ async fn share_guitar_image() -> Response {
         HeaderValue::from_static("public, max-age=31536000, immutable"),
     );
     response.headers_mut().insert(
-        header::HeaderName::from_static("cross-origin-resource-policy"),
+        HeaderName::from_static("cross-origin-resource-policy"),
         HeaderValue::from_static("cross-origin"),
     );
     response
@@ -529,7 +529,7 @@ async fn waf_middleware(
     }
 
     let public_preview_request =
-        (path == "/" && is_preview_crawler(user_agent))
+        (path == "/" && is_preview_crawler(&user_agent))
             || path == "/assets/share-guitar.webp";
 
     if is_protected_path(&path) && !public_preview_request {
