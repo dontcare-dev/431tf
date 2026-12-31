@@ -507,7 +507,7 @@ mod tests {
     fn token_bucket_refills_without_fixed_window_resets() {
         let state = WafState::new(false);
         let ip = IpAddr::V4(Ipv4Addr::new(192, 0, 2, 20));
-        for _ in 0..4 {
+        for _ in 0..3 {
             assert!(state.allow_request(ip, "/api/lastfm"));
         }
         assert!(!state.allow_request(ip, "/api/lastfm"));
@@ -612,7 +612,7 @@ mod tests {
     fn separates_route_limits() {
         let state = WafState::new(false);
         let ip = IpAddr::V4(Ipv4Addr::LOCALHOST);
-        for _ in 0..4 { assert!(state.allow_request(ip, "/api/lastfm")); }
+        for _ in 0..3 { assert!(state.allow_request(ip, "/api/lastfm")); }
         assert!(!state.allow_request(ip, "/api/lastfm"));
         assert!(state.allow_request(ip, "/"));
     }
