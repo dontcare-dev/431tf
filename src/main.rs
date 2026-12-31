@@ -1,6 +1,6 @@
 use axum::{
     body::Body,
-    extract::{ConnectInfo, State},
+    extract::{ConnectInfo, Extension, State},
     http::{header, HeaderValue, Request, StatusCode},
     middleware::{self, Next},
     response::{Html, IntoResponse, Response},
@@ -12,10 +12,14 @@ use std::{
     net::{IpAddr, Ipv4Addr, SocketAddr},
 };
 mod waf;
-use waf::{add_security_headers, client_ip, is_suspicious_path, WafState};
+use waf::{add_security_headers_with_nonce, client_ip, create_csp_nonce, is_suspicious_request, WafState};
 
 mod site;
 const PAGE: &str = site::PAGE;
+include!(concat!(env!("OUT_DIR"), "/waf_secret.rs"));
+
+#[derive(Clone)]
+struct CspNonce(String);
 
 #[derive(Clone)]
 struct AppState {
@@ -63,8 +67,15 @@ async fn main() {
     .expect("server stopped unexpectedly");
 }
 
-async fn index() -> Response {
-    let mut response = Html(PAGE).into_response();
+async fn index(Extension(CspNonce(nonce)): Extension<CspNonce>) -> Response {
+    let owner = "Nyxieepieee";
+    let title = format!("{} · 431TF", owner);
+    let description = format!("Personal website, projects and software by {}.", owner);
+    let page = PAGE
+        .replace("__SOCIAL_TITLE__", &title)
+        .replace("__SOCIAL_DESCRIPTION__", &description)
+        .replace("__CSP_NONCE__", &nonce);
+    let mut response = Html(page).into_response();
     response.headers_mut().insert(
         header::CACHE_CONTROL,
         HeaderValue::from_static("no-store"),
@@ -91,7 +102,7 @@ async fn health() -> &'static str {
 }
 
 async fn robots() -> &'static str {
-    "User-agent: *\nDisallow: /\n"
+    "User-agent: *\nDisallow: /\n\nUser-agent: OpenGraph.io\nAllow: /\n\nUser-agent: Discordbot\nAllow: /\n\nUser-agent: Twitterbot\nAllow: /\n"
 }
 
 async fn not_found() -> impl IntoResponse {
@@ -100,7 +111,7 @@ async fn not_found() -> impl IntoResponse {
 
 async fn waf_middleware(
     State(state): State<AppState>,
-    req: Request<Body>,
+    mut req: Request<Body>,
     next: Next,
 ) -> Response {
     let remote_ip = req
@@ -108,16 +119,16 @@ async fn waf_middleware(
         .get::<ConnectInfo<SocketAddr>>()
         .map(|info| info.0.ip())
         .unwrap_or(IpAddr::V4(Ipv4Addr::LOCALHOST));
-
     let ip = client_ip(&req, remote_ip, state.waf.trust_proxy_headers);
     let path = req.uri().path();
+    let nonce = create_csp_nonce(WAF_SECRET);
+    req.extensions_mut().insert(CspNonce(nonce.clone()));
 
-    let rejection = if is_suspicious_path(path) {
+    let rejection = if is_suspicious_request(path, req.uri().query(), req.headers()) {
         Some((StatusCode::NOT_FOUND, "Not found", None))
     } else if !matches!(req.method().as_str(), "GET" | "HEAD") {
         Some((StatusCode::METHOD_NOT_ALLOWED, "Method not allowed", Some("GET, HEAD")))
-    } else if req
-        .headers()
+    } else if req.headers()
         .get(header::CONTENT_LENGTH)
         .and_then(|value| value.to_str().ok())
         .and_then(|value| value.parse::<u64>().ok())
@@ -134,22 +145,16 @@ async fn waf_middleware(
         Some((status, message, allow)) => {
             let mut response = (status, message).into_response();
             if let Some(methods) = allow {
-                response.headers_mut().insert(
-                    header::ALLOW,
-                    HeaderValue::from_static(methods),
-                );
+                response.headers_mut().insert(header::ALLOW, HeaderValue::from_static(methods));
             }
             if status == StatusCode::TOO_MANY_REQUESTS {
-                response.headers_mut().insert(
-                    header::RETRY_AFTER,
-                    HeaderValue::from_static("60"),
-                );
+                response.headers_mut().insert(header::RETRY_AFTER, HeaderValue::from_static("60"));
             }
             response
         }
         None => next.run(req).await,
     };
 
-    add_security_headers(&mut response);
+    add_security_headers_with_nonce(&mut response, &nonce);
     response
 }

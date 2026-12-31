@@ -1,8 +1,7 @@
 use base64::Engine as _;
 use axum::{
     body::Body,
-    extract::DefaultBodyLimit,
-    extract::State,
+    extract::{DefaultBodyLimit, Extension, State},
     http::{header, HeaderMap, HeaderValue, Request, StatusCode},
     middleware::{self, Next},
     response::{Html, IntoResponse, Response},
@@ -20,9 +19,10 @@ use vercel_runtime::{axum::VercelLayer, Error};
 mod waf;
 
 use waf::{
-    add_security_headers, client_ip, client_ip_from_headers, create_challenge_token,
-    gate_cookie, has_valid_gate_cookie, is_protected_path, is_suspicious_request,
-    is_preview_crawler, local_remote_ip, verify_challenge, WafState,
+    add_security_headers_with_nonce, client_ip, client_ip_from_headers,
+    create_challenge_token, create_csp_nonce, gate_cookie, has_valid_gate_cookie,
+    is_protected_path, is_suspicious_request, is_preview_crawler, local_remote_ip,
+    verify_challenge, WafState,
 };
 
 #[path = "../src/site.rs"]
@@ -33,35 +33,41 @@ include!(concat!(env!("OUT_DIR"), "/waf_secret.rs"));
 #[derive(Clone)]
 struct AppState { waf: WafState }
 
+#[derive(Clone)]
+struct CspNonce(String);
+
 #[derive(Deserialize)]
 struct VerifyPayload { token: String, counter: u64 }
 
-static OWNER_NAME_CACHE: tokio::sync::OnceCell<Option<String>> =
+static OWNER_NAME_CACHE: tokio::sync::OnceCell<String> =
     tokio::sync::OnceCell::const_new();
 
-async fn owner_display_name() -> Option<String> {
+async fn owner_display_name() -> String {
     OWNER_NAME_CACHE.get_or_init(|| async {
-        let client = reqwest::Client::builder()
-            .user_agent("431TF social preview")
-            .timeout(Duration::from_secs(3))
-            .build()
-            .ok()?;
-        let response = client
-            .get("https://api.lanyard.rest/v1/users/1516912322512158875")
-            .send()
-            .await
-            .ok()?;
-        if !response.status().is_success() {
-            return None;
-        }
-        let payload = response.json::<serde_json::Value>().await.ok()?;
-        let user = payload.get("data")?.get("discord_user")?;
-        ["global_name", "display_name", "username"]
-            .iter()
-            .find_map(|key| user.get(*key).and_then(|value| value.as_str()))
-            .map(str::trim)
-            .filter(|name| !name.is_empty() && name.len() <= 80)
-            .map(str::to_owned)
+        let resolved = async {
+            let client = reqwest::Client::builder()
+                .user_agent("431TF social preview")
+                .timeout(Duration::from_secs(2))
+                .build()
+                .ok()?;
+            let response = client
+                .get("https://api.lanyard.rest/v1/users/1516912322512158875")
+                .send()
+                .await
+                .ok()?;
+            if !response.status().is_success() {
+                return None;
+            }
+            let payload = response.json::<serde_json::Value>().await.ok()?;
+            let user = payload.get("data")?.get("discord_user")?;
+            ["global_name", "display_name", "username"]
+                .iter()
+                .find_map(|key| user.get(*key).and_then(|value| value.as_str()))
+                .map(str::trim)
+                .filter(|name| !name.is_empty() && name.len() <= 80)
+                .map(str::to_owned)
+        }.await;
+        resolved.unwrap_or_else(|| "Nyxieepieee".to_owned())
     }).await.clone()
 }
 
@@ -79,7 +85,10 @@ fn escape_html_attribute(value: &str) -> String {
     })
 }
 
-async fn index(headers: HeaderMap) -> Response {
+async fn index(
+    headers: HeaderMap,
+    Extension(CspNonce(nonce)): Extension<CspNonce>,
+) -> Response {
     let user_agent = headers
         .get(header::USER_AGENT)
         .and_then(|value| value.to_str().ok())
@@ -87,53 +96,86 @@ async fn index(headers: HeaderMap) -> Response {
     let owner = if is_preview_crawler(user_agent) {
         owner_display_name().await
     } else {
-        None
+        "Nyxieepieee".to_owned()
     };
-    let (title, description) = match owner {
-        Some(name) => (
-            format!("{} · 431TF", name),
-            format!("Personal website and projects by {}.", name),
-        ),
-        None => (
-            "431TF".to_owned(),
-            "Personal website, projects and work.".to_owned(),
-        ),
-    };
-    let title = escape_html_attribute(&title);
-    let description = escape_html_attribute(&description);
+    let title = escape_html_attribute(&format!("{} · 431TF", owner));
+    let description = escape_html_attribute(&format!(
+        "Personal website, projects and software by {}.",
+        owner
+    ));
     let page = PAGE
         .replace("__SOCIAL_TITLE__", &title)
-        .replace("__SOCIAL_DESCRIPTION__", &description);
+        .replace("__SOCIAL_DESCRIPTION__", &description)
+        .replace("__CSP_NONCE__", &nonce);
     Html(page).into_response()
 }
 
-async fn challenge_verify(headers: HeaderMap, Json(payload): Json<VerifyPayload>) -> Response {
+async fn challenge_verify(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(payload): Json<VerifyPayload>,
+) -> Response {
     let ip = client_ip_from_headers(&headers, local_remote_ip(), true);
+    if state.waf.challenge_is_blocked(ip) {
+        let mut response = (StatusCode::TOO_MANY_REQUESTS, "Verification temporarily blocked").into_response();
+        response.headers_mut().insert(header::RETRY_AFTER, HeaderValue::from_static("600"));
+        return response;
+    }
     let path = "/_gate/verify";
     let user_agent = headers.get(header::USER_AGENT).and_then(|v| v.to_str().ok()).unwrap_or("");
     let host = headers.get(header::HOST).and_then(|v| v.to_str().ok()).unwrap_or("");
     let origin = headers.get(header::ORIGIN).and_then(|v| v.to_str().ok()).unwrap_or("");
-    let origin_host = origin.strip_prefix("https://").or_else(|| origin.strip_prefix("http://"))
-        .and_then(|value| value.split('/').next()).unwrap_or("");
+    let origin_uri = origin.parse::<axum::http::Uri>().ok();
+    let origin_authority = origin_uri.as_ref().and_then(|uri| uri.authority()).map(|authority| authority.as_str()).unwrap_or("");
+    let origin_scheme = origin_uri.as_ref().and_then(|uri| uri.scheme_str()).unwrap_or("");
+    let forwarded_scheme = headers.get("x-forwarded-proto").and_then(|v| v.to_str().ok()).unwrap_or("https");
     let fetch_site = headers.get("sec-fetch-site").and_then(|v| v.to_str().ok()).unwrap_or("");
-    if host.is_empty() || !host.eq_ignore_ascii_case(origin_host) || fetch_site != "same-origin" {
-        waf_log("invalid_origin", ip, path, StatusCode::FORBIDDEN.as_u16());
-        return (StatusCode::FORBIDDEN, "Invalid verification origin").into_response();
+    if host.is_empty()
+        || !host.eq_ignore_ascii_case(origin_authority)
+        || !origin_scheme.eq_ignore_ascii_case(forwarded_scheme)
+        || fetch_site != "same-origin"
+    {
+        let blocked = state.waf.record_challenge_failure(ip);
+        let status = if blocked { StatusCode::TOO_MANY_REQUESTS } else { StatusCode::FORBIDDEN };
+        waf_log("invalid_origin", ip, path, status.as_u16());
+        let mut response = (status, "Invalid verification origin").into_response();
+        if blocked {
+            response.headers_mut().insert(header::RETRY_AFTER, HeaderValue::from_static("600"));
+        }
+        return response;
     }
     if payload.token.is_empty() || payload.token.len() > 512 || user_agent.is_empty() || user_agent.len() > 512 {
-        waf_log("invalid_challenge_shape", ip, path, StatusCode::BAD_REQUEST.as_u16());
-        return (StatusCode::BAD_REQUEST, "Invalid verification request").into_response();
+        let blocked = state.waf.record_challenge_failure(ip);
+        let status = if blocked { StatusCode::TOO_MANY_REQUESTS } else { StatusCode::BAD_REQUEST };
+        waf_log("invalid_challenge_shape", ip, path, status.as_u16());
+        let mut response = (status, "Invalid verification request").into_response();
+        if blocked {
+            response.headers_mut().insert(header::RETRY_AFTER, HeaderValue::from_static("600"));
+        }
+        return response;
     }
     let secret = WAF_SECRET;
     if !verify_challenge(secret, &payload.token, payload.counter, ip, user_agent) {
-        waf_log("invalid_proof", ip, path, StatusCode::FORBIDDEN.as_u16());
-        return (StatusCode::FORBIDDEN, "Challenge failed").into_response();
+        let blocked = state.waf.record_challenge_failure(ip);
+        let status = if blocked { StatusCode::TOO_MANY_REQUESTS } else { StatusCode::FORBIDDEN };
+        waf_log("invalid_proof", ip, path, status.as_u16());
+        let mut response = (status, "Challenge failed").into_response();
+        if blocked {
+            response.headers_mut().insert(header::RETRY_AFTER, HeaderValue::from_static("600"));
+        }
+        return response;
     }
     match consume_challenge_once(&payload.token).await {
         Ok(true) => {}
         Ok(false) => {
-            waf_log("challenge_replay", ip, path, StatusCode::FORBIDDEN.as_u16());
-            return (StatusCode::FORBIDDEN, "Challenge expired or already used").into_response();
+            let blocked = state.waf.record_challenge_failure(ip);
+            let status = if blocked { StatusCode::TOO_MANY_REQUESTS } else { StatusCode::FORBIDDEN };
+            waf_log("challenge_replay", ip, path, status.as_u16());
+            let mut response = (status, "Challenge expired or already used").into_response();
+            if blocked {
+                response.headers_mut().insert(header::RETRY_AFTER, HeaderValue::from_static("600"));
+            }
+            return response;
         }
         Err(()) => {
             waf_log("replay_store_unavailable", ip, path, StatusCode::SERVICE_UNAVAILABLE.as_u16());
@@ -142,6 +184,7 @@ async fn challenge_verify(headers: HeaderMap, Json(payload): Json<VerifyPayload>
             return response;
         }
     }
+    state.waf.clear_challenge_failures(ip);
     let secure = headers.get("x-forwarded-proto").and_then(|v| v.to_str().ok())
         .map(|v| v.eq_ignore_ascii_case("https")).unwrap_or(true);
     let mut response = StatusCode::NO_CONTENT.into_response();
@@ -284,6 +327,10 @@ async fn share_guitar_image() -> Response {
         header::CACHE_CONTROL,
         HeaderValue::from_static("public, max-age=31536000, immutable"),
     );
+    response.headers_mut().insert(
+        header::HeaderName::from_static("cross-origin-resource-policy"),
+        HeaderValue::from_static("cross-origin"),
+    );
     response
 }
 
@@ -305,11 +352,11 @@ fn image_response(bytes: &'static [u8]) -> Response {
 
 async fn health() -> &'static str { "ok" }
 async fn robots() -> &'static str {
-    "User-agent: *\nDisallow: /\n\nUser-agent: Discordbot\nAllow: /\n\nUser-agent: Twitterbot\nAllow: /\n\nUser-agent: facebookexternalhit\nAllow: /\n\nUser-agent: Facebot\nAllow: /\n\nUser-agent: LinkedInBot\nAllow: /\n\nUser-agent: Slackbot\nAllow: /\n\nUser-agent: TelegramBot\nAllow: /\n\nUser-agent: WhatsApp\nAllow: /\n\nUser-agent: Pinterest\nAllow: /\n"
+    "User-agent: *\nDisallow: /\n\nUser-agent: OpenGraph.io\nAllow: /\n\nUser-agent: Discordbot\nAllow: /\n\nUser-agent: Twitterbot\nAllow: /\n\nUser-agent: facebookexternalhit\nAllow: /\n\nUser-agent: Facebot\nAllow: /\n\nUser-agent: LinkedInBot\nAllow: /\n\nUser-agent: Slackbot\nAllow: /\n\nUser-agent: TelegramBot\nAllow: /\n\nUser-agent: WhatsApp\nAllow: /\n\nUser-agent: Pinterest\nAllow: /\n"
 }
 async fn not_found() -> impl IntoResponse { (StatusCode::NOT_FOUND, "Not found") }
 
-fn challenge_page(token: &str) -> Response {
+fn challenge_page(token: &str, nonce: &str) -> Response {
     let safe_token = serde_json::to_string(token).unwrap_or_else(|_| String::new());
     let icon_data = format!(
         "data:image/webp;base64,{}",
@@ -363,7 +410,7 @@ p{color:#777;font-size:12px;line-height:1.6;margin:9px 0 0}
 </div>
 <p id="result-message" aria-live="polite">Connection verified successfully. Opening your site…</p>
 </main>
-<script>
+<script nonce="__CSP_NONCE__">
 const token=__TOKEN__;
 const checking=document.getElementById("checking");
 const result=document.getElementById("result");
@@ -392,7 +439,7 @@ async function run(){
   while(counter<2000000){
    const bytes=await crypto.subtle.digest("SHA-256",encoder.encode(token+":"+counter));
    const hash=new Uint8Array(bytes);
-   if(hash[0]===0&&(hash[1]&3)===0){found=true;break;}
+   if(hash[0]===0&&(hash[1]&15)===0){found=true;break;}
    counter++;
    if(counter%512===0)await new Promise(resolve=>setTimeout(resolve,0));
   }
@@ -405,43 +452,58 @@ async function run(){
 }
 run();
 </script></body></html>"##;
-    let page = page.replace("__AETHER_ICON__", &icon_data).replace("__TOKEN__", &safe_token);
+    let page = page
+        .replace("__AETHER_ICON__", &icon_data)
+        .replace("__TOKEN__", &safe_token)
+        .replace("__CSP_NONCE__", nonce);
     let mut response = (StatusCode::FORBIDDEN, Html(page)).into_response();
     response.headers_mut().insert(header::CACHE_CONTROL,
         HeaderValue::from_static("private, no-store, max-age=0"));
     response
 }
 
-async fn waf_middleware(State(state): State<AppState>, req: Request<Body>, next: Next) -> Response {
+async fn waf_middleware(
+    State(state): State<AppState>,
+    mut req: Request<Body>,
+    next: Next,
+) -> Response {
     let ip = client_ip(&req, local_remote_ip(), state.waf.trust_proxy_headers);
     let path = req.uri().path();
     let user_agent = req.headers().get(header::USER_AGENT).and_then(|v| v.to_str().ok()).unwrap_or("");
+    let nonce = create_csp_nonce(WAF_SECRET);
+    req.extensions_mut().insert(CspNonce(nonce.clone()));
 
     let method_allowed = match (req.method().as_str(), path) {
         ("GET" | "HEAD", _) => true,
         ("POST", "/_gate/verify") => true,
         _ => false,
     };
+    let invalid_content_length = req.headers()
+        .get_all(header::CONTENT_LENGTH)
+        .iter()
+        .any(|value| value.to_str().ok().and_then(|text| text.parse::<u64>().ok()).is_none());
+    let too_many_failures = path == "/_gate/verify" && state.waf.challenge_is_blocked(ip);
 
     let rejection = if is_suspicious_request(path, req.uri().query(), req.headers()) {
         Some((StatusCode::NOT_FOUND, "Not found", None))
     } else if !method_allowed {
         Some((StatusCode::METHOD_NOT_ALLOWED, "Method not allowed", Some("GET, HEAD, POST")))
+    } else if invalid_content_length {
+        Some((StatusCode::BAD_REQUEST, "Invalid content length", None))
     } else if req.headers().get(header::CONTENT_LENGTH).and_then(|v| v.to_str().ok())
         .and_then(|v| v.parse::<u64>().ok()).is_some_and(|length| length > 2048) {
         Some((StatusCode::PAYLOAD_TOO_LARGE, "Request too large", None))
+    } else if too_many_failures {
+        Some((StatusCode::TOO_MANY_REQUESTS, "Verification temporarily blocked", None))
+    } else if state.waf.allow_request(ip, path) {
+        None
     } else {
-        if state.waf.allow_request(ip, path) {
-            None
-        } else {
-            Some((StatusCode::TOO_MANY_REQUESTS, "Too many requests", None))
-        }
+        Some((StatusCode::TOO_MANY_REQUESTS, "Too many requests", None))
     };
 
     if let Some((status, message, allow)) = rejection {
         waf_log(
             if status == StatusCode::TOO_MANY_REQUESTS { "rate_limited" }
-            else if status == StatusCode::SERVICE_UNAVAILABLE { "security_backend_unavailable" }
             else if status == StatusCode::NOT_FOUND { "suspicious_path" }
             else { "request_rejected" },
             ip, path, status.as_u16(),
@@ -451,16 +513,16 @@ async fn waf_middleware(State(state): State<AppState>, req: Request<Body>, next:
             response.headers_mut().insert(header::ALLOW, HeaderValue::from_static(methods));
         }
         if status == StatusCode::TOO_MANY_REQUESTS || status == StatusCode::SERVICE_UNAVAILABLE {
-            let retry_after = if status == StatusCode::SERVICE_UNAVAILABLE { "10" } else { "60" };
+            let retry_after = if too_many_failures { "600" } else { "60" };
             response.headers_mut().insert(header::RETRY_AFTER, HeaderValue::from_static(retry_after));
         }
-        add_security_headers(&mut response);
+        add_security_headers_with_nonce(&mut response, &nonce);
         return response;
     }
 
     if path == "/_gate/verify" {
         let mut response = next.run(req).await;
-        add_security_headers(&mut response);
+        add_security_headers_with_nonce(&mut response, &nonce);
         return response;
     }
 
@@ -475,21 +537,20 @@ async fn waf_middleware(State(state): State<AppState>, req: Request<Body>, next:
                 Some(token) => token,
                 None => {
                     let mut response = StatusCode::SERVICE_UNAVAILABLE.into_response();
-                    add_security_headers(&mut response);
+                    add_security_headers_with_nonce(&mut response, &nonce);
                     return response;
                 }
             };
-            let mut response = challenge_page(&token);
-            add_security_headers(&mut response);
+            let mut response = challenge_page(&token, &nonce);
+            add_security_headers_with_nonce(&mut response, &nonce);
             return response;
         }
     }
 
     let mut response = next.run(req).await;
-    add_security_headers(&mut response);
+    add_security_headers_with_nonce(&mut response, &nonce);
     response
 }
-
 #[tokio::main]
 async fn main() -> Result<(), Error> {
     let state = AppState { waf: WafState::new(true) };

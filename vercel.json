@@ -2,7 +2,13 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "routes": [
     {
-      "src": "^/(?:\\.git|\\.env|\\.svn|\\.hg|\\.aws|\\.ssh|wp-admin|wp-login\\.php|phpmyadmin|xmlrpc\\.php|vendor/phpunit|actuator)(?:/|$)",
+      "src": "^/(?:\\.git|\\.env(?:\\.[^/]+)?|\\.svn|\\.hg|\\.aws|\\.ssh|\\.docker|\\.kube|wp-admin|wp-login\\.php|phpmyadmin|xmlrpc\\.php|vendor/phpunit|phpunit|cgi-bin|actuator|server-status|backup|dump\\.sql|database\\.sql|web\\.config|id_rsa|jenkins|solr|swagger|openapi\\.json|console|debug|telescope)(?:/|$)",
+      "mitigate": {
+        "action": "deny"
+      }
+    },
+    {
+      "src": "^/(?:[^/]+/)*[^/]+\\.(?:env|pem|key|p12|pfx|bak|backup|old|orig|sql|sqlite|db|log|ini|conf|config|ya?ml|toml)$",
       "mitigate": {
         "action": "deny"
       }

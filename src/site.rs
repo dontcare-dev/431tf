@@ -563,7 +563,7 @@ footer{margin-top:52px;padding-top:0;border:0;font-size:11px;color:#666d78}
 <div class="lyrics-bottom"><span class="lyrics-note" id="lyrics-status">Lyrics powered by LRCLIB</span><span class="lyrics-note">Synced to playback</span></div>
 </div>
 
-<script>
+<script nonce="__CSP_NONCE__">
 history.replaceState(null,"",location.pathname+location.hash);
 const DISCORD_ID="1516912322512158875";
 const avatar=document.getElementById("discord-avatar"),nameEl=document.getElementById("discord-name"),statusEl=document.getElementById("discord-status"),dot=document.getElementById("presence-dot");
