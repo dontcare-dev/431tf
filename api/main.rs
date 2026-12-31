@@ -191,6 +191,7 @@ async fn challenge_verify(
         }
     }
     state.waf.clear_challenge_failures(ip);
+    waf_log("challenge_passed", ip, path, StatusCode::OK.as_u16());
     let secure = headers.get("x-forwarded-proto").and_then(|v| v.to_str().ok())
         .map(|v| v.eq_ignore_ascii_case("https")).unwrap_or(true);
     let mut response = StatusCode::NO_CONTENT.into_response();
@@ -549,7 +550,12 @@ async fn waf_middleware(
                     return response;
                 }
             };
+            waf_log("challenge_issued", ip, &path, StatusCode::FORBIDDEN.as_u16());
             let mut response = challenge_page(&token, &nonce);
+            response.headers_mut().insert(
+                header::CACHE_CONTROL,
+                HeaderValue::from_static("private, no-store, max-age=0"),
+            );
             add_security_headers_with_nonce(&mut response, &nonce);
             return response;
         }
