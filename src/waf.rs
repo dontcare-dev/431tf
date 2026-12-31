@@ -74,6 +74,16 @@ pub fn is_protected_path(path: &str) -> bool {
     path == "/" || path.starts_with("/api/") || path.starts_with("/assets/")
 }
 
+pub fn is_preview_crawler(user_agent: &str) -> bool {
+    let ua = user_agent.to_ascii_lowercase();
+    const PREVIEW_CRAWLERS: &[&str] = &[
+        "discordbot", "twitterbot", "facebookexternalhit", "facebot",
+        "linkedinbot", "slackbot", "telegrambot", "whatsapp",
+        "pinterest", "embedly", "skypeuripreview",
+    ];
+    PREVIEW_CRAWLERS.iter().any(|crawler| ua.contains(crawler))
+}
+
 fn hex_nibble(byte: u8) -> Option<u8> {
     match byte {
         b'0'..=b'9' => Some(byte - b'0'),
@@ -102,7 +112,7 @@ fn percent_decode_once(value: &str) -> String {
 }
 
 pub fn is_suspicious_request(path: &str, query: Option<&str>, headers: &HeaderMap) -> bool {
-    if is_suspicious_path(path) { return true; }
+    if path.len() > 2048 || is_suspicious_path(path) { return true; }
     if let Some(query) = query {
         if query.len() > 2048 { return true; }
         let decoded = percent_decode_once(&percent_decode_once(query)).to_ascii_lowercase();
@@ -111,6 +121,8 @@ pub fn is_suspicious_request(path: &str, query: Option<&str>, headers: &HeaderMa
             "information_schema", "sleep(", "benchmark(", "load_file(", "into outfile",
             "or 1=1", "and 1=1", "../", "%00", "base64_decode",
             "php://", "file://", "expect://", "cmd.exe", "/bin/sh", "powershell -",
+            "pg_sleep(", "xp_cmdshell", "<iframe", "onerror=", "document.cookie",
+            "union/**/select", ";/bin/", "curl ", "wget ",
         ];
         if QUERY_ATTACKS.iter().any(|pattern| decoded.contains(pattern)) { return true; }
     }
@@ -128,13 +140,14 @@ pub fn is_suspicious_request(path: &str, query: Option<&str>, headers: &HeaderMa
     const SCANNERS: &[&str] = &[
         "sqlmap", "nikto", "masscan", "zgrab", "nmap", "nessus", "acunetix",
         "dirbuster", "gobuster", "ffuf", "nuclei", "wpscan", "whatweb", "arachni",
+        "dirsearch", "feroxbuster", "burpsuite", "zaproxy", "httpx",
     ];
     SCANNERS.iter().any(|scanner| ua.contains(scanner))
 }
 
 pub fn is_suspicious_path(path: &str) -> bool {
     let mut normalized = path.to_owned();
-    for _ in 0..3 {
+    for _ in 0..6 {
         let decoded = percent_decode_once(&normalized);
         if decoded == normalized { break; }
         normalized = decoded;
@@ -218,7 +231,7 @@ pub fn proof_is_valid(token: &str, counter: u64) -> bool {
     hash.update(b":");
     hash.update(counter.to_string().as_bytes());
     let digest = hash.finalize();
-    digest[0] == 0
+    digest[0] == 0 && (digest[1] & 3) == 0
 }
 
 pub fn verify_challenge(secret: &str, token: &str, counter: u64, ip: IpAddr, ua: &str) -> bool {
@@ -250,13 +263,21 @@ pub fn add_security_headers<B>(response: &mut Response<B>) {
         ("referrer-policy", "strict-origin-when-cross-origin"),
         ("permissions-policy", "camera=(), microphone=(), geolocation=()"),
         ("cross-origin-resource-policy", "same-origin"),
+        ("cross-origin-opener-policy", "same-origin-allow-popups"),
+        ("x-permitted-cross-domain-policies", "none"),
+        ("x-download-options", "noopen"),
         ("strict-transport-security", "max-age=31536000; includeSubDomains"),
         ("content-security-policy", "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://lastfm.freetls.fastly.net https://lastfm-img2.akamaized.net https://cdn.discordapp.com https://media.discordapp.net https://i.scdn.co https://i.ytimg.com https://cdn.jsdelivr.net; connect-src 'self' https://api.lanyard.rest wss://api.lanyard.rest https://api.open-meteo.com https://github-contributions-api.jogruber.de https://www.youtube.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; upgrade-insecure-requests"),
-        ("cache-control", "private, no-store, max-age=0"),
         ("x-robots-tag", "noindex, nofollow, noarchive"),
     ];
     for (name, value) in values {
         headers.insert(HeaderName::from_static(name), HeaderValue::from_static(value));
+    }
+    if !headers.contains_key("cache-control") {
+        headers.insert(
+            HeaderName::from_static("cache-control"),
+            HeaderValue::from_static("private, no-store, max-age=0"),
+        );
     }
 }
 
@@ -275,6 +296,28 @@ mod tests {
         assert!(is_suspicious_request("/", Some("q=%3Cscript%3E"), &headers));
         headers.insert("user-agent", HeaderValue::from_static("sqlmap/1.8"));
         assert!(is_suspicious_request("/", None, &headers));
+    }
+
+    #[test]
+    fn recognizes_social_preview_crawlers_without_whitelisting_normal_browsers() {
+        assert!(is_preview_crawler("Discordbot/2.0"));
+        assert!(is_preview_crawler("Twitterbot/1.0"));
+        assert!(is_preview_crawler("facebookexternalhit/1.1"));
+        assert!(!is_preview_crawler("Mozilla/5.0"));
+    }
+
+    #[test]
+    fn cache_policy_keeps_explicit_static_asset_caching() {
+        let mut response = Response::new(());
+        response.headers_mut().insert(
+            "cache-control",
+            HeaderValue::from_static("public, max-age=31536000, immutable"),
+        );
+        add_security_headers(&mut response);
+        assert_eq!(
+            response.headers().get("cache-control").unwrap().to_str().unwrap(),
+            "public, max-age=31536000, immutable",
+        );
     }
 
     #[test]

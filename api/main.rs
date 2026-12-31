@@ -22,7 +22,7 @@ mod waf;
 use waf::{
     add_security_headers, client_ip, client_ip_from_headers, create_challenge_token,
     gate_cookie, has_valid_gate_cookie, is_protected_path, is_suspicious_request,
-    local_remote_ip, verify_challenge, WafState,
+    is_preview_crawler, local_remote_ip, verify_challenge, WafState,
 };
 
 #[path = "../src/site.rs"]
@@ -36,7 +36,76 @@ struct AppState { waf: WafState }
 #[derive(Deserialize)]
 struct VerifyPayload { token: String, counter: u64 }
 
-async fn index() -> Response { Html(PAGE).into_response() }
+static OWNER_NAME_CACHE: tokio::sync::OnceCell<Option<String>> =
+    tokio::sync::OnceCell::const_new();
+
+async fn owner_display_name() -> Option<String> {
+    OWNER_NAME_CACHE.get_or_init(|| async {
+        let client = reqwest::Client::builder()
+            .user_agent("431TF social preview")
+            .timeout(Duration::from_secs(3))
+            .build()
+            .ok()?;
+        let response = client
+            .get("https://api.lanyard.rest/v1/users/1516912322512158875")
+            .send()
+            .await
+            .ok()?;
+        if !response.status().is_success() {
+            return None;
+        }
+        let payload = response.json::<serde_json::Value>().await.ok()?;
+        let user = payload.get("data")?.get("discord_user")?;
+        ["global_name", "display_name", "username"]
+            .iter()
+            .find_map(|key| user.get(*key).and_then(|value| value.as_str()))
+            .map(str::trim)
+            .filter(|name| !name.is_empty() && name.len() <= 80)
+            .map(str::to_owned)
+    }).await.clone()
+}
+
+fn escape_html_attribute(value: &str) -> String {
+    value.chars().fold(String::with_capacity(value.len()), |mut output, ch| {
+        match ch {
+            '&' => output.push_str("&amp;"),
+            '<' => output.push_str("&lt;"),
+            '>' => output.push_str("&gt;"),
+            '"' => output.push_str("&quot;"),
+            '\'' => output.push_str("&#39;"),
+            _ => output.push(ch),
+        }
+        output
+    })
+}
+
+async fn index(headers: HeaderMap) -> Response {
+    let user_agent = headers
+        .get(header::USER_AGENT)
+        .and_then(|value| value.to_str().ok())
+        .unwrap_or("");
+    let owner = if is_preview_crawler(user_agent) {
+        owner_display_name().await
+    } else {
+        None
+    };
+    let (title, description) = match owner {
+        Some(name) => (
+            format!("{} · 431TF", name),
+            format!("Personal website and projects by {}.", name),
+        ),
+        None => (
+            "431TF".to_owned(),
+            "Personal website, projects and work.".to_owned(),
+        ),
+    };
+    let title = escape_html_attribute(&title);
+    let description = escape_html_attribute(&description);
+    let page = PAGE
+        .replace("__SOCIAL_TITLE__", &title)
+        .replace("__SOCIAL_DESCRIPTION__", &description);
+    Html(page).into_response()
+}
 
 async fn challenge_verify(headers: HeaderMap, Json(payload): Json<VerifyPayload>) -> Response {
     let ip = client_ip_from_headers(&headers, local_remote_ip(), true);
@@ -191,6 +260,33 @@ async fn header_art_image() -> Response { image_response(include_bytes!("../stat
 async fn aether_icon_image() -> Response { image_response(include_bytes!("../static/aether-icon.webp")) }
 async fn enhanced_image() -> Response { image_response(include_bytes!("../static/enhanced.webp")) }
 
+static SHARE_GUITAR_BYTES: OnceLock<Vec<u8>> = OnceLock::new();
+
+async fn share_guitar_image() -> Response {
+    let bytes = SHARE_GUITAR_BYTES.get_or_init(|| {
+        let encoded = concat!(
+            include_str!("../static/share-guitar-01.b64"),
+            include_str!("../static/share-guitar-02.b64"),
+            include_str!("../static/share-guitar-03.b64"),
+            include_str!("../static/share-guitar-04.b64"),
+            include_str!("../static/share-guitar-05.b64"),
+        );
+        base64::engine::general_purpose::STANDARD
+            .decode(encoded)
+            .expect("embedded guitar preview image must be valid base64")
+    });
+    let mut response = Response::new(Body::from(bytes.clone()));
+    response.headers_mut().insert(
+        header::CONTENT_TYPE,
+        HeaderValue::from_static("image/webp"),
+    );
+    response.headers_mut().insert(
+        header::CACHE_CONTROL,
+        HeaderValue::from_static("public, max-age=31536000, immutable"),
+    );
+    response
+}
+
 async fn pavilion_model() -> Response {
     let mut response = Response::new(Body::from(include_bytes!("../static/hp_pavilion.glb").to_vec()));
     response.headers_mut().insert(header::CONTENT_TYPE, HeaderValue::from_static("model/gltf-binary"));
@@ -208,7 +304,9 @@ fn image_response(bytes: &'static [u8]) -> Response {
 }
 
 async fn health() -> &'static str { "ok" }
-async fn robots() -> &'static str { "User-agent: *\\nDisallow: /\\n" }
+async fn robots() -> &'static str {
+    "User-agent: *\nDisallow: /\n\nUser-agent: Discordbot\nAllow: /\n\nUser-agent: Twitterbot\nAllow: /\n\nUser-agent: facebookexternalhit\nAllow: /\n\nUser-agent: Facebot\nAllow: /\n\nUser-agent: LinkedInBot\nAllow: /\n\nUser-agent: Slackbot\nAllow: /\n\nUser-agent: TelegramBot\nAllow: /\n\nUser-agent: WhatsApp\nAllow: /\n\nUser-agent: Pinterest\nAllow: /\n"
+}
 async fn not_found() -> impl IntoResponse { (StatusCode::NOT_FOUND, "Not found") }
 
 fn challenge_page(token: &str) -> Response {
@@ -294,7 +392,7 @@ async function run(){
   while(counter<2000000){
    const bytes=await crypto.subtle.digest("SHA-256",encoder.encode(token+":"+counter));
    const hash=new Uint8Array(bytes);
-   if(hash[0]===0){found=true;break;}
+   if(hash[0]===0&&(hash[1]&3)===0){found=true;break;}
    counter++;
    if(counter%512===0)await new Promise(resolve=>setTimeout(resolve,0));
   }
@@ -366,10 +464,13 @@ async fn waf_middleware(State(state): State<AppState>, req: Request<Body>, next:
         return response;
     }
 
-    if is_protected_path(path) {
+    let public_preview_request =
+        (path == "/" && is_preview_crawler(user_agent))
+            || path == "/assets/share-guitar.webp";
+
+    if is_protected_path(path) && !public_preview_request {
         let valid_cookie = has_valid_gate_cookie(req.headers(), WAF_SECRET, ip, user_agent);
-        let fresh_homepage_check = path == "/" && req.uri().query() != Some("verified=1");
-        if !valid_cookie || fresh_homepage_check {
+        if !valid_cookie {
             let token = match create_challenge_token(WAF_SECRET, ip, user_agent) {
                 Some(token) => token,
                 None => {
@@ -401,6 +502,7 @@ async fn main() -> Result<(), Error> {
         .route("/assets/header-art.webp", get(header_art_image))
         .route("/assets/aether-icon.webp", get(aether_icon_image))
         .route("/assets/enhanced.webp", get(enhanced_image))
+        .route("/assets/share-guitar.webp", get(share_guitar_image))
         .route("/assets/hp_pavilion.glb", get(pavilion_model))
         .route("/healthz", get(health))
         .route("/robots.txt", get(robots))

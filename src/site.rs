@@ -3,8 +3,25 @@ pub const PAGE: &str = r###"<!doctype html>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090909">
-<meta name="description" content="Aether — software, tools and systems.">
-<title>Aether</title>
+<meta name="description" content="__SOCIAL_DESCRIPTION__">
+<title>__SOCIAL_TITLE__</title>
+<link rel="canonical" href="https://431tf.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="431TF">
+<meta property="og:title" content="__SOCIAL_TITLE__">
+<meta property="og:description" content="__SOCIAL_DESCRIPTION__">
+<meta property="og:url" content="https://431tf.vercel.app/">
+<meta property="og:image" content="https://431tf.vercel.app/assets/share-guitar.webp">
+<meta property="og:image:secure_url" content="https://431tf.vercel.app/assets/share-guitar.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="240">
+<meta property="og:image:height" content="339">
+<meta property="og:image:alt" content="Dark electric guitar artwork">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="__SOCIAL_TITLE__">
+<meta name="twitter:description" content="__SOCIAL_DESCRIPTION__">
+<meta name="twitter:image" content="https://431tf.vercel.app/assets/share-guitar.webp">
+<meta name="twitter:image:alt" content="Dark electric guitar artwork">
 <link rel="icon" type="image/webp" href="/assets/aether-icon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet">
